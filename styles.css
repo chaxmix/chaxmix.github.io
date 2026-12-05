@@ -422,3 +422,22 @@ main > *:nth-child(n+4) { animation-delay: .24s; }
 
 /* Looping animations pause while off screen (toggled by site.js) */
 .is-offscreen, .is-offscreen * { animation-play-state: paused !important; }
+
+/* Squircles (Apple-style continuous corners) for the portfolio's own containers.
+   Progressive: browsers without corner-shape keep the plain rounded corners above.
+   A squircle reads smaller than a circular arc at the same radius, so each radius is
+   ~1.6x its rounded value to keep the same visual size. Pills (999px) stay capsules,
+   and RealInsight component demos keep RealInsight's own radius tokens. */
+@supports (corner-shape: squircle) {
+  :root { --radius-card: 48px; --radius-frame: 26px; }
+  .cover, .cs-cover, .ri-cover, .panel, .portrait, .ri-ask, .ui-window,
+  .outcomes div, .figure .frame, .play-grid .tile, .ri-ph, .ri-stats div, .ri-hard li, .ri-slider, .ri-ba,
+  .ph-banner, .field input, .field textarea, .field select, .phone, .phone .screen, .chart-card,
+  .v2 .panel, .v2 .shot, .hx-wrap, .hx, #started figure, .v2 .ft-card { corner-shape: squircle; }
+html .outcomes div, html .figure .frame, html .ri-ph, html .ri-stats div, html .ri-hard li, html .ri-slider, html .ri-slider .ri-ph, html .ri-ba, html .v2 .ri-ba { border-radius: 36px; }
+html .play-grid .tile { border-radius: 38px; }
+html .ph-banner, html .v2 .shot, html .v2 .panel, html .hx-wrap, html .hx { border-radius: 26px; }
+html #started figure { border-radius: 22px !important; }
+html .v2 .ft-card, html .field input, html .field textarea, html .field select { border-radius: 20px; }
+html .phone { border-radius: 52px; }html .phone .screen { border-radius: 40px; }html .chart-card { border-radius: 32px; }
+}
