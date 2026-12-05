@@ -243,4 +243,16 @@ main.ri.v2 > section > div { min-width: 0; }
 .v2 .ft-type:first-child>span{font-size:26px !important}
 }
 /* /ftabs */
+/* found3 */
+.v2 .bm{overflow:visible}
+.v2 .bm-sw{cursor:default;outline:none}
+.v2 .bm-sw::after{content:attr(data-hex);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,3px);padding:4px 7px;border-radius:6px;background:#1d1d1f;color:#fff;font:500 11px/1.3 'Geist Mono',monospace;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:2}
+.v2 .bm-sw:hover::after,.v2 .bm-sw:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.v2 .bm-sw:focus-visible{outline:2px solid #C73A17;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.v2 .bm-sw::after{transition:none}}
+.v2 .ft-modes>div{flex:1}
+@media (max-width:640px){.v2 .ft-modes{flex-direction:column}.v2 .ft-two{grid-template-columns:minmax(0,1fr)!important}}
+.v2 .bm.bm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* /found3 */
+
 

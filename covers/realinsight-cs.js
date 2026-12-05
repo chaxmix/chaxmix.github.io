@@ -158,3 +158,18 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
   fit();
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(wraps[0]); else addEventListener('resize', fit);
 })();
+
+// Brand map diagram: zoom the fixed-width drawing to fit; below 80% it scrolls sideways instead
+(() => {
+  const maps = document.querySelectorAll('.bm-fit');
+  if (!maps.length) return;
+  const fit = () => maps.forEach(m => {
+    const p = m.parentElement, cs = getComputedStyle(p);
+    const avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const r = avail / parseFloat(m.style.width);
+    m.style.zoom = r > .98 ? 1 : Math.max(.8, r);
+    p.classList.toggle('bm-scroll', r < .8);
+  });
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(maps[0].parentElement); else addEventListener('resize', fit);
+})();
