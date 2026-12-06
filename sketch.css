@@ -38,11 +38,9 @@ html.sk-grid body { background-image: none; }
 .sk-pre main, .sk-pre .site-footer { opacity: 0; }
 main, .site-footer { transition: opacity .35s ease; }
 .sk-in { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: visible; }
-.sk-in .sk-stroke { stroke-opacity: .75; transition: stroke-dashoffset .32s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--sk-d, 0ms) + var(--sk-i, 0) * 30ms); }
-.sk-in .sk-text .sk-stroke { stroke: #a9adbb; stroke-opacity: .7; }
-.sk-in .sk-text .sk-ghost { stroke-opacity: .35; }
+.sk-in .sk-stroke { stroke-opacity: .75; transition: stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--sk-d, 0ms) + var(--sk-i, 0) * 30ms); }
 .sk-in.on .sk-stroke { stroke-dashoffset: 0; }
-.sk-in g.done { opacity: 0; transition: opacity .4s ease; }
+.sk-in.fill { opacity: 0; transition: opacity .5s ease; }
 
 /* 5. Redlines on real work */
 .sk-redline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 2; }
