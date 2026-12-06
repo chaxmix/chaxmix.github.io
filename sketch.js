@@ -131,7 +131,7 @@
       if (u) { u.left -= 3; u.right += 3; u.top -= 1; u.bottom += 1; u.width = u.right - u.left; u.height = u.bottom - u.top; keep(u, 'sk-text'); }
     });
     // top down, then left to right: each block starts when the sweep reaches its top
-    var SWEEP = 650, LAG = 380, BAND = 140;
+    var SWEEP = 650;
     boxes.sort(function (p, q) { return (p.t - q.t) || (p.l - q.l); });
     boxes.forEach(function (q, n) {
       var d = Math.max(0, q.t) / vh * SWEEP + q.l / vw * 80, sd = n * 7 + 1;
@@ -143,21 +143,9 @@
     });
     document.body.appendChild(svg);
     requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add('on'); }); });
-    // content follows the pencil down the page: a soft edge sweeps from the top,
-    // showing the page above it and lifting the sketch off as it passes
-    var parts = [document.querySelector('main'), document.querySelector('.site-footer')].filter(Boolean), t0 = performance.now() + LAG, end = vh + BAND;
-    function mask(e, y) { var m = 'linear-gradient(to bottom, #000 ' + (y - BAND) + 'px, transparent ' + y + 'px)'; e.style.webkitMaskImage = e.style.maskImage = m; }
-    function step(now) {
-      var k = Math.max(0, (now - t0) / (SWEEP + 250)), y = k * end;
-      parts.forEach(function (e) { mask(e, y - e.getBoundingClientRect().top); });
-      var inv = 'linear-gradient(to bottom, transparent ' + (y - BAND) + 'px, #000 ' + y + 'px)'; svg.style.webkitMaskImage = svg.style.maskImage = inv;
-      if (k < 1) requestAnimationFrame(step);
-      else { parts.forEach(function (e) { e.style.webkitMaskImage = e.style.maskImage = ''; }); svg.remove(); }
-    }
-    parts.forEach(function (e) { mask(e, -1); e.style.transition = 'none'; });
-    root.classList.remove('sk-pre');
-    requestAnimationFrame(step);
-    setTimeout(function () { parts.forEach(function (e) { e.style.transition = ''; }); }, 50);
+    // once the pencil reaches the bottom, the whole page fades in as the sketch lifts off
+    setTimeout(function () { root.classList.remove('sk-pre'); svg.classList.add('fill'); }, SWEEP + 80);
+    setTimeout(function () { svg.remove(); }, SWEEP + 800);
   }
   window.sketchReplay = function () { root.classList.add('sk-pre'); window.scrollTo(0, 0); setTimeout(function () { sketchIn(true); }, 30); };
 
