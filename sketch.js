@@ -116,10 +116,10 @@
   // drift toward it, then spring back. At rest every dot sits exactly where the
   // CSS grid would put it (x = W/2 + k*24, y = k*24 in page coordinates).
   function fluidGrid() {
-    if (!fine || reduce || getComputedStyle(document.body).backgroundImage === 'none') return;
+    if (!fine || reduce || document.body.classList.contains('ri-page')) return;
     var cv = document.createElement('canvas'); cv.className = 'sk-dots'; cv.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(cv, document.body.firstChild); root.classList.add('sk-grid');
-    var ctx = cv.getContext('2d'), U = 24, R = 150, PULL = 11, dpr = 1, W = 0, H = 0, raf = 0;
+    var ctx = cv.getContext('2d'), U = 24, R = 170, PULL = 11, dpr = 1, W = 0, H = 0, raf = 0;
     var mx = -1e4, my = -1e4, cx = -1e4, cy = -1e4, a = 0, want = 0;
     var dot = getComputedStyle(root).getPropertyValue('--dot').trim() || '#cdd1dc';
     function size() { dpr = Math.min(2, devicePixelRatio || 1); W = root.clientWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; kick(); }
@@ -129,17 +129,19 @@
       cx += (mx - cx) * .2; cy += (my - cy) * .2; a += (want - a) * .12;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       var ox = W / 2, sy = scrollY, x0 = ox - Math.ceil(ox / U) * U, y0 = Math.ceil(sy / U) * U - sy - U;
-      ctx.fillStyle = dot; ctx.beginPath();
+      // data-grid: "reveal" (default) = dots only around the cursor, "faint" = quieter grid, "full" = whole grid
+      var mode = root.getAttribute('data-grid') || 'reveal', reveal = mode === 'reveal';
+      ctx.fillStyle = mode === 'faint' ? '#e3e5ec' : dot; ctx.beginPath();
       var near = [];
       for (var y = y0; y < H + U; y += U) for (var x = x0; x < W + U; x += U) {
         var dx = cx - x, dy = cy - y, d = Math.sqrt(dx * dx + dy * dy);
         if (a > .01 && d < R && d > .5) { var f = 1 - d / R, m = Math.min(d * .6, PULL * f * f * a) / d; near.push(x + dx * m, y + dy * m, f * a); continue; }
-        ctx.moveTo(x + 1.3, y); ctx.arc(x, y, 1.3, 0, 6.2832);
+        if (!reveal) { ctx.moveTo(x + 1.3, y); ctx.arc(x, y, 1.3, 0, 6.2832); }
       }
       ctx.fill();
       // pulled dots darken a little as they gather (same size)
       for (var i = 0; i < near.length; i += 3) {
-        var k = near[i + 2]; ctx.fillStyle = 'rgba(138,142,156,' + (.45 + .4 * k) + ')';
+        var k = near[i + 2]; ctx.fillStyle = 'rgba(138,142,156,' + (reveal ? Math.min(1, k * 1.6) * .8 : .45 + .4 * k) + ')';
         ctx.beginPath(); ctx.arc(near[i], near[i + 1], 1.3, 0, 6.2832); ctx.fill();
       }
       if (Math.abs(mx - cx) > .2 || Math.abs(my - cy) > .2 || Math.abs(want - a) > .005) kick();
@@ -149,6 +151,7 @@
     root.addEventListener('mouseleave', function () { want = 0; kick(); });
     addEventListener('scroll', kick, { passive: true });
     addEventListener('resize', size);
+    document.addEventListener('sk:grid', kick);
     size();
   }
 
