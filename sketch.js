@@ -1,0 +1,224 @@
+// Drafting-sketch layer: pencil construction lines that appear on hover, on
+// page load and in diagrams. Never drawn over work at rest. No libraries.
+//   1. Card hover: gray pencil guides past the cover's corners
+//   3. Dot grid: crosshair guides near the cursor, snapping to grid dots (+ mark)
+//   4. Page transition: frames and text blocks sketch in, top down and left to
+//      right, then content fills in. Only on moves between pages (see <head>).
+//   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
+//      (on hold: no page uses it yet)
+//  10. Title-block footer: revision date (per deploy) and sheet number
+(function () {
+  var root = document.documentElement;
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // ---------- pencil line ----------
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  // A straight pencil stroke from (x1,y1) to (x2,y2): 2 to 3 slightly wobbly
+  // passes that overshoot the ends, like a drafter's construction line.
+  function pencil(x1, y1, x2, y2, seed, o) {
+    o = o || {};
+    var R = rng(seed || 1), over = o.over == null ? 6 : o.over, wob = o.wob == null ? .8 : o.wob;
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    var g = document.createElementNS(NS, 'g'), passes = o.passes || (R() < .5 ? 3 : 2);
+    for (var p = 0; p < passes; p++) {
+      var a = -over * R() - (p ? 0 : over * .3), b = L + over * R(), off = (R() - .5) * wob * 1.4;
+      var amp = wob * (.4 + R() * .6), ph = R() * 6.28, n = Math.max(4, Math.round(L / 24)), d = '';
+      for (var i = 0; i <= n; i++) {
+        var t = i / n, s = a + (b - a) * t, j = off * (1 - t) + amp * Math.sin(t * 4.2 + ph) * Math.sin(Math.PI * t);
+        d += (i ? ' L' : 'M') + (x1 + ux * s + nx * j).toFixed(1) + ',' + (y1 + uy * s + ny * j).toFixed(1);
+      }
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d); path.setAttribute('pathLength', '1');
+      path.setAttribute('class', 'sk-stroke' + (p ? ' sk-ghost' : ''));
+      path.style.setProperty('--sk-i', p);
+      g.appendChild(path);
+    }
+    return g;
+  }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function label(svg, x, y, text, cls, rot) {
+    var t = el('text', { x: x, y: y, class: 'sk-label ' + (cls || ''), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, svg);
+    if (rot) t.setAttribute('transform', 'rotate(' + rot + ' ' + x + ' ' + y + ')');
+    t.textContent = text; return t;
+  }
+  // Dimension line with architect ticks (45° slashes) and a gap for the label.
+  function dim(svg, x1, y1, x2, y2, text, seed, cls) {
+    var g = el('g', { class: 'sk-dim ' + (cls || '') }, svg);
+    var horiz = Math.abs(y2 - y1) < Math.abs(x2 - x1), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, gap = text.length * 3.6 + 10;
+    if (horiz) { g.appendChild(pencil(x1, y1, mx - gap, y2, seed, { over: 0, wob: .5, passes: 2 })); g.appendChild(pencil(mx + gap, y1, x2, y2, seed + 1, { over: 0, wob: .5, passes: 2 })); }
+    else { g.appendChild(pencil(x1, y1, x2, my - gap, seed, { over: 0, wob: .5, passes: 2 })); g.appendChild(pencil(x1, my + gap, x2, y2, seed + 1, { over: 0, wob: .5, passes: 2 })); }
+    [[x1, y1], [x2, y2]].forEach(function (p, i) { g.appendChild(pencil(p[0] - 4, p[1] + 4, p[0] + 4, p[1] - 4, seed + 7 + i, { over: 1, wob: .2, passes: 1 })); });
+    label(g, mx, my, text, '', horiz ? 0 : -90);
+    return g;
+  }
+  window.sketchKit = { pencil: pencil, dim: dim, label: label };
+
+  // ---------- 1. Card hover: construction guides + dimension line ----------
+  function cardGuides() {
+    if (!fine) return;
+    document.querySelectorAll('.card').forEach(function (card, ci) {
+      var cover = card.querySelector('.cover'); if (!cover) return;
+      var svg;
+      function build() {
+        if (svg) svg.remove();
+        var w = cover.offsetWidth, h = cover.offsetHeight;
+        svg = el('svg', { class: 'sk-card', width: w, height: h, 'aria-hidden': 'true' });
+        svg.style.width = w + 'px'; svg.style.height = h + 'px';
+        var s = ci * 31 + 3, ext = 18;
+        // four edges, each running past both corners
+        svg.appendChild(pencil(-ext, 0, w + ext, 0, s, { over: 4 }));
+        svg.appendChild(pencil(-ext, h, w + ext, h, s + 1, { over: 4 }));
+        svg.appendChild(pencil(0, -ext, 0, h + ext, s + 2, { over: 4 }));
+        svg.appendChild(pencil(w, -ext, w, h + ext, s + 3, { over: 4 }));
+        card.appendChild(svg);
+      }
+      card.addEventListener('mouseenter', function () { if (!svg || svg.getAttribute('width') != cover.offsetWidth) build(); });
+      card.addEventListener('focusin', function () { if (!svg) build(); });
+      window.addEventListener('resize', function () { if (svg) { svg.remove(); svg = null; } });
+    });
+  }
+
+  // ---------- 3. Dot grid crosshair ----------
+  function crosshair() {
+    if (!fine || reduce || getComputedStyle(document.body).backgroundImage === 'none') return; // pages without the dot grid get none
+    var cv = document.createElement('canvas'); cv.className = 'sk-cross'; cv.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(cv, document.body.firstChild);
+    var ctx = cv.getContext('2d'), dpr = 1, W = 0, H = 0, U = 24;
+    var mx = -1e4, my = -1e4, cx = null, cy = null, alpha = 0, want = 0, raf = 0;
+    function size() { dpr = Math.min(2, devicePixelRatio || 1); W = root.clientWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; kick(); }
+    // Dots sit at x = W/2 + k*24 and y = k*24 in page coordinates (see body in styles.css).
+    function snap() { var ox = W / 2, sy = scrollY; return [ox + Math.round((mx - ox) / U) * U, Math.round((my + sy) / U) * U - sy]; }
+    function frame() {
+      raf = 0;
+      var t = snap();
+      if (cx == null) { cx = t[0]; cy = t[1]; }
+      cx += (t[0] - cx) * .32; cy += (t[1] - cy) * .32; alpha += (want - alpha) * .18;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (alpha > .01) {
+        var Rr = 168, gx = cx, gy = cy;
+        function line(x1, y1, x2, y2) {
+          var gr = ctx.createLinearGradient(x1, y1, x2, y2);
+          gr.addColorStop(0, 'rgba(115,121,140,0)'); gr.addColorStop(.5, 'rgba(115,121,140,' + (.42 * alpha) + ')'); gr.addColorStop(1, 'rgba(115,121,140,0)');
+          ctx.strokeStyle = gr; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        }
+        line(gx - Rr, gy + .5, gx + Rr, gy + .5); line(gx + .5, gy - Rr, gx + .5, gy + Rr);
+        // a small vermilion + marks the snapped dot
+        ctx.strokeStyle = 'rgba(242,84,45,' + alpha + ')'; ctx.lineWidth = 1.25; ctx.beginPath();
+        ctx.moveTo(t[0] - 5, t[1]); ctx.lineTo(t[0] + 5, t[1]); ctx.moveTo(t[0], t[1] - 5); ctx.lineTo(t[0], t[1] + 5); ctx.stroke();
+      }
+      if (Math.abs(t[0] - cx) > .3 || Math.abs(t[1] - cy) > .3 || Math.abs(want - alpha) > .01) kick();
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; want = root.hasAttribute('data-sk-cross-off') ? 0 : 1; kick(); }, { passive: true });
+    document.addEventListener('pointerleave', function () { want = 0; kick(); });
+    root.addEventListener('mouseleave', function () { want = 0; kick(); });
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', size);
+    size();
+  }
+
+  // ---------- 4. Page transition: sketch the frames, then fill in ----------
+  var FRAMES = '.cover, .cs-cover, .panel, .portrait, .play-grid .tile, figure img, .shot';
+  var TEXT = 'main h1, main h2, main h3, main p, main li, main .label, main .btn';
+  function sketchIn(force) {
+    if (reduce) { root.classList.remove('sk-pre'); return; }
+    if (!force && !root.classList.contains('sk-pre')) return;
+    var vw = innerWidth, vh = innerHeight, boxes = [];
+    var svg = el('svg', { class: 'sk-in', 'aria-hidden': 'true', width: vw, height: vh });
+    function keep(r, cls) { if (r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < vh && boxes.length < 80) boxes.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, cls: cls }); }
+    document.querySelectorAll(FRAMES).forEach(function (e) { keep(e.getBoundingClientRect(), ''); });
+    // each text element becomes the block its text will sit in
+    document.querySelectorAll(TEXT).forEach(function (e) {
+      if (e.closest('.cover, .cs-cover, .panel, [data-redline], .site-footer') || (e.parentElement && e.parentElement.closest(TEXT))) return;
+      var rg = document.createRange(); rg.selectNodeContents(e);
+      var u = null;
+      Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width < 2) return; u = u ? { left: Math.min(u.left, r.left), top: Math.min(u.top, r.top), right: Math.max(u.right, r.right), bottom: Math.max(u.bottom, r.bottom) } : { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; });
+      if (u) { u.left -= 3; u.right += 3; u.top -= 1; u.bottom += 1; u.width = u.right - u.left; u.height = u.bottom - u.top; keep(u, 'sk-text'); }
+    });
+    // top down, then left to right: the delay follows each block's position
+    boxes.sort(function (p, q) { return (p.t - q.t) || (p.l - q.l); });
+    boxes.forEach(function (q, n) {
+      var d = Math.max(0, q.t) / vh * 300 + q.l / vw * 90, sd = n * 7 + 1;
+      var g = el('g', { class: q.cls }, svg);
+      [[q.l, q.t, q.r, q.t, 0], [q.l, q.t, q.l, q.b, 50], [q.r, q.t, q.r, q.b, 70], [q.l, q.b, q.r, q.b, 110]].forEach(function (e, i) {
+        var line = pencil(e[0], e[1], e[2], e[3], sd + i, { over: q.cls ? 4 : 10, wob: q.cls ? .5 : .8 });
+        line.style.setProperty('--sk-d', Math.round(d + e[4]) + 'ms'); g.appendChild(line);
+      });
+    });
+    document.body.appendChild(svg);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add('on'); }); });
+    setTimeout(function () { root.classList.remove('sk-pre'); svg.classList.add('fill'); }, 560);
+    setTimeout(function () { svg.remove(); }, 1300);
+  }
+  window.sketchReplay = function () { root.classList.add('sk-pre'); window.scrollTo(0, 0); setTimeout(function () { sketchIn(true); }, 30); };
+
+  // ---------- 5. Redlines ----------
+  function redlines() {
+    document.querySelectorAll('[data-redline]').forEach(function (box, bi) {
+      var host = box.parentNode, svg;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      function build() {
+        if (svg) svg.remove();
+        var hb = host.getBoundingClientRect(), b = box.getBoundingClientRect(), cs = getComputedStyle(box);
+        var ox = b.left - hb.left, oy = b.top - hb.top, w = b.width, h = b.height, s = bi * 50 + 11;
+        svg = el('svg', { class: 'sk-redline', 'aria-hidden': 'true', width: hb.width, height: hb.height });
+        var g = el('g', { transform: 'translate(' + ox + ',' + oy + ')' }, svg);
+        var pl = parseFloat(cs.paddingLeft), pt = parseFloat(cs.paddingTop), r = parseFloat(cs.borderTopLeftRadius);
+        // spacing as tinted bands with a value pill, like a Figma redline
+        function band(x, y, bw, bh, val, px, py) {
+          var gb = el('g', { class: 'sk-band' }, g);
+          el('rect', { x: x, y: y, width: bw, height: bh, 'clip-path': 'url(#skclip' + bi + ')' }, gb);
+          var tw = String(val).length * 6.4 + 10;
+          el('rect', { class: 'sk-pill', x: px - tw / 2, y: py - 8, width: tw, height: 16, rx: 8 }, gb);
+          var t = el('text', { x: px, y: py, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, gb); t.textContent = val;
+        }
+        var cp = el('clipPath', { id: 'skclip' + bi }, el('defs', {}, g)); el('rect', { width: w, height: h, rx: r || 0 }, cp);
+        var pr = parseFloat(cs.paddingRight), pb = parseFloat(cs.paddingBottom);
+        if (pt) band(0, 0, w, pt, Math.round(pt), w / 2, pt / 2);
+        if (pl) band(0, pt, pl, h - pt - pb, Math.round(pl), pl / 2, h / 2);
+        if (pb) band(0, h - pb, w, pb, Math.round(pb), w / 2, h - pb / 2);
+        // corner radius
+        if (r) { var k = el('g', { class: 'sk-dim sk-red' }, g); k.appendChild(pencil(r * .29, r * .29, -18, -18, s + 4, { over: 0, wob: .3, passes: 1 })); label(k, -32, -26, 'R ' + Math.round(r)); }
+        // gaps between stacked children
+        var kids = box.querySelectorAll('[data-rl-gap]');
+        for (var i = 1; i < kids.length; i++) {
+          var a = kids[i - 1].getBoundingClientRect(), c = kids[i].getBoundingClientRect(), gp = Math.round(c.top - a.bottom);
+          if (gp > 0) band(pl, a.bottom - b.top, w - pl - pr, gp, gp, w - pr - 16, a.bottom - b.top + gp / 2);
+        }
+        // type specs: bracket on the left, spec outside the box on the right
+        box.querySelectorAll('[data-rl-type]').forEach(function (t, j) {
+          var tr = t.getBoundingClientRect(), tc = getComputedStyle(t), y1 = tr.top - b.top, y2 = tr.bottom - b.top, ym = (y1 + y2) / 2;
+          var kk = el('g', { class: 'sk-dim sk-red' }, g);
+          kk.appendChild(pencil(tr.right - b.left + 6, ym, w + 22, ym, s + 30 + j, { over: 0, wob: .3, passes: 1 }));
+          var fam = tc.fontFamily.split(',')[0].replace(/["']/g, '');
+          var lab = label(kk, w + 26, ym, fam + ' ' + Math.round(parseFloat(tc.fontSize)) + '/' + Math.round(parseFloat(tc.lineHeight) || 0) + ' · ' + tc.fontWeight);
+          lab.setAttribute('text-anchor', 'start');
+        });
+        host.appendChild(svg);
+      }
+      function on() { build(); requestAnimationFrame(function () { svg.classList.add('on'); }); }
+      function off() { if (svg) svg.classList.remove('on'); }
+      box.addEventListener('mouseenter', on); box.addEventListener('mouseleave', off);
+      box.addEventListener('focusin', on); box.addEventListener('focusout', off);
+      var tg = host.querySelector('[data-redline-toggle]');
+      if (tg) tg.addEventListener('click', function () { var p = tg.getAttribute('aria-pressed') === 'true'; tg.setAttribute('aria-pressed', !p); p ? off() : on(); });
+    });
+  }
+
+  // ---------- 10. Title block: revision date + sheet number ----------
+  function titleBlock() {
+    var d = new Date(document.lastModified); if (isNaN(d)) d = new Date();
+    var rev = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+    document.querySelectorAll('[data-rev]').forEach(function (e) { e.textContent = rev; });
+    var SHEETS = ['index.html', 'about.html', 'play.html', 'contact.html', 'realinsight-design-system.html', 'case-study.html', 'nda-case-study.html'];
+    var file = location.pathname.split('/').pop() || 'index.html', i = SHEETS.indexOf(file);
+    var no = document.body.getAttribute('data-sheet') || String(i < 0 ? 1 : i + 1).padStart(2, '0');
+    document.querySelectorAll('[data-sheet-no]').forEach(function (e) { e.textContent = no; });
+    document.querySelectorAll('[data-sheet-of]').forEach(function (e) { e.textContent = String(SHEETS.length).padStart(2, '0'); });
+  }
+
+  function init() { cardGuides(); crosshair(); redlines(); titleBlock(); sketchIn(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
