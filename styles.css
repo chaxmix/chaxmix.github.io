@@ -441,3 +441,6 @@ html #started figure { border-radius: 22px !important; }
 html .v2 .ft-card, html .field input, html .field textarea, html .field select { border-radius: 20px; }
 html .phone { border-radius: 52px; }html .phone .screen { border-radius: 40px; }html .chart-card { border-radius: 32px; }
 }
+
+/* Text selection: vermilion text on a translucent vermilion tint (4.8:1 on white). */
+::selection { color: #BD3614; background: rgba(242, 84, 45, .14); }
