@@ -32,14 +32,6 @@
 /* No background grid (her call, 2026-12-05): plain background. The layout still snaps to 24px steps. */
 body { background-image: none; }
 
-/* 4. Page transition */
-.sk-pre main, .sk-pre .site-footer { opacity: 0; }
-main, .site-footer { transition: opacity .35s ease; }
-.sk-in { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: visible; }
-.sk-in .sk-stroke { stroke-opacity: .4; transition: stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--sk-d, 0ms) + var(--sk-i, 0) * 30ms); }
-.sk-in.on .sk-stroke { stroke-dashoffset: 0; }
-.sk-in.fill { opacity: 0; transition: opacity .5s ease; }
-
 /* 5. Redlines on real work */
 .sk-redline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 2; }
 .sk-redline .sk-stroke { stroke: var(--sk-red); stroke-opacity: .9; transition: stroke-dashoffset .2s ease-in; }
@@ -67,6 +59,6 @@ main, .site-footer { transition: opacity .35s ease; }
 .tb-box .k { font: 500 9px/11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
 .tb-box .v { font: 500 12px/16px var(--mono); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-@media (prefers-reduced-motion: reduce) { .sk-stroke { stroke-dashoffset: 0 !important; } .sk-in { display: none; } .sk-pre main, .sk-pre .site-footer { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sk-stroke { stroke-dashoffset: 0 !important; } }
 
 @media (max-width: 600px) { .tb-box { width: 100%; grid-template-columns: 64px minmax(0, 1.4fr) minmax(0, 1fr); } }
