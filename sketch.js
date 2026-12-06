@@ -2,8 +2,8 @@
 // page load and in diagrams. Never drawn over work at rest. No libraries.
 //   1. Card hover: gray pencil guides past the cover's corners
 //   3. Crosshair cursor (CSS) + fluid grid: dots near the cursor drift toward it
-//   4. Page transition: frames and text blocks sketch in, top down and left to
-//      right, then content fills in. Only on moves between pages (see <head>).
+//   4. Page transition: margin lines, then section lines top down; each section
+//      fades in after its line. Only on moves between pages (see <head>).
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
 //      (on hold: no page uses it yet)
 //  10. Title-block footer: revision date (per deploy) and sheet number
@@ -152,57 +152,47 @@
     size();
   }
 
-  // ---------- 4. Page transition: sketch the frames, then fill in ----------
-  var FRAMES = '.cover, .cs-cover, .panel, .portrait, .play-grid .tile, figure img, .shot';
-  var TEXT = 'main h1, main h2, main h3, main p, main li, main .label, main .btn';
+  // ---------- 4. Page transition: margin and section lines, then fill in ----------
+  // Like a drafter setting up a sheet: the two vertical margin lines of the
+  // content column are drawn first, then a horizontal line at the top of each
+  // section, top down. Each section fades in once its line is drawn.
   function sketchIn(force) {
     if (reduce) { root.classList.remove('sk-pre'); return; }
     if (!force && !root.classList.contains('sk-pre')) return;
-    var vw = innerWidth, vh = innerHeight, boxes = [];
+    var main = document.querySelector('main'), foot = document.querySelector('.site-footer');
+    if (!main) { root.classList.remove('sk-pre'); return; }
+    var vw = innerWidth, vh = innerHeight, SWEEP = 520, DRAW = 380;
     var svg = el('svg', { class: 'sk-in', 'aria-hidden': 'true', width: vw, height: vh });
-    function keep(r, cls, e) { if (r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < vh && boxes.length < 80) boxes.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, cls: cls, e: e }); }
-    document.querySelectorAll(FRAMES).forEach(function (e) { keep(e.getBoundingClientRect(), '', e); });
-    // each text element becomes the block its text will sit in
-    document.querySelectorAll(TEXT).forEach(function (e) {
-      if (e.closest('.cover, .cs-cover, .panel, [data-redline], .site-footer') || (e.parentElement && e.parentElement.closest(TEXT))) return;
-      var rg = document.createRange(); rg.selectNodeContents(e);
-      var u = null;
-      Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width < 2) return; u = u ? { left: Math.min(u.left, r.left), top: Math.min(u.top, r.top), right: Math.max(u.right, r.right), bottom: Math.max(u.bottom, r.bottom) } : { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; });
-      if (u) { u.left -= 3; u.right += 3; u.top -= 1; u.bottom += 1; u.width = u.right - u.left; u.height = u.bottom - u.top; keep(u, 'sk-text', e); }
+    // margins: the content column's left and right edges
+    var mr = main.getBoundingClientRect(), mcs = getComputedStyle(main);
+    var L = mr.left + parseFloat(mcs.paddingLeft), R = mr.right - parseFloat(mcs.paddingRight);
+    [[L, 1], [R, 2]].forEach(function (m) {
+      var g = pencil(m[0], -12, m[0], vh + 12, 90 + m[1], { over: 0, wob: .7 });
+      g.style.setProperty('--sk-d', (m[1] - 1) * 60 + 'ms'); svg.appendChild(g);
     });
-    // top down, then left to right: each block starts when the sweep reaches its top
-    var SWEEP = 650;
-    boxes.sort(function (p, q) { return (p.t - q.t) || (p.l - q.l); });
-    boxes.forEach(function (q, n) {
-      var d = Math.max(0, q.t) / vh * SWEEP + q.l / vw * 80, sd = n * 7 + 1;
-      var g = el('g', { class: q.cls }, svg);
-      [[q.l, q.t, q.r, q.t, 0], [q.l, q.t, q.l, q.b, 60], [q.r, q.t, q.r, q.b, 90], [q.l, q.b, q.r, q.b, 160]].forEach(function (e, i) {
-        var line = pencil(e[0], e[1], e[2], e[3], sd + i, { over: q.cls ? 4 : 10, wob: q.cls ? .5 : .8 });
-        line.style.setProperty('--sk-d', Math.round(d + e[4]) + 'ms'); g.appendChild(line);
-      });
-      q.g = g; q.d = d;
+    // sections: a full-width line at the top of each one on screen
+    var parts = Array.prototype.filter.call(main.children, function (e) { var r = e.getBoundingClientRect(); return r.height > 4 && r.top < vh && r.bottom > 0; });
+    if (foot && foot.getBoundingClientRect().top < vh) parts.push(foot);
+    var shown = [];
+    parts.forEach(function (e, i) {
+      var t = Math.max(8, e.getBoundingClientRect().top), d = 140 + t / vh * SWEEP;
+      var g = pencil(-12, t, vw + 12, t, 40 + i, { over: 0, wob: .7 });
+      g.style.setProperty('--sk-d', Math.round(d) + 'ms'); svg.appendChild(g);
+      e.style.animation = 'none'; e.style.transition = 'none'; e.style.opacity = '0'; shown.push(e);
+      setTimeout(function () { e.style.transition = 'opacity .4s ease'; e.style.opacity = '1'; }, d + DRAW * .6);
     });
+    if (foot && shown.indexOf(foot) < 0) { foot.style.transition = 'none'; foot.style.opacity = '0'; shown.push(foot); setTimeout(function () { foot.style.transition = 'opacity .4s ease'; foot.style.opacity = '1'; }, SWEEP + 300); }
+    main.style.transition = 'none';
     document.body.appendChild(svg);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add('on'); }); });
-    // each block fills in as soon as its own sketch is done, so the page
-    // appears in the same top-down order; its outline lifts off as it does
-    var foot = document.querySelector('.site-footer'), main = document.querySelector('main'), touched = [];
-    [main, foot].forEach(function (e) { if (e) e.style.transition = 'none'; });
-    if (foot) foot.style.opacity = '0';
-    boxes.forEach(function (q) {
-      var e = q.e; if (!e || touched.indexOf(e) >= 0) return; touched.push(e);
-      e.style.transition = 'none'; e.style.opacity = '0';
-      setTimeout(function () { e.style.transition = 'opacity .4s ease'; e.style.opacity = '1'; q.g.classList.add('done'); }, q.d + 400);
-    });
     void document.body.offsetHeight; // commit the hidden state before showing main
     root.classList.remove('sk-pre');
-    // anything that had no outline (below the fold, footer) comes in at the end
-    setTimeout(function () { if (foot) { foot.style.transition = 'opacity .4s ease'; foot.style.opacity = ''; } }, SWEEP + 400);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add('on'); }); });
+    // the construction lines lift off once the page is in
+    setTimeout(function () { svg.classList.add('fill'); }, SWEEP + 500);
     setTimeout(function () {
       svg.remove();
-      touched.forEach(function (e) { e.style.opacity = ''; e.style.transition = ''; });
-      [main, foot].forEach(function (e) { if (e) { e.style.transition = ''; e.style.opacity = ''; } });
-    }, SWEEP + 1200);
+      shown.concat(main).forEach(function (e) { e.style.opacity = ''; e.style.transition = ''; e.style.animation = ''; });
+    }, SWEEP + 1100);
   }
   window.sketchReplay = function () { root.classList.add('sk-pre'); window.scrollTo(0, 0); setTimeout(function () { sketchIn(true); }, 30); };
 
