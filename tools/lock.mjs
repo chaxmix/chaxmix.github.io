@@ -72,7 +72,7 @@ function lockPage(payload, title) {
   <title>${title}</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="../styles.css?v=202611252315">
-  <link rel="stylesheet" href="../sketch.css?v=202612060145">
+  <link rel="stylesheet" href="../sketch.css?v=202612060205">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 </head>
 <body>
