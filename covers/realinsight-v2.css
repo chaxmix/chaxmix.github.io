@@ -270,7 +270,7 @@ main.ri.v2 > section > div { min-width: 0; }
 .ri-toc ol > li > a { position: relative; margin-left: 0; padding: 7px 0 7px 18px; border-left: 0; }
 .ri-toc ol > li > a::before { content: ""; position: absolute; left: 2px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23F2542D' d='M8.00 4.00L7.99 5.77L7.94 6.33L7.88 6.72L7.78 7.03L7.65 7.28L7.48 7.48L7.28 7.65L7.03 7.78L6.72 7.88L6.33 7.94L5.77 7.99L4.00 8.00L2.23 7.99L1.67 7.94L1.28 7.88L0.97 7.78L0.72 7.65L0.52 7.48L0.35 7.28L0.22 7.03L0.12 6.72L0.06 6.33L0.01 5.77L0.00 4.00L0.01 2.23L0.06 1.67L0.12 1.28L0.22 0.97L0.35 0.72L0.52 0.52L0.72 0.35L0.97 0.22L1.28 0.12L1.67 0.06L2.23 0.01L4.00 0.00L5.77 0.01L6.33 0.06L6.72 0.12L7.03 0.22L7.28 0.35L7.48 0.52L7.65 0.72L7.78 0.97L7.88 1.28L7.94 1.67L7.99 2.23Z'/%3E%3C/svg%3E") center/contain no-repeat; opacity: 0; transform: scale(.4); transition: opacity .2s ease, transform .25s cubic-bezier(.3,1.6,.5,1); }
 .ri-toc ol > li > a.is-on { color: #C73A17; font-weight: 600; }
-.ri-toc ol > li > a.is-on::before { opacity: 1; transform: none; }
+.ri-toc ol > li > a.is-on::before { opacity: 1; transform: rotate(-45deg); } /* soft diamond, spins in like the cursor */
 .ri-toc-sub { padding: 2px 0 8px 32px; gap: 8px; }
 .ri-toc-sub a { font-size: 13px; }
 .ri-toc-sub a.is-on { color: #1d1d1f; }
