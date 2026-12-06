@@ -29,11 +29,8 @@
   html[data-cur="text"] body:not(.ri-page), html[data-cur="text"] body:not(.ri-page) * { cursor: var(--cur-text) !important; }
   html[data-cur="link"] body:not(.ri-page), html[data-cur="link"] body:not(.ri-page) * { cursor: var(--cur-link) !important; }
 }
-/* Grid: the background is plain at rest. With a mouse, sketch.js draws a soft patch
-   of the 24px dot grid around the cursor, and those dots drift toward it. Touch and
-   reduced motion get the plain background. The layout still snaps to the grid. */
+/* No background grid (her call, 2026-12-05): plain background. The layout still snaps to 24px steps. */
 body { background-image: none; }
-.sk-dots { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
 
 /* 4. Page transition */
 .sk-pre main, .sk-pre .site-footer { opacity: 0; }
