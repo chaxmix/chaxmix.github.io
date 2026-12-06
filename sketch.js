@@ -83,7 +83,8 @@
   //    link or button -> square, a text glyph -> I, anything else -> +.
   //    Text counts only where its letters are, not the empty part of a line.
   function cursorState() {
-    if (!fine || document.body.classList.contains('ri-page')) return;
+    if (!fine) return;
+    var KEEP = 'input[type="range"], .ri-slider'; // controls with their own cursor (before/after slider)
     var LINK = 'a[href], button, [role="tab"], [role="button"], label, select, summary', FIELD = 'input, textarea, [contenteditable]';
     var px = 0, py = 0, raf = 0, cur = '';
     function caret(x, y) {
@@ -100,7 +101,8 @@
     function decide() {
       raf = 0;
       var t = document.elementFromPoint(px, py), st = 'plus';
-      if (t && t.closest(LINK)) st = 'link';
+      if (t && t.closest(KEEP)) st = 'keep';
+      else if (t && t.closest(LINK)) st = 'link';
       else if (t && t.closest(FIELD)) st = 'text';
       else if (t && getComputedStyle(t).userSelect !== 'none' && onGlyph(px, py)) st = 'text';
       if (st !== cur) { cur = st; root.setAttribute('data-cur', st); }
