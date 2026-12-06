@@ -1,0 +1,76 @@
+/* Drafting-sketch layer (see sketch.js). Pencil gray for construction,
+   vermilion for redlines. Lines only appear on hover, on load and in diagrams. */
+:root { --sk-pencil: #8a8e9c; --sk-red: #f2542d; --sk-red-ink: #c73a17; }
+
+.sk-stroke { fill: none; stroke: var(--sk-pencil); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sk-ghost { stroke-width: .6; stroke-opacity: .5; }
+.sk-label { font: 500 10px/1 var(--mono); fill: var(--faint); letter-spacing: .02em; opacity: 0; }
+
+/* 1. Card hover guides. Drawn outside the cover, never over it. */
+.card { position: relative; }
+.sk-card { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 3; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.card:hover .sk-card, .card:focus-visible .sk-card { transform: translateY(-4px); }
+.sk-card .sk-stroke { stroke-opacity: .7; transition: stroke-dashoffset .22s ease-in; }
+.card:hover .sk-card .sk-stroke, .card:focus-visible .sk-card .sk-stroke { stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.3,.7,.2,1) calc(var(--sk-i, 0) * 70ms); }
+.sk-red .sk-stroke { stroke: var(--sk-red); stroke-opacity: .9; }
+.sk-red .sk-label { fill: var(--sk-red-ink); }
+
+/* 3. Crosshair cursor: on dot-grid pages the mouse cursor itself is a vermilion +.
+   Over text it is a plain vermilion I, over links and cards a filled vermilion
+   square the same size as the +. sketch.js checks what is really under the
+   pointer (a glyph, a link, or empty space) and sets html[data-cur]; the static
+   rules are the fallback before it runs. Mouse only. */
+:root { --cur-plus: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v18M3%2012h18%22%20fill%3D%22none%22%20stroke%3D%22%23f2542d%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 12 12, crosshair; --cur-text: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v18%22%20fill%3D%22none%22%20stroke%3D%22%23f2542d%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 12 12, text; --cur-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22%23f2542d%22/%3E%3C/svg%3E") 12 12, pointer; }
+@media (hover: hover) and (pointer: fine) {
+  body:not(.ri-page) { cursor: var(--cur-plus); }
+  body:not(.ri-page) :is(a, button, [role="tab"], label, select, a *, button *) { cursor: var(--cur-link); }
+  body:not(.ri-page) :is(input, textarea) { cursor: var(--cur-text); }
+  html[data-cur="plus"] body:not(.ri-page), html[data-cur="plus"] body:not(.ri-page) * { cursor: var(--cur-plus) !important; }
+  html[data-cur="text"] body:not(.ri-page), html[data-cur="text"] body:not(.ri-page) * { cursor: var(--cur-text) !important; }
+  html[data-cur="link"] body:not(.ri-page), html[data-cur="link"] body:not(.ri-page) * { cursor: var(--cur-link) !important; }
+}
+/* Fluid grid: sketch.js draws the dots on a canvas so the ones near the cursor can
+   drift toward it. The CSS dots stay as the fallback (touch, reduced motion). */
+html.sk-grid body { background-image: none; }
+.sk-dots { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
+
+/* 4. Page transition */
+.sk-pre main, .sk-pre .site-footer { opacity: 0; }
+main, .site-footer { transition: opacity .35s ease; }
+.sk-in { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: visible; }
+.sk-in .sk-stroke { stroke-opacity: .75; transition: stroke-dashoffset .32s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--sk-d, 0ms) + var(--sk-i, 0) * 30ms); }
+.sk-in .sk-text .sk-stroke { stroke: #a9adbb; stroke-opacity: .7; }
+.sk-in .sk-text .sk-ghost { stroke-opacity: .35; }
+.sk-in.on .sk-stroke { stroke-dashoffset: 0; }
+.sk-in g.done { opacity: 0; transition: opacity .4s ease; }
+
+/* 5. Redlines on real work */
+.sk-redline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 2; }
+.sk-redline .sk-stroke { stroke: var(--sk-red); stroke-opacity: .9; transition: stroke-dashoffset .2s ease-in; }
+.sk-redline .sk-label { fill: var(--sk-red-ink); font-size: 10.5px; transition: opacity .12s; }
+.sk-redline .sk-label { font-size: 11px; }
+.sk-band { opacity: 0; transition: opacity .15s; }
+.sk-band > rect:first-child { fill: rgba(242,84,45,.14); }
+.sk-band .sk-pill { fill: var(--sk-red); }
+.sk-band text { font: 600 10px/1 var(--mono); fill: #fff; }
+.sk-redline.on .sk-band { opacity: 1; transition: opacity .25s .1s; }
+.sk-redline.on .sk-stroke { stroke-dashoffset: 0; transition: stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1) calc(var(--sk-i, 0) * 60ms); }
+.sk-redline.on .sk-label { opacity: 1; transition: opacity .2s .3s; }
+[data-redline] { cursor: crosshair; }
+[data-redline-toggle] { font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+[data-redline-toggle][aria-pressed="true"] { color: var(--accent-ink); border-color: var(--accent); }
+
+/* 10. Title-block footer: links on the left, a drawing-sheet title block on the right */
+.site-footer .wrap.tb-corner { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; padding-block: 24px 48px; }
+.tb-corner .left { display: grid; gap: 0; line-height: 24px; }
+.tb-box { --tb-line: #d9dbe3; display: grid; grid-template-columns: 72px minmax(0, 160px) minmax(0, 112px); grid-template-rows: 36px 36px; border: 1px solid var(--tb-line); background: rgba(251,251,253,.85); }
+.tb-box > * { border-left: 1px solid var(--tb-line); border-top: 1px solid var(--tb-line); padding: 4px 10px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.tb-box .s { grid-row: 1 / 3; border-left: 0; border-top: 0; align-items: center; }
+.tb-box .s svg { width: 44px; height: 44px; overflow: visible; }
+.tb-box > :nth-child(2), .tb-box > :nth-child(3) { border-top: 0; }
+.tb-box .k { font: 500 9px/11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.tb-box .v { font: 500 12px/16px var(--mono); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (prefers-reduced-motion: reduce) { .sk-stroke { stroke-dashoffset: 0 !important; } .sk-in { display: none; } .sk-pre main, .sk-pre .site-footer { opacity: 1; } }
+
+@media (max-width: 600px) { .tb-box { width: 100%; grid-template-columns: 64px minmax(0, 1.4fr) minmax(0, 1fr); } }
