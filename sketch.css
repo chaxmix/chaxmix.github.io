@@ -10,7 +10,7 @@
 .card { position: relative; }
 .sk-card { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 3; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .card:hover .sk-card, .card:focus-visible .sk-card { transform: translateY(-4px); }
-.sk-card .sk-stroke { stroke-opacity: .7; transition: stroke-dashoffset .22s ease-in; }
+.sk-card .sk-stroke { stroke-opacity: .38; transition: stroke-dashoffset .22s ease-in; }
 .card:hover .sk-card .sk-stroke, .card:focus-visible .sk-card .sk-stroke { stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.3,.7,.2,1) calc(var(--sk-i, 0) * 70ms); }
 .sk-red .sk-stroke { stroke: var(--sk-red); stroke-opacity: .9; }
 .sk-red .sk-label { fill: var(--sk-red-ink); }
@@ -38,7 +38,7 @@ html.sk-grid body { background-image: none; }
 .sk-pre main, .sk-pre .site-footer { opacity: 0; }
 main, .site-footer { transition: opacity .35s ease; }
 .sk-in { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: visible; }
-.sk-in .sk-stroke { stroke-opacity: .75; transition: stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--sk-d, 0ms) + var(--sk-i, 0) * 30ms); }
+.sk-in .sk-stroke { stroke-opacity: .4; transition: stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--sk-d, 0ms) + var(--sk-i, 0) * 30ms); }
 .sk-in.on .sk-stroke { stroke-dashoffset: 0; }
 .sk-in.fill { opacity: 0; transition: opacity .5s ease; }
 
