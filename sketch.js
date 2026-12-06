@@ -1,6 +1,5 @@
 // Drafting-sketch layer: pencil construction lines that appear on hover, on
 // page load and in diagrams. Never drawn over work at rest. No libraries.
-//   1. Card hover: gray pencil guides past the cover's corners
 //   3. Crosshair cursor: + / I / square, decided by what is under the pointer
 //   4. (page transition removed; styles.css float-in is used)
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
@@ -54,30 +53,7 @@
   }
   window.sketchKit = { pencil: pencil, dim: dim, label: label };
 
-  // ---------- 1. Card hover: construction guides + dimension line ----------
-  function cardGuides() {
-    if (!fine) return;
-    document.querySelectorAll('.card').forEach(function (card, ci) {
-      var cover = card.querySelector('.cover'); if (!cover) return;
-      var svg;
-      function build() {
-        if (svg) svg.remove();
-        var w = cover.offsetWidth, h = cover.offsetHeight;
-        svg = el('svg', { class: 'sk-card', width: w, height: h, 'aria-hidden': 'true' });
-        svg.style.width = w + 'px'; svg.style.height = h + 'px';
-        var s = ci * 31 + 3, ext = 18;
-        // four edges, each running past both corners
-        svg.appendChild(pencil(-ext, 0, w + ext, 0, s, { over: 4 }));
-        svg.appendChild(pencil(-ext, h, w + ext, h, s + 1, { over: 4 }));
-        svg.appendChild(pencil(0, -ext, 0, h + ext, s + 2, { over: 4 }));
-        svg.appendChild(pencil(w, -ext, w, h + ext, s + 3, { over: 4 }));
-        card.appendChild(svg);
-      }
-      card.addEventListener('mouseenter', function () { if (!svg || svg.getAttribute('width') != cover.offsetWidth) build(); });
-      card.addEventListener('focusin', function () { if (!svg) build(); });
-      window.addEventListener('resize', function () { if (svg) { svg.remove(); svg = null; } });
-    });
-  }
+  // 1. Card hover guides: removed (her call).
 
   // 3. Crosshair cursor: decide from what is really under the pointer.
   //    link or button -> square, a text glyph -> I, anything else -> +.
@@ -85,7 +61,7 @@
   function cursorState() {
     if (!fine) return;
     var KEEP = 'input[type="range"], .ri-slider'; // controls with their own cursor (before/after slider)
-    var LINK = 'a[href], button, [role="tab"], [role="button"], label, select, summary', FIELD = 'input, textarea, [contenteditable]';
+    var LINK = 'a[href], button, .nav-pill, [role="tab"], [role="button"], label, select, summary', FIELD = 'input, textarea, [contenteditable]';
     var px = 0, py = 0, raf = 0, cur = '';
     function caret(x, y) {
       if (document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(x, y); return p && p.offsetNode; }
@@ -179,6 +155,6 @@
     document.querySelectorAll('[data-sheet-of]').forEach(function (e) { e.textContent = String(SHEETS.length).padStart(2, '0'); });
   }
 
-  function init() { cardGuides(); cursorState(); redlines(); titleBlock(); }
+  function init() { cursorState(); redlines(); titleBlock(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
