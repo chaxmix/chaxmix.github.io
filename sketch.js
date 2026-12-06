@@ -1,6 +1,6 @@
 // Drafting-sketch layer: pencil construction lines that appear on hover, on
 // page load and in diagrams. Never drawn over work at rest. No libraries.
-//   3. Crosshair cursor: + / I / squircle, decided by what is under the pointer, morphing between them
+//   3. Cursor: squircle / smaller squircle on links / I on text, morphing between them
 //   4. (page transition removed; styles.css float-in is used)
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
 //      (on hold: no page uses it yet)
@@ -84,8 +84,9 @@
       if (st !== cur) { cur = st; root.setAttribute('data-cur', st); }
     }
     function queue() { if (!raf) raf = requestAnimationFrame(decide); }
-    // Drawn cursor: one element whose two bars morph between +, I and the
-    // squircle (CSS in sketch.css), since native cursor images can't animate.
+    // Drawn cursor: one element whose two pieces morph between the squircle,
+    // the smaller link squircle and the I (CSS in sketch.css), since native
+    // cursor images can't animate.
     var dot = document.createElement('div');
     dot.className = 'sk-cur'; dot.setAttribute('aria-hidden', 'true');
     dot.innerHTML = '<i class="v"></i><i class="h"></i>';
