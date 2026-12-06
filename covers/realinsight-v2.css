@@ -273,7 +273,7 @@ main.ri.v2 > section > div { min-width: 0; }
 .ri-toc ol > li > a.is-on::before { opacity: 1; transform: none; }
 .ri-toc-sub { padding: 2px 0 8px 32px; gap: 8px; }
 .ri-toc-sub a { font-size: 13px; }
-.ri-toc-sub a.is-on { color: #C73A17; }
+.ri-toc-sub a.is-on { color: #1d1d1f; }
 @media (prefers-reduced-motion: reduce) { .ri-toc ol > li > a::before { transition: none; } }
 .v2 h3[id] { scroll-margin-top: 112px; }
 /* /toc2 */
