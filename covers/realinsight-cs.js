@@ -185,7 +185,8 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
       items.forEach(el => el.classList.toggle('bm-lit', !!k && el.dataset.tags.split(' ').includes(k)));
     };
     const keyOf = e => { const n = e.target.closest && e.target.closest('[data-k]'); return n && map.contains(n) ? n.dataset.k : null; };
-    map.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && !pinned) show(keyOf(e)); });
+    // gaps between items keep the current branch lit, so quick moves don't flash
+    map.addEventListener('pointerover', e => { const k = keyOf(e); if (e.pointerType === 'mouse' && !pinned && k) show(k); });
     map.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) show(null); });
     map.addEventListener('focusin', e => show(keyOf(e)));
     map.addEventListener('focusout', () => show(pinned));
