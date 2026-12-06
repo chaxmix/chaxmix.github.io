@@ -1,7 +1,7 @@
 // Drafting-sketch layer: pencil construction lines that appear on hover, on
 // page load and in diagrams. Never drawn over work at rest. No libraries.
 //   1. Card hover: gray pencil guides past the cover's corners
-//   3. Dot grid: crosshair guides near the cursor, snapping to grid dots (+ mark)
+//   3. Dot grid: a vermilion + near the cursor that snaps to the nearest dot
 //   4. Page transition: frames and text blocks sketch in, top down and left to
 //      right, then content fills in. Only on moves between pages (see <head>).
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
@@ -97,16 +97,9 @@
       cx += (t[0] - cx) * .32; cy += (t[1] - cy) * .32; alpha += (want - alpha) * .18;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       if (alpha > .01) {
-        var Rr = 168, gx = cx, gy = cy;
-        function line(x1, y1, x2, y2) {
-          var gr = ctx.createLinearGradient(x1, y1, x2, y2);
-          gr.addColorStop(0, 'rgba(115,121,140,0)'); gr.addColorStop(.5, 'rgba(115,121,140,' + (.42 * alpha) + ')'); gr.addColorStop(1, 'rgba(115,121,140,0)');
-          ctx.strokeStyle = gr; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-        }
-        line(gx - Rr, gy + .5, gx + Rr, gy + .5); line(gx + .5, gy - Rr, gx + .5, gy + Rr);
-        // a small vermilion + marks the snapped dot
-        ctx.strokeStyle = 'rgba(242,84,45,' + alpha + ')'; ctx.lineWidth = 1.25; ctx.beginPath();
-        ctx.moveTo(t[0] - 5, t[1]); ctx.lineTo(t[0] + 5, t[1]); ctx.moveTo(t[0], t[1] - 5); ctx.lineTo(t[0], t[1] + 5); ctx.stroke();
+        // a vermilion + that glides to the nearest dot
+        ctx.strokeStyle = 'rgba(242,84,45,' + alpha + ')'; ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.beginPath();
+        ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8); ctx.stroke();
       }
       if (Math.abs(t[0] - cx) > .3 || Math.abs(t[1] - cy) > .3 || Math.abs(want - alpha) > .01) kick();
     }
@@ -137,20 +130,34 @@
       Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width < 2) return; u = u ? { left: Math.min(u.left, r.left), top: Math.min(u.top, r.top), right: Math.max(u.right, r.right), bottom: Math.max(u.bottom, r.bottom) } : { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; });
       if (u) { u.left -= 3; u.right += 3; u.top -= 1; u.bottom += 1; u.width = u.right - u.left; u.height = u.bottom - u.top; keep(u, 'sk-text'); }
     });
-    // top down, then left to right: the delay follows each block's position
+    // top down, then left to right: each block starts when the sweep reaches its top
+    var SWEEP = 650, LAG = 380, BAND = 140;
     boxes.sort(function (p, q) { return (p.t - q.t) || (p.l - q.l); });
     boxes.forEach(function (q, n) {
-      var d = Math.max(0, q.t) / vh * 300 + q.l / vw * 90, sd = n * 7 + 1;
+      var d = Math.max(0, q.t) / vh * SWEEP + q.l / vw * 80, sd = n * 7 + 1;
       var g = el('g', { class: q.cls }, svg);
-      [[q.l, q.t, q.r, q.t, 0], [q.l, q.t, q.l, q.b, 50], [q.r, q.t, q.r, q.b, 70], [q.l, q.b, q.r, q.b, 110]].forEach(function (e, i) {
+      [[q.l, q.t, q.r, q.t, 0], [q.l, q.t, q.l, q.b, 60], [q.r, q.t, q.r, q.b, 90], [q.l, q.b, q.r, q.b, 160]].forEach(function (e, i) {
         var line = pencil(e[0], e[1], e[2], e[3], sd + i, { over: q.cls ? 4 : 10, wob: q.cls ? .5 : .8 });
         line.style.setProperty('--sk-d', Math.round(d + e[4]) + 'ms'); g.appendChild(line);
       });
     });
     document.body.appendChild(svg);
     requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add('on'); }); });
-    setTimeout(function () { root.classList.remove('sk-pre'); svg.classList.add('fill'); }, 560);
-    setTimeout(function () { svg.remove(); }, 1300);
+    // content follows the pencil down the page: a soft edge sweeps from the top,
+    // showing the page above it and lifting the sketch off as it passes
+    var parts = [document.querySelector('main'), document.querySelector('.site-footer')].filter(Boolean), t0 = performance.now() + LAG, end = vh + BAND;
+    function mask(e, y) { var m = 'linear-gradient(to bottom, #000 ' + (y - BAND) + 'px, transparent ' + y + 'px)'; e.style.webkitMaskImage = e.style.maskImage = m; }
+    function step(now) {
+      var k = Math.max(0, (now - t0) / (SWEEP + 250)), y = k * end;
+      parts.forEach(function (e) { mask(e, y - e.getBoundingClientRect().top); });
+      var inv = 'linear-gradient(to bottom, transparent ' + (y - BAND) + 'px, #000 ' + y + 'px)'; svg.style.webkitMaskImage = svg.style.maskImage = inv;
+      if (k < 1) requestAnimationFrame(step);
+      else { parts.forEach(function (e) { e.style.webkitMaskImage = e.style.maskImage = ''; }); svg.remove(); }
+    }
+    parts.forEach(function (e) { mask(e, -1); e.style.transition = 'none'; });
+    root.classList.remove('sk-pre');
+    requestAnimationFrame(step);
+    setTimeout(function () { parts.forEach(function (e) { e.style.transition = ''; }); }, 50);
   }
   window.sketchReplay = function () { root.classList.add('sk-pre'); window.scrollTo(0, 0); setTimeout(function () { sketchIn(true); }, 30); };
 

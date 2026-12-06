@@ -26,7 +26,6 @@ main, .site-footer { transition: opacity .35s ease; }
 .sk-in .sk-text .sk-stroke { stroke: #a9adbb; stroke-opacity: .7; }
 .sk-in .sk-text .sk-ghost { stroke-opacity: .35; }
 .sk-in.on .sk-stroke { stroke-dashoffset: 0; }
-.sk-in.fill { opacity: 0; transition: opacity .4s ease .15s; }
 
 /* 5. Redlines on real work */
 .sk-redline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 2; }
