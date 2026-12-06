@@ -29,10 +29,8 @@
   html[data-cur="text"] body:not(.ri-page), html[data-cur="text"] body:not(.ri-page) * { cursor: var(--cur-text) !important; }
   html[data-cur="link"] body:not(.ri-page), html[data-cur="link"] body:not(.ri-page) * { cursor: var(--cur-link) !important; }
 }
-/* Fluid grid: sketch.js draws the dots on a canvas so the ones near the cursor can
-   drift toward it. The CSS dots stay as the fallback (touch, reduced motion). */
-html.sk-grid body { background-image: none; }
-.sk-dots { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
+/* No background grid (her call, 2026-12-05): plain background. The layout still snaps to 24px steps. */
+body { background-image: none; }
 
 /* 4. Page transition */
 .sk-pre main, .sk-pre .site-footer { opacity: 0; }

@@ -1,7 +1,7 @@
 // Drafting-sketch layer: pencil construction lines that appear on hover, on
 // page load and in diagrams. Never drawn over work at rest. No libraries.
 //   1. Card hover: gray pencil guides past the cover's corners
-//   3. Crosshair cursor (CSS) + fluid grid: dots near the cursor drift toward it
+//   3. Crosshair cursor: + / I / square, decided by what is under the pointer
 //   4. Page transition: margin lines, then section lines top down; each section
 //      fades in after its line. Only on moves between pages (see <head>).
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
@@ -111,47 +111,6 @@
     addEventListener('scroll', function () { if (cur) queue(); }, { passive: true });
   }
 
-  // The fluid grid lives here:
-  // the dot grid is redrawn on a canvas, and dots within reach of the cursor
-  // drift toward it, then spring back. At rest every dot sits exactly where the
-  // CSS grid would put it (x = W/2 + k*24, y = k*24 in page coordinates).
-  function fluidGrid() {
-    if (!fine || reduce || getComputedStyle(document.body).backgroundImage === 'none') return;
-    var cv = document.createElement('canvas'); cv.className = 'sk-dots'; cv.setAttribute('aria-hidden', 'true');
-    document.body.insertBefore(cv, document.body.firstChild); root.classList.add('sk-grid');
-    var ctx = cv.getContext('2d'), U = 24, R = 150, PULL = 11, dpr = 1, W = 0, H = 0, raf = 0;
-    var mx = -1e4, my = -1e4, cx = -1e4, cy = -1e4, a = 0, want = 0;
-    var dot = getComputedStyle(root).getPropertyValue('--dot').trim() || '#cdd1dc';
-    function size() { dpr = Math.min(2, devicePixelRatio || 1); W = root.clientWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; kick(); }
-    function frame() {
-      raf = 0;
-      if (cx < -1e3) { cx = mx; cy = my; }
-      cx += (mx - cx) * .2; cy += (my - cy) * .2; a += (want - a) * .12;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      var ox = W / 2, sy = scrollY, x0 = ox - Math.ceil(ox / U) * U, y0 = Math.ceil(sy / U) * U - sy - U;
-      ctx.fillStyle = dot; ctx.beginPath();
-      var near = [];
-      for (var y = y0; y < H + U; y += U) for (var x = x0; x < W + U; x += U) {
-        var dx = cx - x, dy = cy - y, d = Math.sqrt(dx * dx + dy * dy);
-        if (a > .01 && d < R && d > .5) { var f = 1 - d / R, m = Math.min(d * .6, PULL * f * f * a) / d; near.push(x + dx * m, y + dy * m, f * a); continue; }
-        ctx.moveTo(x + 1.3, y); ctx.arc(x, y, 1.3, 0, 6.2832);
-      }
-      ctx.fill();
-      // pulled dots darken a little as they gather (same size)
-      for (var i = 0; i < near.length; i += 3) {
-        var k = near[i + 2]; ctx.fillStyle = 'rgba(138,142,156,' + (.45 + .4 * k) + ')';
-        ctx.beginPath(); ctx.arc(near[i], near[i + 1], 1.3, 0, 6.2832); ctx.fill();
-      }
-      if (Math.abs(mx - cx) > .2 || Math.abs(my - cy) > .2 || Math.abs(want - a) > .005) kick();
-    }
-    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; want = 1; kick(); }, { passive: true });
-    root.addEventListener('mouseleave', function () { want = 0; kick(); });
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', size);
-    size();
-  }
-
   // ---------- 4. Page transition: margin and section lines, then fill in ----------
   // Like a drafter setting up a sheet: the two vertical margin lines of the
   // content column are drawn first, then a horizontal line at the top of each
@@ -191,7 +150,8 @@
     setTimeout(function () { svg.classList.add('fill'); }, SWEEP + 500);
     setTimeout(function () {
       svg.remove();
-      shown.concat(main).forEach(function (e) { e.style.opacity = ''; e.style.transition = ''; e.style.animation = ''; });
+      // keep animation: none, or the page's own float-in would replay
+      shown.concat(main).forEach(function (e) { e.style.opacity = ''; e.style.transition = ''; });
     }, SWEEP + 1100);
   }
   window.sketchReplay = function () { root.classList.add('sk-pre'); window.scrollTo(0, 0); setTimeout(function () { sketchIn(true); }, 30); };
@@ -261,6 +221,6 @@
     document.querySelectorAll('[data-sheet-of]').forEach(function (e) { e.textContent = String(SHEETS.length).padStart(2, '0'); });
   }
 
-  function init() { cardGuides(); cursorState(); fluidGrid(); redlines(); titleBlock(); sketchIn(); }
+  function init() { cardGuides(); cursorState(); redlines(); titleBlock(); sketchIn(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
