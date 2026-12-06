@@ -120,15 +120,15 @@
     if (!force && !root.classList.contains('sk-pre')) return;
     var vw = innerWidth, vh = innerHeight, boxes = [];
     var svg = el('svg', { class: 'sk-in', 'aria-hidden': 'true', width: vw, height: vh });
-    function keep(r, cls) { if (r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < vh && boxes.length < 80) boxes.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, cls: cls }); }
-    document.querySelectorAll(FRAMES).forEach(function (e) { keep(e.getBoundingClientRect(), ''); });
+    function keep(r, cls, e) { if (r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < vh && boxes.length < 80) boxes.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, cls: cls, e: e }); }
+    document.querySelectorAll(FRAMES).forEach(function (e) { keep(e.getBoundingClientRect(), '', e); });
     // each text element becomes the block its text will sit in
     document.querySelectorAll(TEXT).forEach(function (e) {
       if (e.closest('.cover, .cs-cover, .panel, [data-redline], .site-footer') || (e.parentElement && e.parentElement.closest(TEXT))) return;
       var rg = document.createRange(); rg.selectNodeContents(e);
       var u = null;
       Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width < 2) return; u = u ? { left: Math.min(u.left, r.left), top: Math.min(u.top, r.top), right: Math.max(u.right, r.right), bottom: Math.max(u.bottom, r.bottom) } : { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; });
-      if (u) { u.left -= 3; u.right += 3; u.top -= 1; u.bottom += 1; u.width = u.right - u.left; u.height = u.bottom - u.top; keep(u, 'sk-text'); }
+      if (u) { u.left -= 3; u.right += 3; u.top -= 1; u.bottom += 1; u.width = u.right - u.left; u.height = u.bottom - u.top; keep(u, 'sk-text', e); }
     });
     // top down, then left to right: each block starts when the sweep reaches its top
     var SWEEP = 650;
@@ -140,12 +140,29 @@
         var line = pencil(e[0], e[1], e[2], e[3], sd + i, { over: q.cls ? 4 : 10, wob: q.cls ? .5 : .8 });
         line.style.setProperty('--sk-d', Math.round(d + e[4]) + 'ms'); g.appendChild(line);
       });
+      q.g = g; q.d = d;
     });
     document.body.appendChild(svg);
     requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add('on'); }); });
-    // once the pencil reaches the bottom, the whole page fades in as the sketch lifts off
-    setTimeout(function () { root.classList.remove('sk-pre'); svg.classList.add('fill'); }, SWEEP + 80);
-    setTimeout(function () { svg.remove(); }, SWEEP + 800);
+    // each block fills in as soon as its own sketch is done, so the page
+    // appears in the same top-down order; its outline lifts off as it does
+    var foot = document.querySelector('.site-footer'), main = document.querySelector('main'), touched = [];
+    [main, foot].forEach(function (e) { if (e) e.style.transition = 'none'; });
+    if (foot) foot.style.opacity = '0';
+    boxes.forEach(function (q) {
+      var e = q.e; if (!e || touched.indexOf(e) >= 0) return; touched.push(e);
+      e.style.transition = 'none'; e.style.opacity = '0';
+      setTimeout(function () { e.style.transition = 'opacity .4s ease'; e.style.opacity = '1'; q.g.classList.add('done'); }, q.d + 400);
+    });
+    void document.body.offsetHeight; // commit the hidden state before showing main
+    root.classList.remove('sk-pre');
+    // anything that had no outline (below the fold, footer) comes in at the end
+    setTimeout(function () { if (foot) { foot.style.transition = 'opacity .4s ease'; foot.style.opacity = ''; } }, SWEEP + 400);
+    setTimeout(function () {
+      svg.remove();
+      touched.forEach(function (e) { e.style.opacity = ''; e.style.transition = ''; });
+      [main, foot].forEach(function (e) { if (e) { e.style.transition = ''; e.style.opacity = ''; } });
+    }, SWEEP + 1200);
   }
   window.sketchReplay = function () { root.classList.add('sk-pre'); window.scrollTo(0, 0); setTimeout(function () { sketchIn(true); }, 30); };
 
