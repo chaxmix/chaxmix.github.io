@@ -250,6 +250,12 @@ main.ri.v2 > section > div { min-width: 0; }
 .v2 .bm-sw:hover::after,.v2 .bm-sw:focus-visible::after{opacity:1;transform:translate(0,-50%)}
 .v2 .bm-sw:focus-visible{outline:2px solid #C73A17;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.v2 .bm-sw::after{transition:none}}
+.v2 .bm [data-tags] { transition: opacity .2s ease, stroke .2s ease; }
+.v2 .bm.bm-focus [data-tags]:not(.bm-lit) { opacity: .16; }
+.v2 .bm [data-k] { cursor: default; }
+.v2 .bm path.bm-lit { stroke: #8E939B; animation: bm-flow .7s linear infinite; }
+@keyframes bm-flow { to { stroke-dashoffset: -9; } }
+@media (prefers-reduced-motion: reduce) { .v2 .bm path.bm-lit { animation: none; } .v2 .bm [data-tags] { transition: none; } }
 .v2 .ft-modes>div{flex:1}
 @media (max-width:640px){.v2 .ft-modes{flex-direction:column}.v2 .ft-two{grid-template-columns:minmax(0,1fr)!important}}
 .v2 .bm.bm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}

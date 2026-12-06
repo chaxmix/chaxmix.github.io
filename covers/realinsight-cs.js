@@ -173,3 +173,26 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
   fit();
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(maps[0].parentElement); else addEventListener('resize', fit);
 })();
+
+// Brand map: hover (or tap) any swatch or name to keep its whole branch lit
+// while the rest fades; the lit dotted lines flow from brand toward token.
+(() => {
+  document.querySelectorAll('[data-bm]').forEach(map => {
+    const items = [...map.querySelectorAll('[data-tags]')];
+    let pinned = null;
+    const show = k => {
+      map.classList.toggle('bm-focus', !!k);
+      items.forEach(el => el.classList.toggle('bm-lit', !!k && el.dataset.tags.split(' ').includes(k)));
+    };
+    const keyOf = e => { const n = e.target.closest && e.target.closest('[data-k]'); return n && map.contains(n) ? n.dataset.k : null; };
+    map.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && !pinned) show(keyOf(e)); });
+    map.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) show(null); });
+    map.addEventListener('focusin', e => show(keyOf(e)));
+    map.addEventListener('focusout', () => show(pinned));
+    map.addEventListener('click', e => {
+      if (e.pointerType === 'mouse') return;
+      const k = keyOf(e); pinned = k && k !== pinned ? k : null; show(pinned);
+    });
+    document.addEventListener('click', e => { if (pinned && !map.contains(e.target)) { pinned = null; show(null); } });
+  });
+})();
