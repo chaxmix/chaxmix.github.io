@@ -2,8 +2,7 @@
 // page load and in diagrams. Never drawn over work at rest. No libraries.
 //   1. Card hover: gray pencil guides past the cover's corners
 //   3. Crosshair cursor: + / I / square, decided by what is under the pointer
-//   4. Page transition: margin lines, then section lines top down; each section
-//      fades in after its line. Only on moves between pages (see <head>).
+//   4. (page transition removed; styles.css float-in is used)
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
 //      (on hold: no page uses it yet)
 //  10. Title-block footer: revision date (per deploy) and sheet number
@@ -111,50 +110,7 @@
     addEventListener('scroll', function () { if (cur) queue(); }, { passive: true });
   }
 
-  // ---------- 4. Page transition: margin and section lines, then fill in ----------
-  // Like a drafter setting up a sheet: the two vertical margin lines of the
-  // content column are drawn first, then a horizontal line at the top of each
-  // section, top down. Each section fades in once its line is drawn.
-  function sketchIn(force) {
-    if (reduce) { root.classList.remove('sk-pre'); return; }
-    if (!force && !root.classList.contains('sk-pre')) return;
-    var main = document.querySelector('main'), foot = document.querySelector('.site-footer');
-    if (!main) { root.classList.remove('sk-pre'); return; }
-    var vw = innerWidth, vh = innerHeight, SWEEP = 520, DRAW = 380;
-    var svg = el('svg', { class: 'sk-in', 'aria-hidden': 'true', width: vw, height: vh });
-    // margins: the content column's left and right edges
-    var mr = main.getBoundingClientRect(), mcs = getComputedStyle(main);
-    var L = mr.left + parseFloat(mcs.paddingLeft), R = mr.right - parseFloat(mcs.paddingRight);
-    [[L, 1], [R, 2]].forEach(function (m) {
-      var g = pencil(m[0], -12, m[0], vh + 12, 90 + m[1], { over: 0, wob: .7 });
-      g.style.setProperty('--sk-d', (m[1] - 1) * 60 + 'ms'); svg.appendChild(g);
-    });
-    // sections: a full-width line at the top of each one on screen
-    var parts = Array.prototype.filter.call(main.children, function (e) { var r = e.getBoundingClientRect(); return r.height > 4 && r.top < vh && r.bottom > 0; });
-    if (foot && foot.getBoundingClientRect().top < vh) parts.push(foot);
-    var shown = [];
-    parts.forEach(function (e, i) {
-      var t = Math.max(8, e.getBoundingClientRect().top), d = 140 + t / vh * SWEEP;
-      var g = pencil(-12, t, vw + 12, t, 40 + i, { over: 0, wob: .7 });
-      g.style.setProperty('--sk-d', Math.round(d) + 'ms'); svg.appendChild(g);
-      e.style.animation = 'none'; e.style.transition = 'none'; e.style.opacity = '0'; shown.push(e);
-      setTimeout(function () { e.style.transition = 'opacity .4s ease'; e.style.opacity = '1'; }, d + DRAW * .6);
-    });
-    if (foot && shown.indexOf(foot) < 0) { foot.style.transition = 'none'; foot.style.opacity = '0'; shown.push(foot); setTimeout(function () { foot.style.transition = 'opacity .4s ease'; foot.style.opacity = '1'; }, SWEEP + 300); }
-    main.style.transition = 'none';
-    document.body.appendChild(svg);
-    void document.body.offsetHeight; // commit the hidden state before showing main
-    root.classList.remove('sk-pre');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.add('on'); }); });
-    // the construction lines lift off once the page is in
-    setTimeout(function () { svg.classList.add('fill'); }, SWEEP + 500);
-    setTimeout(function () {
-      svg.remove();
-      // keep animation: none, or the page's own float-in would replay
-      shown.concat(main).forEach(function (e) { e.style.opacity = ''; e.style.transition = ''; });
-    }, SWEEP + 1100);
-  }
-  window.sketchReplay = function () { root.classList.add('sk-pre'); window.scrollTo(0, 0); setTimeout(function () { sketchIn(true); }, 30); };
+  // 4. Page transition: removed (her call). The site's own float-in in styles.css runs on load.
 
   // ---------- 5. Redlines ----------
   function redlines() {
@@ -221,6 +177,6 @@
     document.querySelectorAll('[data-sheet-of]').forEach(function (e) { e.textContent = String(SHEETS.length).padStart(2, '0'); });
   }
 
-  function init() { cardGuides(); cursorState(); redlines(); titleBlock(); sketchIn(); }
+  function init() { cardGuides(); cursorState(); redlines(); titleBlock(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
