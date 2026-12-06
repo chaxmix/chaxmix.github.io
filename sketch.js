@@ -191,7 +191,8 @@
     setTimeout(function () { svg.classList.add('fill'); }, SWEEP + 500);
     setTimeout(function () {
       svg.remove();
-      shown.concat(main).forEach(function (e) { e.style.opacity = ''; e.style.transition = ''; e.style.animation = ''; });
+      // keep animation: none, or the page's own float-in would replay
+      shown.concat(main).forEach(function (e) { e.style.opacity = ''; e.style.transition = ''; });
     }, SWEEP + 1100);
   }
   window.sketchReplay = function () { root.classList.add('sk-pre'); window.scrollTo(0, 0); setTimeout(function () { sketchIn(true); }, 30); };
