@@ -32,14 +32,14 @@
 .sk-cur { --e: cubic-bezier(.3, 1.35, .5, 1); position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483647; opacity: 0; transition: opacity .12s ease; will-change: transform; }
 .sk-cur.on { opacity: 1; }
 html[data-cur="keep"] .sk-cur { opacity: 0; }
-.sk-cur i { position: absolute; left: 0; top: 0; background: var(--sk-red); border-radius: 1.25px; transform: translate(-50%, -50%); transition: width .18s var(--e), height .18s var(--e), border-radius .18s var(--e); }
+.sk-cur i { position: absolute; left: 0; top: 0; background: var(--sk-red); border-radius: 1.25px; transform: translate(-50%, -50%); transition: width .18s var(--e), height .18s var(--e), border-radius .18s var(--e), transform .26s var(--e); }
 .sk-cur i { width: 16px; height: 16px; border-radius: 4.5px; }
 html[data-cur="text"] .sk-cur .v { width: 2.5px; height: 18px; border-radius: 1.25px; }
 html[data-cur="text"] .sk-cur .h { width: 2.5px; height: 2.5px; border-radius: 1.25px; }
-html[data-cur="link"] .sk-cur i { width: 11px; height: 11px; border-radius: 3px; }
+html[data-cur="link"] .sk-cur i { width: 10px; height: 10px; border-radius: 2px; transform: translate(-50%, -50%) rotate(-45deg); } /* spins counterclockwise into a diamond as it shrinks */
 @supports (corner-shape: squircle) {
   .sk-cur i { border-radius: 7px; corner-shape: squircle; }
-  html[data-cur="link"] .sk-cur i { border-radius: 5px; }
+  html[data-cur="link"] .sk-cur i { border-radius: 3px; }
   html[data-cur="text"] .sk-cur i { border-radius: 1.25px; corner-shape: round; }
 }
 @media (prefers-reduced-motion: reduce) { .sk-cur i { transition: none; } }
