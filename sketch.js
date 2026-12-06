@@ -80,7 +80,38 @@
     });
   }
 
-  // 3. Crosshair cursor is CSS (see sketch.css). The fluid grid lives here:
+  // 3. Crosshair cursor: decide from what is really under the pointer.
+  //    link or button -> square, a text glyph -> I, anything else -> +.
+  //    Text counts only where its letters are, not the empty part of a line.
+  function cursorState() {
+    if (!fine || document.body.classList.contains('ri-page')) return;
+    var LINK = 'a[href], button, [role="tab"], [role="button"], label, select, summary', FIELD = 'input, textarea, [contenteditable]';
+    var px = 0, py = 0, raf = 0, cur = '';
+    function caret(x, y) {
+      if (document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(x, y); return p && p.offsetNode; }
+      if (document.caretRangeFromPoint) { var r = document.caretRangeFromPoint(x, y); return r && r.startContainer; }
+    }
+    function onGlyph(x, y) {
+      var n = caret(x, y); if (!n || n.nodeType !== 3 || !n.nodeValue.trim()) return false;
+      var rg = document.createRange(); rg.selectNodeContents(n);
+      var rs = rg.getClientRects();
+      for (var i = 0; i < rs.length; i++) { var r = rs[i]; if (x >= r.left - 1 && x <= r.right + 1 && y >= r.top && y <= r.bottom) return true; }
+      return false;
+    }
+    function decide() {
+      raf = 0;
+      var t = document.elementFromPoint(px, py), st = 'plus';
+      if (t && t.closest(LINK)) st = 'link';
+      else if (t && t.closest(FIELD)) st = 'text';
+      else if (t && getComputedStyle(t).userSelect !== 'none' && onGlyph(px, py)) st = 'text';
+      if (st !== cur) { cur = st; root.setAttribute('data-cur', st); }
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(decide); }
+    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; queue(); }, { passive: true });
+    addEventListener('scroll', function () { if (cur) queue(); }, { passive: true });
+  }
+
+  // The fluid grid lives here:
   // the dot grid is redrawn on a canvas, and dots within reach of the cursor
   // drift toward it, then spring back. At rest every dot sits exactly where the
   // CSS grid would put it (x = W/2 + k*24, y = k*24 in page coordinates).
@@ -240,6 +271,6 @@
     document.querySelectorAll('[data-sheet-of]').forEach(function (e) { e.textContent = String(SHEETS.length).padStart(2, '0'); });
   }
 
-  function init() { cardGuides(); fluidGrid(); redlines(); titleBlock(); sketchIn(); }
+  function init() { cardGuides(); cursorState(); fluidGrid(); redlines(); titleBlock(); sketchIn(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
