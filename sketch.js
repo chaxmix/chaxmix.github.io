@@ -61,7 +61,7 @@
   function cursorState() {
     if (!fine) return;
     var KEEP = 'input[type="range"], .ri-slider'; // controls with their own cursor (before/after slider)
-    var LINK = 'a[href], button, .bm [data-k], .nav-pill, [role="tab"], [role="button"], label, select, summary', FIELD = 'input, textarea, [contenteditable]';
+    var LINK = 'a[href], button, .bm [data-k], .bm .bm-area, .nav-pill, [role="tab"], [role="button"], label, select, summary', FIELD = 'input, textarea, [contenteditable]';
     var px = 0, py = 0, raf = 0, cur = '';
     function caret(x, y) {
       if (document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(x, y); return p && p.offsetNode; }

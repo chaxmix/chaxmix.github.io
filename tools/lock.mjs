@@ -93,7 +93,7 @@ function lockPage(payload, title) {
     </form>
   </section>
 </main>
-<script src="../sketch.js?v=202612060310"></script>
+<script src="../sketch.js?v=202612060320"></script>
 <script>
 const P = ${JSON.stringify(payload)};
 const KEY = 'portfolio-pw';

@@ -253,11 +253,13 @@ main.ri.v2 > section > div { min-width: 0; }
 .v2 .bm [data-tags] { transition: opacity .2s ease, stroke .2s ease; }
 .v2 .bm.bm-focus [data-tags]:not(.bm-lit) { opacity: .16; }
 .v2 .bm [data-k] { cursor: default; }
-.v2 .bm path.bm-lit { stroke: #8E939B; animation: bm-flow .7s linear infinite; }
+.v2 .bm path.bm-lit { stroke: #5F656C; animation: bm-flow .7s linear infinite; }
 @keyframes bm-flow { to { stroke-dashoffset: -9; } }
 @media (prefers-reduced-motion: reduce) { .v2 .bm path.bm-lit { animation: none; } .v2 .bm [data-tags] { transition: none; } }
 .v2 .bm { -webkit-user-select: none; user-select: none; }
 .v2 .bm .bm-hit { display: block; }
+.v2 .bm.panel { background: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+.v2 .bm .bm-area { display: block; }
 .v2 .ft-modes>div{flex:1}
 @media (max-width:640px){.v2 .ft-modes{flex-direction:column}.v2 .ft-two{grid-template-columns:minmax(0,1fr)!important}}
 .v2 .bm.bm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
