@@ -6,12 +6,6 @@
 .sk-ghost { stroke-width: .6; stroke-opacity: .5; }
 .sk-label { font: 500 10px/1 var(--mono); fill: var(--faint); letter-spacing: .02em; opacity: 0; }
 
-/* 1. Card hover guides. Drawn outside the cover, never over it. */
-.card { position: relative; }
-.sk-card { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 3; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-.card:hover .sk-card, .card:focus-visible .sk-card { transform: translateY(-4px); }
-.sk-card .sk-stroke { stroke-opacity: .38; transition: stroke-dashoffset .22s ease-in; }
-.card:hover .sk-card .sk-stroke, .card:focus-visible .sk-card .sk-stroke { stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.3,.7,.2,1) calc(var(--sk-i, 0) * 70ms); }
 .sk-red .sk-stroke { stroke: var(--sk-red); stroke-opacity: .9; }
 .sk-red .sk-label { fill: var(--sk-red-ink); }
 
