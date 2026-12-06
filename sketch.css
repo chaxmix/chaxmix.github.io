@@ -15,8 +15,13 @@
 .sk-red .sk-stroke { stroke: var(--sk-red); stroke-opacity: .9; }
 .sk-red .sk-label { fill: var(--sk-red-ink); }
 
-/* 3. Crosshair: sits behind content, above the dot grid */
-.sk-cross { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
+/* 3. Crosshair cursor: on dot-grid pages the mouse cursor itself is a vermilion +.
+   Links keep the pointing hand and text keeps the text cursor. Mouse only. */
+@media (hover: hover) and (pointer: fine) {
+  body:not(.ri-page) { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v18M3%2012h18%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M12%203v18M3%2012h18%22%20stroke%3D%22%23f2542d%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 12 12, crosshair; }
+  body:not(.ri-page) :is(p, h1, h2, h3, li, input, textarea) { cursor: auto; }
+  body:not(.ri-page) :is(a, button, [role="tab"], label, select) { cursor: pointer; }
+}
 
 /* 4. Page transition */
 .sk-pre main, .sk-pre .site-footer { opacity: 0; }

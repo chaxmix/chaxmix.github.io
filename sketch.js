@@ -1,7 +1,7 @@
 // Drafting-sketch layer: pencil construction lines that appear on hover, on
 // page load and in diagrams. Never drawn over work at rest. No libraries.
 //   1. Card hover: gray pencil guides past the cover's corners
-//   3. Dot grid: a vermilion + near the cursor that snaps to the nearest dot
+//   3. Crosshair cursor: the mouse cursor is a vermilion + (CSS only)
 //   4. Page transition: frames and text blocks sketch in, top down and left to
 //      right, then content fills in. Only on moves between pages (see <head>).
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
@@ -80,37 +80,7 @@
     });
   }
 
-  // ---------- 3. Dot grid crosshair ----------
-  function crosshair() {
-    if (!fine || reduce || getComputedStyle(document.body).backgroundImage === 'none') return; // pages without the dot grid get none
-    var cv = document.createElement('canvas'); cv.className = 'sk-cross'; cv.setAttribute('aria-hidden', 'true');
-    document.body.insertBefore(cv, document.body.firstChild);
-    var ctx = cv.getContext('2d'), dpr = 1, W = 0, H = 0, U = 24;
-    var mx = -1e4, my = -1e4, cx = null, cy = null, alpha = 0, want = 0, raf = 0;
-    function size() { dpr = Math.min(2, devicePixelRatio || 1); W = root.clientWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; kick(); }
-    // Dots sit at x = W/2 + k*24 and y = k*24 in page coordinates (see body in styles.css).
-    function snap() { var ox = W / 2, sy = scrollY; return [ox + Math.round((mx - ox) / U) * U, Math.round((my + sy) / U) * U - sy]; }
-    function frame() {
-      raf = 0;
-      var t = snap();
-      if (cx == null) { cx = t[0]; cy = t[1]; }
-      cx += (t[0] - cx) * .32; cy += (t[1] - cy) * .32; alpha += (want - alpha) * .18;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      if (alpha > .01) {
-        // a vermilion + that glides to the nearest dot
-        ctx.strokeStyle = 'rgba(242,84,45,' + alpha + ')'; ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.beginPath();
-        ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8); ctx.stroke();
-      }
-      if (Math.abs(t[0] - cx) > .3 || Math.abs(t[1] - cy) > .3 || Math.abs(want - alpha) > .01) kick();
-    }
-    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; want = root.hasAttribute('data-sk-cross-off') ? 0 : 1; kick(); }, { passive: true });
-    document.addEventListener('pointerleave', function () { want = 0; kick(); });
-    root.addEventListener('mouseleave', function () { want = 0; kick(); });
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', size);
-    size();
-  }
+  // 3. Crosshair cursor is pure CSS (see sketch.css).
 
   // ---------- 4. Page transition: sketch the frames, then fill in ----------
   var FRAMES = '.cover, .cs-cover, .panel, .portrait, .play-grid .tile, figure img, .shot';
@@ -231,6 +201,6 @@
     document.querySelectorAll('[data-sheet-of]').forEach(function (e) { e.textContent = String(SHEETS.length).padStart(2, '0'); });
   }
 
-  function init() { cardGuides(); crosshair(); redlines(); titleBlock(); sketchIn(); }
+  function init() { cardGuides(); redlines(); titleBlock(); sketchIn(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
