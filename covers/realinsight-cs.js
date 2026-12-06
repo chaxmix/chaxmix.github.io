@@ -197,3 +197,25 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
     document.addEventListener('click', e => { if (pinned && !map.contains(e.target)) { pinned = null; show(null); } });
   });
 })();
+
+// Side nav: one diamond that flows to the active section (stretches as it travels)
+(() => {
+  const ol = document.querySelector('.ri-toc ol');
+  if (!ol) return;
+  const mark = document.createElement('span');
+  mark.className = 'ri-toc-mark'; mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = '<b><i></i></b>';
+  ol.appendChild(mark);
+  let lastY = null;
+  const place = () => {
+    const a = ol.querySelector(':scope > li > a.is-on');
+    if (!a) { mark.classList.remove('on'); return; }
+    const y = Math.round(a.offsetTop + a.offsetHeight / 2);
+    if (y === lastY) return;
+    if (lastY !== null) { mark.classList.remove('go'); void mark.offsetWidth; mark.classList.add('go'); }
+    else { mark.style.transition = 'none'; requestAnimationFrame(() => { mark.style.transition = ''; }); }
+    mark.style.setProperty('--y', y + 'px'); mark.classList.add('on'); lastY = y;
+  };
+  new MutationObserver(place).observe(ol, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  if ('ResizeObserver' in window) new ResizeObserver(place).observe(ol);
+  place();
+})();
