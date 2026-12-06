@@ -1,6 +1,6 @@
 // Drafting-sketch layer: pencil construction lines that appear on hover, on
 // page load and in diagrams. Never drawn over work at rest. No libraries.
-//   3. Crosshair cursor: + / I / square, decided by what is under the pointer
+//   3. Crosshair cursor: + / I / squircle, decided by what is under the pointer, morphing between them
 //   4. (page transition removed; styles.css float-in is used)
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
 //      (on hold: no page uses it yet)
@@ -84,7 +84,20 @@
       if (st !== cur) { cur = st; root.setAttribute('data-cur', st); }
     }
     function queue() { if (!raf) raf = requestAnimationFrame(decide); }
-    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; queue(); }, { passive: true });
+    // Drawn cursor: one element whose two bars morph between +, I and the
+    // squircle (CSS in sketch.css), since native cursor images can't animate.
+    var dot = document.createElement('div');
+    dot.className = 'sk-cur'; dot.setAttribute('aria-hidden', 'true');
+    dot.innerHTML = '<i class="v"></i><i class="h"></i>';
+    document.body.appendChild(dot); root.classList.add('sk-dom');
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY; queue();
+      dot.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
+      if (!dot.classList.contains('on')) dot.classList.add('on');
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { dot.classList.remove('on'); });
+    addEventListener('blur', function () { dot.classList.remove('on'); });
     addEventListener('scroll', function () { if (cur) queue(); }, { passive: true });
   }
 

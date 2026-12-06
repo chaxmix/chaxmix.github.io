@@ -23,6 +23,23 @@
   html[data-cur="text"] body, html[data-cur="text"] body * { cursor: var(--cur-text) !important; }
   html[data-cur="link"] body, html[data-cur="link"] body * { cursor: var(--cur-link) !important; }
 }
+/* Drawn cursor (sketch.js adds .sk-dom and .sk-cur once the mouse is in use).
+   Two vermilion bars: both show as the +, the horizontal one folds into the
+   vertical for the I, and both grow into one filled squircle over links and
+   cards. Native cursor stays for controls with their own (data-cur="keep"). */
+@media (hover: hover) and (pointer: fine) {
+  html.sk-dom:not([data-cur="keep"]) body, html.sk-dom:not([data-cur="keep"]) body * { cursor: none !important; }
+}
+.sk-cur { --e: cubic-bezier(.3, 1.35, .5, 1); position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483647; opacity: 0; transition: opacity .12s ease; will-change: transform; }
+.sk-cur.on { opacity: 1; }
+html[data-cur="keep"] .sk-cur { opacity: 0; }
+.sk-cur i { position: absolute; left: 0; top: 0; background: var(--sk-red); border-radius: 1.25px; transform: translate(-50%, -50%); transition: width .18s var(--e), height .18s var(--e), border-radius .18s var(--e); }
+.sk-cur .v { width: 2.5px; height: 18px; }
+.sk-cur .h { width: 18px; height: 2.5px; }
+html[data-cur="text"] .sk-cur .h { width: 2.5px; }
+html[data-cur="link"] .sk-cur i { width: 18px; height: 18px; border-radius: 5px; }
+@supports (corner-shape: squircle) { html[data-cur="link"] .sk-cur i { border-radius: 8px; corner-shape: squircle; } }
+@media (prefers-reduced-motion: reduce) { .sk-cur i { transition: none; } }
 /* No background grid (her call, 2026-12-05): plain background. The layout still snaps to 24px steps. */
 body { background-image: none; }
 
