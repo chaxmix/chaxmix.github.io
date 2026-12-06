@@ -106,10 +106,10 @@
         ctx.moveTo(x + 1.3, y); ctx.arc(x, y, 1.3, 0, 6.2832);
       }
       ctx.fill();
-      // pulled dots get a touch larger and darker as they gather
+      // pulled dots darken a little as they gather (same size)
       for (var i = 0; i < near.length; i += 3) {
         var k = near[i + 2]; ctx.fillStyle = 'rgba(138,142,156,' + (.45 + .4 * k) + ')';
-        ctx.beginPath(); ctx.arc(near[i], near[i + 1], 1.3 + .7 * k, 0, 6.2832); ctx.fill();
+        ctx.beginPath(); ctx.arc(near[i], near[i + 1], 1.3, 0, 6.2832); ctx.fill();
       }
       if (Math.abs(mx - cx) > .2 || Math.abs(my - cy) > .2 || Math.abs(want - a) > .005) kick();
     }
