@@ -15,13 +15,20 @@
 .sk-red .sk-stroke { stroke: var(--sk-red); stroke-opacity: .9; }
 .sk-red .sk-label { fill: var(--sk-red-ink); }
 
-/* 3. Crosshair cursor: on dot-grid pages the mouse cursor itself is a vermilion +.
-   Links keep the pointing hand and text keeps the text cursor. Mouse only. */
+/* 3. Crosshair cursor: on dot-grid pages the mouse cursor itself is a vermilion +,
+   with its own drafting-style states for text and for links and cards. Mouse only.
+   html[data-cur] picks the link state: a = ×, b = framing brackets, c = filled square. */
 @media (hover: hover) and (pointer: fine) {
-  body:not(.ri-page) { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v18M3%2012h18%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M12%203v18M3%2012h18%22%20stroke%3D%22%23f2542d%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 12 12, crosshair; }
-  body:not(.ri-page) :is(p, h1, h2, h3, li, input, textarea) { cursor: auto; }
-  body:not(.ri-page) :is(a, button, [role="tab"], label, select) { cursor: pointer; }
+  body:not(.ri-page) { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v18M3%2012h18%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M12%203v18M3%2012h18%22%20fill%3D%22none%22%20stroke%3D%22%23f2542d%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 12 12, crosshair; }
+  body:not(.ri-page) :is(p, h1, h2, h3, li, input, textarea) { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M9%203h6M9%2021h6M12%203v18%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M9%203h6M9%2021h6M12%203v18%22%20fill%3D%22none%22%20stroke%3D%22%23f2542d%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 12 12, text; }
+  body:not(.ri-page) :is(a, button, [role="tab"], label, select, a *, button *) { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%2010v12M10%2016h12M4%2010V4h6M22%204h6v6M28%2022v6h-6M10%2028H4v-6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M16%2010v12M10%2016h12M4%2010V4h6M22%204h6v6M28%2022v6h-6M10%2028H4v-6%22%20fill%3D%22none%22%20stroke%3D%22%23f2542d%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 16 16, pointer; }
+  html[data-cur="a"] body:not(.ri-page) :is(a, button, [role="tab"], label, select, a *, button *) { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5.6%205.6l12.8%2012.8M18.4%205.6L5.6%2018.4%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M5.6%205.6l12.8%2012.8M18.4%205.6L5.6%2018.4%22%20fill%3D%22none%22%20stroke%3D%22%23f2542d%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 12 12, pointer; }
+  html[data-cur="c"] body:not(.ri-page) :is(a, button, [role="tab"], label, select, a *, button *) { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23f2542d%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") 12 12, pointer; }
 }
+/* Fluid grid: sketch.js draws the dots on a canvas so the ones near the cursor can
+   drift toward it. The CSS dots stay as the fallback (touch, reduced motion). */
+html.sk-grid body { background-image: none; }
+.sk-dots { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
 
 /* 4. Page transition */
 .sk-pre main, .sk-pre .site-footer { opacity: 0; }
