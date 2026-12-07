@@ -286,10 +286,10 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
       svg.childNodes.forEach(p => { p.style.transition = ''; });
     }
     const fresh = !sameSection || lastOn === null;
-    // entering the section: the diamond travels first (.5s), then the branches grow out of it, so it never crosses the lines
+    // entering the section: the diamond lands first (~.3s), then the list and its branches unfold together
     const grow = () => [...svg.childNodes].forEach((p, i) => { p.style.strokeDashoffset = i <= on ? 0 : p.style.strokeDasharray; });
     clearTimeout(growT);
-    if (fresh) landAt = reduce.matches ? 0 : performance.now() + 500;
+    if (fresh) landAt = reduce.matches ? 0 : performance.now() + 300; // list unfolds once the diamond has landed
     const wait = Math.max(0, landAt - performance.now());
     if (wait) growT = setTimeout(grow, wait); else grow();
     // text follows the line: wait for the branch to finish drawing (down) or retracting (up) before the subsection darkens
