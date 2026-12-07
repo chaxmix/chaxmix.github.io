@@ -222,7 +222,9 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
     // same link, small layout shift (fold settling, resize): just follow, no new stretch and spin
     if (same) { mark.style.setProperty('--y', y + 'px'); lastY = y; return; }
     // moving while subsections fold: travel on the fold's timing so the diamond and the link arrive together
-    mark.classList.toggle('fold', fold > 1 || !!a.parentElement.querySelector('.ri-toc-sub'));
+    // folding above: ride the fold. Opening its own subsections: land as the list finishes opening
+    const opening = !!a.parentElement.querySelector('.ri-toc-sub');
+    mark.classList.toggle('fold', fold > 1 && !opening); mark.classList.toggle('open', opening);
     if (lastY !== null) { mark.classList.remove('go'); mark.classList.toggle('up', y < lastY); void mark.offsetWidth; mark.classList.add('go'); }
     else { mark.style.transition = 'none'; requestAnimationFrame(() => { mark.style.transition = ''; }); }
     mark.style.setProperty('--y', y + 'px'); mark.classList.add('on'); lastY = y;
