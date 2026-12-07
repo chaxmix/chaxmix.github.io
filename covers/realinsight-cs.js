@@ -251,7 +251,9 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
         const len = p.getTotalLength();
         p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
       });
-      // commit the hidden state before enabling the draw transition, so new branches never flash in fully drawn
+      // arriving past the first subsection (scrolling back up from below): branches already reached are simply there, no replay
+      if (on > 0) svg.childNodes.forEach((p, i) => { if (i <= on) p.style.strokeDashoffset = 0; });
+      // commit the hidden state before enabling the draw transition, so unreached branches never flash in fully drawn
       getComputedStyle(svg.lastChild).strokeDashoffset;
       svg.childNodes.forEach(p => { p.style.transition = ''; });
     }
