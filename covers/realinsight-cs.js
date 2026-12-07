@@ -242,7 +242,7 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'ri-toc-tree'); svg.setAttribute('aria-hidden', 'true');
   ol.appendChild(svg);
-  let key = '', gone = 0, litT = 0, lastOn = null;
+  let key = '', gone = 0, litT = 0, growT = 0, landAt = 0, lastOn = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const off = (el) => { let x = 0, y = 0; while (el && el !== ol) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
   let box = null;
@@ -258,7 +258,7 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
     const sameSection = key.split(':')[0] === (a ? a.dataset.toc : '');
     key = k;
     if (!a || !subs.length || !subs[0].offsetHeight) {
-      clearTimeout(litT); lastOn = null; ol.querySelectorAll('.ri-toc-sub a.is-lit').forEach(s => s.classList.remove('is-lit'));
+      clearTimeout(litT); clearTimeout(growT); lastOn = null; ol.querySelectorAll('.ri-toc-sub a.is-lit').forEach(s => s.classList.remove('is-lit'));
       // leaving the section: branches retract and fade while the subsections fold, then clear
       if (svg.childNodes.length && !svg.classList.contains('out')) {
         svg.classList.add('out'); svg.childNodes.forEach(p => { p.style.strokeDashoffset = p.style.strokeDasharray; });
@@ -281,20 +281,23 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
         p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
       });
       // arriving past the first subsection (scrolling back up from below): branches already reached are simply there, no replay
-      if (on > 0) svg.childNodes.forEach((p, i) => { if (i <= on) p.style.strokeDashoffset = 0; });
       // commit the hidden state before enabling the draw transition, so unreached branches never flash in fully drawn
       getComputedStyle(svg.lastChild).strokeDashoffset;
       svg.childNodes.forEach(p => { p.style.transition = ''; });
     }
     const fresh = !sameSection || lastOn === null;
-    [...svg.childNodes].forEach((p, i) => { p.style.strokeDashoffset = i <= on ? 0 : p.style.strokeDasharray; });
+    // entering the section: the diamond travels first (.5s), then the branches grow out of it, so it never crosses the lines
+    const grow = () => [...svg.childNodes].forEach((p, i) => { p.style.strokeDashoffset = i <= on ? 0 : p.style.strokeDasharray; });
+    clearTimeout(growT);
+    if (fresh) landAt = reduce.matches ? 0 : performance.now() + 500;
+    const wait = Math.max(0, landAt - performance.now());
+    if (wait) growT = setTimeout(grow, wait); else grow();
     // text follows the line: wait for the branch to finish drawing (down) or retracting (up) before the subsection darkens
     if (on !== lastOn || fresh) {
       clearTimeout(litT);
-      const now = fresh && on > 0; // arriving from below: reached branches are already drawn
       const lit = () => subs.forEach((s, i) => s.classList.toggle('is-lit', i === on));
       lastOn = on;
-      if (now || reduce.matches) lit(); else litT = setTimeout(lit, 200); // .3s color fade ends with the .5s branch
+      if (reduce.matches) lit(); else litT = setTimeout(lit, wait + 200); // .3s color fade ends with the .5s branch
     }
   };
   new MutationObserver(draw).observe(ol, { subtree: true, attributes: true, attributeFilter: ['class'] });
