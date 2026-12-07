@@ -205,12 +205,24 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
   const mark = document.createElement('span');
   mark.className = 'ri-toc-mark'; mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = '<b><i></i></b>';
   ol.appendChild(mark);
-  let lastY = null;
+  let lastY = null, lastA = null;
+  const subsAll = [...ol.querySelectorAll('.ri-toc-sub')];
+  const setH = () => subsAll.forEach(s => s.style.setProperty('--h', s.scrollHeight + 'px'));
+  setH(); window.addEventListener('resize', setH);
   const place = () => {
     const a = ol.querySelector(':scope > li > a.is-on');
     if (!a) { mark.classList.remove('on'); return; }
-    const y = Math.round(a.offsetTop + a.offsetHeight / 2);
-    if (y === lastY) return;
+    // aim for where the link comes to rest once folding subsections above it have closed, so the diamond glides there in one move
+    let y = a.offsetTop + a.offsetHeight / 2;
+    let fold = 0;
+    subsAll.forEach(s => { const li = s.parentElement; if (li !== a.parentElement && !li.classList.contains('is-open') && li.offsetTop < a.offsetTop) fold += s.offsetHeight; });
+    y = Math.round(y - fold);
+    if (y === lastY || (a === lastA && Math.abs(y - lastY) < 3)) return;
+    const same = a === lastA; lastA = a;
+    // same link, small layout shift (fold settling, resize): just follow, no new stretch and spin
+    if (same) { mark.style.setProperty('--y', y + 'px'); lastY = y; return; }
+    // moving while subsections fold: travel on the fold's timing so the diamond and the link arrive together
+    mark.classList.toggle('fold', fold > 1);
     if (lastY !== null) { mark.classList.remove('go'); mark.classList.toggle('up', y < lastY); void mark.offsetWidth; mark.classList.add('go'); }
     else { mark.style.transition = 'none'; requestAnimationFrame(() => { mark.style.transition = ''; }); }
     mark.style.setProperty('--y', y + 'px'); mark.classList.add('on'); lastY = y;
@@ -228,7 +240,7 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'ri-toc-tree'); svg.setAttribute('aria-hidden', 'true');
   ol.appendChild(svg);
-  let key = '';
+  let key = '', gone = 0;
   const off = (el) => { let x = 0, y = 0; while (el && el !== ol) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
   const draw = () => {
     const a = ol.querySelector(':scope > li.is-open > a.is-on');
@@ -238,8 +250,16 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
     if (k === key) return;
     const sameSection = key.split(':')[0] === (a ? a.dataset.toc : '');
     key = k;
-    if (!a || !subs.length || !subs[0].offsetHeight) { svg.innerHTML = ''; return; }
-    if (!sameSection || svg.childNodes.length !== subs.length) {
+    if (!a || !subs.length || !subs[0].offsetHeight) {
+      // leaving the section: branches retract and fade while the subsections fold, then clear
+      if (svg.childNodes.length && !svg.classList.contains('out')) {
+        svg.classList.add('out'); svg.childNodes.forEach(p => { p.style.strokeDashoffset = p.style.strokeDasharray; });
+        clearTimeout(gone); gone = setTimeout(() => { if (svg.classList.contains('out')) { svg.innerHTML = ''; svg.classList.remove('out'); } }, 500);
+      }
+      return;
+    }
+    if (!sameSection || svg.childNodes.length !== subs.length || svg.classList.contains('out')) {
+      clearTimeout(gone); svg.classList.remove('out');
       svg.innerHTML = '';
       const x = 6, y0 = Math.round(off(a)[1] + a.offsetHeight / 2) + 8, r = 12, k = .2;
       subs.forEach(s => {
