@@ -222,7 +222,7 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
     // same link, small layout shift (fold settling, resize): just follow, no new stretch and spin
     if (same) { mark.style.setProperty('--y', y + 'px'); lastY = y; return; }
     // moving while subsections fold: travel on the fold's timing so the diamond and the link arrive together
-    mark.classList.toggle('fold', fold > 1);
+    mark.classList.toggle('fold', fold > 1 || !!a.parentElement.querySelector('.ri-toc-sub'));
     if (lastY !== null) { mark.classList.remove('go'); mark.classList.toggle('up', y < lastY); void mark.offsetWidth; mark.classList.add('go'); }
     else { mark.style.transition = 'none'; requestAnimationFrame(() => { mark.style.transition = ''; }); }
     mark.style.setProperty('--y', y + 'px'); mark.classList.add('on'); lastY = y;
@@ -242,7 +242,11 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
   ol.appendChild(svg);
   let key = '', gone = 0;
   const off = (el) => { let x = 0, y = 0; while (el && el !== ol) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
+  let box = null;
+  // branches are clipped to the subsection list as it folds open or closed, so lines and labels reveal together
+  const clip = () => { if (!box) { svg.style.clipPath = ''; return; } const b = off(box)[1] + box.offsetHeight; svg.style.clipPath = `inset(0 0 ${Math.max(0, ol.offsetHeight - b)}px 0)`; };
   const draw = () => {
+    clip();
     const a = ol.querySelector(':scope > li.is-open > a.is-on');
     const subs = a ? [...a.parentElement.querySelectorAll('.ri-toc-sub a')] : [];
     const on = subs.findIndex(s => s.classList.contains('is-on'));
@@ -254,13 +258,14 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
       // leaving the section: branches retract and fade while the subsections fold, then clear
       if (svg.childNodes.length && !svg.classList.contains('out')) {
         svg.classList.add('out'); svg.childNodes.forEach(p => { p.style.strokeDashoffset = p.style.strokeDasharray; });
-        clearTimeout(gone); gone = setTimeout(() => { if (svg.classList.contains('out')) { svg.innerHTML = ''; svg.classList.remove('out'); } }, 500);
+        clearTimeout(gone); gone = setTimeout(() => { if (svg.classList.contains('out')) { svg.innerHTML = ''; svg.classList.remove('out'); box = null; clip(); } }, 500);
       }
       return;
     }
     if (!sameSection || svg.childNodes.length !== subs.length || svg.classList.contains('out')) {
       clearTimeout(gone); svg.classList.remove('out');
       svg.innerHTML = '';
+      box = a.parentElement.querySelector('.ri-toc-sub'); clip();
       const x = 6, y0 = Math.round(off(a)[1] + a.offsetHeight / 2) + 8, r = 12, k = .2;
       subs.forEach(s => {
         const [sx, sy] = off(s), y = Math.round(sy + s.offsetHeight / 2), x2 = sx - 8;

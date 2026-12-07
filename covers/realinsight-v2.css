@@ -286,7 +286,7 @@ main.ri.v2 > section > div { min-width: 0; }
 .ri-toc-sub { padding: 2px 0 8px 32px; gap: 8px; }
 /* fold: subsections open and close by height, together with the diamond and branches */
 .ri-toc li .ri-toc-sub { display: grid; max-height: 0; opacity: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; animation: none; transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .45s cubic-bezier(.4,0,.2,1), opacity .25s ease; }
-.ri-toc li.is-open .ri-toc-sub { max-height: calc(var(--h, 120px) + 4px); opacity: 1; padding-top: 2px; padding-bottom: 8px; transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .45s cubic-bezier(.4,0,.2,1), opacity .3s ease .1s; }
+.ri-toc li.is-open .ri-toc-sub { max-height: calc(var(--h, 120px) + 4px); opacity: 1; padding-top: 2px; padding-bottom: 8px; transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .45s cubic-bezier(.4,0,.2,1), opacity .2s ease; }
 .ri-toc li:not(.is-open) .ri-toc-sub a { pointer-events: none; }
 .ri-toc-tree { transition: opacity .3s ease; }
 .ri-toc-tree.out { opacity: 0; }
