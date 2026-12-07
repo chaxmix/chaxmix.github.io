@@ -249,9 +249,11 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
         p.setAttribute('d', `M${x},${y0} V${y - r} C${x},${y - r * k} ${x + r * k},${y} ${x + r},${y} H${x2}`);
         svg.appendChild(p);
         const len = p.getTotalLength();
-        p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+        p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
       });
-      void svg.getBoundingClientRect();
+      // commit the hidden state before enabling the draw transition, so new branches never flash in fully drawn
+      getComputedStyle(svg.lastChild).strokeDashoffset;
+      svg.childNodes.forEach(p => { p.style.transition = ''; });
     }
     [...svg.childNodes].forEach((p, i) => { p.style.strokeDashoffset = i <= on ? 0 : p.style.strokeDasharray; });
   };
