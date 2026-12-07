@@ -241,11 +241,12 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
     if (!a || !subs.length || !subs[0].offsetHeight) { svg.innerHTML = ''; return; }
     if (!sameSection || svg.childNodes.length !== subs.length) {
       svg.innerHTML = '';
-      const x = 6, y0 = Math.round(off(a)[1] + a.offsetHeight / 2) + 8, r = 6;
+      const x = 6, y0 = Math.round(off(a)[1] + a.offsetHeight / 2) + 8, r = 12, k = .2;
       subs.forEach(s => {
         const [sx, sy] = off(s), y = Math.round(sy + s.offsetHeight / 2), x2 = sx - 8;
         const p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', `M${x},${y0} V${y - r} Q${x},${y} ${x + r},${y} H${x2}`);
+        // squircle elbow: long, continuous-curvature bend (control points pulled toward the corner)
+        p.setAttribute('d', `M${x},${y0} V${y - r} C${x},${y - r * k} ${x + r * k},${y} ${x + r},${y} H${x2}`);
         svg.appendChild(p);
         const len = p.getTotalLength();
         p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
