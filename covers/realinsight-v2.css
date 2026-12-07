@@ -293,10 +293,11 @@ main.ri.v2 > section > div { min-width: 0; }
 .ri-toc-tree.out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .ri-toc li .ri-toc-sub, .ri-toc li.is-open .ri-toc-sub, .ri-toc-tree { transition: none; } }
 .ri-toc-sub a { font-size: 13px; }
-.ri-toc-sub a { transition: color .3s ease; }
+.ri-toc-sub a { transition: color .3s ease, font-weight .3s ease; }
 /* the selected subsection darkens once its branch has finished drawing (down) or retracting (up); is-lit is set in JS */
 .ri-toc-sub a.is-on { color: var(--muted); }
 .ri-toc-sub a.is-on:hover, .ri-toc-sub a.is-lit { color: #1d1d1f; }
+.ri-toc-sub a.is-lit { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .ri-toc-mark { transition: opacity .2s; } .ri-toc-mark.go b, .ri-toc-mark.go i { animation: none; } }
 .v2 h3[id] { scroll-margin-top: 112px; }
 /* /toc2 */
