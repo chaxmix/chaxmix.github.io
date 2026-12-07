@@ -211,7 +211,7 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
     if (!a) { mark.classList.remove('on'); return; }
     const y = Math.round(a.offsetTop + a.offsetHeight / 2);
     if (y === lastY) return;
-    if (lastY !== null) { mark.classList.remove('go'); void mark.offsetWidth; mark.classList.add('go'); }
+    if (lastY !== null) { mark.classList.remove('go'); mark.classList.toggle('up', y < lastY); void mark.offsetWidth; mark.classList.add('go'); }
     else { mark.style.transition = 'none'; requestAnimationFrame(() => { mark.style.transition = ''; }); }
     mark.style.setProperty('--y', y + 'px'); mark.classList.add('on'); lastY = y;
   };
