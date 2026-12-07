@@ -219,3 +219,42 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
   if ('ResizeObserver' in window) new ResizeObserver(place).observe(ol);
   place();
 })();
+
+// Side nav: branch lines grow from the section diamond to each subsection, one at a time as you reach it
+(() => {
+  const ol = document.querySelector('.ri-toc ol');
+  if (!ol) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'ri-toc-tree'); svg.setAttribute('aria-hidden', 'true');
+  ol.appendChild(svg);
+  let key = '';
+  const off = (el) => { let x = 0, y = 0; while (el && el !== ol) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
+  const draw = () => {
+    const a = ol.querySelector(':scope > li.is-open > a.is-on');
+    const subs = a ? [...a.parentElement.querySelectorAll('.ri-toc-sub a')] : [];
+    const on = subs.findIndex(s => s.classList.contains('is-on'));
+    const k = a ? a.dataset.toc + ':' + on + ':' + ol.offsetHeight : '';
+    if (k === key) return;
+    const sameSection = key.split(':')[0] === (a ? a.dataset.toc : '');
+    key = k;
+    if (!a || !subs.length || !subs[0].offsetHeight) { svg.innerHTML = ''; return; }
+    if (!sameSection || svg.childNodes.length !== subs.length) {
+      svg.innerHTML = '';
+      const x = 6, y0 = Math.round(off(a)[1] + a.offsetHeight / 2) + 8, r = 6;
+      subs.forEach(s => {
+        const [sx, sy] = off(s), y = Math.round(sy + s.offsetHeight / 2), x2 = sx - 8;
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', `M${x},${y0} V${y - r} Q${x},${y} ${x + r},${y} H${x2}`);
+        svg.appendChild(p);
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+      });
+      void svg.getBoundingClientRect();
+    }
+    [...svg.childNodes].forEach((p, i) => { p.style.strokeDashoffset = i <= on ? 0 : p.style.strokeDasharray; });
+  };
+  new MutationObserver(draw).observe(ol, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  if ('ResizeObserver' in window) new ResizeObserver(draw).observe(ol);
+  draw();
+})();
