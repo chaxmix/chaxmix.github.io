@@ -294,7 +294,7 @@ document.querySelectorAll('[data-ctabs]').forEach(box => {
       const now = fresh && on > 0; // arriving from below: reached branches are already drawn
       const lit = () => subs.forEach((s, i) => s.classList.toggle('is-lit', i === on));
       lastOn = on;
-      if (now || reduce.matches) lit(); else litT = setTimeout(lit, 500);
+      if (now || reduce.matches) lit(); else litT = setTimeout(lit, 200); // .3s color fade ends with the .5s branch
     }
   };
   new MutationObserver(draw).observe(ol, { subtree: true, attributes: true, attributeFilter: ['class'] });
