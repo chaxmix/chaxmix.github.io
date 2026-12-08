@@ -21,8 +21,8 @@
   --ph-fg: #6b5500;
 
   /* Type */
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font: "Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Google Sans Code", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Type scale (2026-12-08): seven sizes, two weights. Regular 400 for reading text,
      Medium 500 for titles, headings and UI labels. Use with font: var(--text-*).

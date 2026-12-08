@@ -70,8 +70,8 @@ function lockPage(payload, title) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>${title}</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Geist+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=202612082200">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&family=Google+Sans+Code:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=202612082340">
   <link rel="stylesheet" href="../sketch.css?v=202612082110">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 </head>
