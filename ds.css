@@ -2,6 +2,8 @@
    rows and tags. Everything shown as a specimen uses the site's real classes
    from styles.css, so this page changes when the site does. Uses tokens only. */
 
+/* A matching empty column on the right balances the side nav, so the content sits on the page's center line */
+.ri-layout:has(> .ds) { grid-template-columns: 192px minmax(0, 1fr) 192px; }
 .ri-layout > .ds { grid-column: 2; width: 100%; max-width: 912px; justify-self: center; padding-top: calc(2 * var(--u)); display: flex; flex-direction: column; gap: calc(2 * var(--u)); padding-bottom: calc(2 * var(--u)); }
 @media (max-width: 1100px) { .ri-layout > .ds { width: min(var(--max), calc(100% - 2 * var(--u))); margin: 0 auto; max-width: none; } }
 .ds > section { display: flex; flex-direction: column; gap: var(--u); scroll-margin-top: calc(4 * var(--u)); }
