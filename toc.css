@@ -2,8 +2,12 @@
    the same component as the RealInsight case study's side nav (that page still
    carries its own copy in covers/realinsight-cs.css + realinsight-v2.css; switch it
    to this file next time the case study is edited). JS: toc.js. */
-.ri-layout { width: min(1392px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: 192px minmax(0, 1fr); gap: 48px; align-items: start; }
-.ri-layout > .ri { width: auto; min-width: 0; }
+/* Page layout with a side nav: full width minus a unit each side, the nav in a 168px
+   column, a matching empty column on the right, and a 768px reading column centered
+   between them. Same as the case study's final rules in realinsight-cs.css. */
+.ri-layout { width: calc(100% - 2 * var(--u)); width: round(down, 100% - 2 * var(--u), calc(2 * var(--u))); margin: 0 auto; display: grid; grid-template-columns: 168px minmax(0, 1fr) 168px; gap: 48px; align-items: start; }
+.ri-layout > .ri { grid-column: 2; width: 100%; min-width: 0; max-width: 768px; justify-self: center; }
+.ri-toc { margin-left: 4px; }
 .ri-toc { position: sticky; top: 96px; padding-top: 40px; display: grid; gap: 12px; max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: none; }
 .ri-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); display: grid; }
 .ri-toc a { color: var(--muted); text-decoration: none; }
@@ -20,7 +24,7 @@
 .ri-toc-sub a:hover, .ri-toc-sub a.is-on { color: var(--fg); }
 @media (max-width: 1100px) {
   .ri-layout { display: block; width: auto; }
-  .ri-layout > .ri { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+  .ri-layout > .ri { width: min(var(--max), calc(100% - 48px)); max-width: none; margin: 0 auto; }
   .ri-toc { display: none; }
 }
 
