@@ -312,5 +312,6 @@ main.ri.v2 > section + section { border-top: 1px solid #ececf1; padding-top: 48p
 @media (max-width: 760px) { main.ri.v2 { gap: 36px; } main.ri.v2 > section + section { padding-top: 36px; } }
 
 /* case study cover above the title (her call 2026-12-08), same live cover as the home card */
-main.ri.v2 .ri-cover { height: auto; aspect-ratio: 5 / 2; width: 100%; margin-bottom: 24px; }
+main.ri.v2 .ri-cover { height: auto; aspect-ratio: 5 / 2; width: 100%; margin-bottom: 24px; border-radius: 16px; }
+@supports (corner-shape: squircle) { main.ri.v2 .ri-cover { border-radius: 26px; corner-shape: squircle; } }
 main.ri.v2 .ri-cover > .cam { scale: .8; } /* the scene is drawn for the 360px home card; shrink it to fit the banner */
