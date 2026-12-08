@@ -314,6 +314,7 @@ main.ri.v2 > section + section { border-top: 1px solid #ececf1; padding-top: 48p
 @media (max-width: 760px) { main.ri.v2 { gap: 36px; } main.ri.v2 > section + section { padding-top: 36px; } }
 
 /* case study cover above the title (her call 2026-12-08), same live cover as the home card */
-main.ri.v2 .ri-cover { height: auto; aspect-ratio: 5 / 2; width: 100%; margin-bottom: 24px; border-radius: 16px; }
-@supports (corner-shape: squircle) { main.ri.v2 .ri-cover { border-radius: 26px; corner-shape: squircle; } }
-main.ri.v2 .ri-cover > .cam { scale: .8; } /* the scene is drawn for the 360px home card; shrink it to fit the banner */
+/* cover banner spans the full window under the top nav; side nav and content start below it */
+.ri-cover.ri-cover-full { display: block; width: 100%; height: clamp(240px, 30vw, 480px); aspect-ratio: auto; margin: 0 0 8px; border-radius: 0; corner-shape: round; }
+.ri-cover.ri-cover-full > .cam:not(.blob):not(.badge) { scale: .8; } /* scene is drawn for the 360px home card */
+@media (max-width: 760px) { .ri-cover.ri-cover-full > .cam:not(.blob):not(.badge) { scale: .6; } }
