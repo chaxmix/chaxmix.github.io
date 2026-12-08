@@ -305,7 +305,9 @@ main { padding-block: 0 calc(4 * var(--u)); }
 
 /* ---------- Shared page pieces (case study, about, contact, play) ---------- */
 .page-head { display: grid; gap: 16px; padding-block: calc(2 * var(--u)) var(--u); }
-.page-head h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.03em; }
+/* Page title: one style for the top title of every page (case study, About, Play, Contact,
+   lock screen, design system). Set by the RealInsight case study title (her call, 2026-12-08). */
+.page-title, .page-head h1, .lock-panel h1 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
 .page-head .lede { font-size: 18px; color: var(--soft); max-width: 60ch; line-height: 1.5; }
 .stack-lg { display: grid; gap: clamp(56px, 8vw, 96px); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; }

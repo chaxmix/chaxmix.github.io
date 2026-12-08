@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=202612082110">
+  <link rel="stylesheet" href="styles.css?v=202612082115">
   <link rel="stylesheet" href="sketch.css?v=202612082110">
   <link rel="stylesheet" href="toc.css?v=202612082100">
-  <link rel="stylesheet" href="ds.css?v=202612082107">
+  <link rel="stylesheet" href="ds.css?v=202612082115">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -45,7 +45,7 @@
 
 <main class="ri ds">
   <section id="overview" class="ds-intro">
-    <h1>Design system</h1>
+    <h1 class="page-title">Design system</h1>
     <p class="ds-lead">The tokens and components behind this site.</p>
     <p>Everything on this page is built from the site's own stylesheet, so a change to a token or component shows up here too. Each entry is tagged by how it is set up today. Anything tagged one-off is a hardcoded value or a single-use style that should be folded into a token or shared component.</p>
     <div class="tag-legend">
@@ -112,8 +112,7 @@
     <h3 id="t-scale">Scale</h3>
     <div>
       <div class="spec"><div class="sample hero-text"><h1 style="margin:0">tiffany chang</h1></div><div class="meta"><b>Display</b><span class="tok">40 / 48 · 400 · −1px</span><span class="src">.hero-text h1</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><span style="font-size:40px;line-height:1.1;letter-spacing:-.03em;font-weight:500">Case study title</span></div><div class="meta"><b>Title</b><span class="tok">40 / 44 · 500 · −3%</span><span class="src">inline on the case study</span></div><span class="tag t-oneoff">One-off</span></div>
-      <div class="spec"><div class="sample page-head" style="padding:0"><h1>Page title</h1></div><div class="meta"><b>Page title</b><span class="tok">32–48 fluid · 600 · −3%</span><span class="src">.page-head h1 (about uses 44 inline)</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span class="page-title" style="display:block">Page title</span></div><div class="meta"><b>Page title</b><span class="tok">40 / 44 · 500 · −3%</span><span class="src">.page-title · every page's top title</span></div><span class="tag t-shared">Shared</span></div>
       <div class="spec"><div class="sample"><p class="ds-lead" style="max-width:none">Section lead line</p></div><div class="meta"><b>Lead</b><span class="tok">32 / 38 · 500 · −2.5%</span><span class="src">.v2 .ri-lead</span></div><span class="tag t-oneoff">One-off</span></div>
       <div class="spec"><div class="sample stack"><h2>Section heading</h2></div><div class="meta"><b>Heading</b><span class="tok">26 · 600 · −2%</span><span class="src">.stack h2</span></div><span class="tag t-shared">Shared</span></div>
       <div class="spec"><div class="sample"><span style="font-size:18px;line-height:1.5;color:var(--soft)">Intro paragraph under a page title.</span></div><div class="meta"><b>Lede</b><span class="tok">18 / 27 · 400</span><span class="src">.page-head .lede</span></div><span class="tag t-shared">Shared</span></div>
@@ -256,7 +255,7 @@
       <li><b>Point the nav's selected color at --accent-ink</b><p>.nav-pill a[aria-current] uses #C73A17 typed out.</p></li>
       <li><b>Add a pressed vermilion token</b><p>#B33212 for primary button hover, and fold the selection color #BD3614 into accent-ink or the new token.</p></li>
       <li><b>Add a control border token</b><p>#E3E4EA on buttons and fields, plus #D6D9E2 on dashed figure frames.</p></li>
-      <li><b>Add type tokens</b><p>Twelve sizes are set per selector. The case study title, lead, caption and the About heading are inline styles.</p></li>
+      <li><b>Add type tokens</b><p>Sizes are set per selector, and the lead and caption are inline styles. A consolidated scale is in review.</p></li>
       <li><b>Add radius tokens for large and small</b><p>36 and 20 (22 and 12 round) are repeated as numbers, and play tiles use 38.</p></li>
       <li><b>Snap off-grid padding</b><p>14, 18, 20, 22 and 28px paddings in list rows, outcomes and buttons.</p></li>
       <li><b>Name the four easing curves</b><p>Settle, bounce, spring and standard as variables.</p></li>
