@@ -26,7 +26,8 @@
 
   /* Type scale (2026-12-08): seven sizes, two weights. Regular 400 for reading text,
      Medium 500 for titles, headings and UI labels. Use with font: var(--text-*).
-     The title (40/44) is the .title class below. */
+     .title applies --text-title with its tracking. */
+  --text-title: 500 40px/44px var(--font);         /* hero name, every page title. Track -0.03em */
   --text-lead: 500 32px/40px var(--font);          /* section lead lines, big numbers. Track -0.025em */
   --text-heading: 500 24px/32px var(--font);       /* section headings, quotes. Track -0.02em */
   --text-large: 400 18px/28px var(--font);         /* ledes, hero subtext */
@@ -318,7 +319,7 @@ main { padding-block: 0 calc(4 * var(--u)); }
 .page-head { display: grid; gap: 16px; padding-block: calc(2 * var(--u)) var(--u); }
 /* Title: the one style for the top title of every page (hero name, case study, About, Play,
    Contact, lock screen, design system). Set by the RealInsight case study title (her call, 2026-12-08). */
-.title, .page-head h1, .lock-panel h1 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
+.title, .page-head h1, .lock-panel h1 { margin: 0; font: var(--text-title); letter-spacing: -0.03em; }
 .lede, .page-head .lede { font: var(--text-large); color: var(--soft); max-width: 60ch; }
 .stack-lg { display: grid; gap: clamp(56px, 8vw, 96px); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; }
