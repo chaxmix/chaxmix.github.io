@@ -12,7 +12,6 @@
   --faint: #8a8e9c;
   --soft: #6b7386;          /* secondary text: eyebrows, captions, nav tabs, hero subtext. 4.8:1 on white (merged with the old --muted, 2026-12-08) */
   --line: #ececf1;
-  --dot: #cdd1dc;
   --accent: #f2542d;        /* brand vermilion: fills, rules, focus rings, logo */
   --accent-ink: #c73a17;    /* vermilion for text and white-text fills: 5:1 on white */
   --accent-tint: #ffe9e2;   /* soft vermilion wash */
@@ -44,14 +43,8 @@ body {
   margin: 0;
   color: var(--fg);
   background-color: var(--bg);
-  /* The 24px dot grid is the layout grid. Dots sit at tile centers, and the
-     tile is centered on the page, so a dot always lands on the page's center
-     line. Because .wrap is centered and snapped to multiples of 48px, its left
-     and right edges land on dots at every screen width. Vertical spacing is in
-     24px steps (--u), so section tops sit on dot rows. */
-  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.4px);
-  background-size: var(--u) var(--u);
-  background-position: 50% calc(var(--u) / -2);
+  /* Plain background. The dot grid is gone (Dec 5), but layout still steps in 24px
+     units (--u) and .wrap widths snap to multiples of 48px. */
   font: 400 16px/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
 }

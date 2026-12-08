@@ -43,8 +43,6 @@ html[data-cur="link"] .sk-cur i { width: 11px; height: 11px; border-radius: 3px;
   html[data-cur="text"] .sk-cur i { border-radius: 1.25px; corner-shape: round; }
 }
 @media (prefers-reduced-motion: reduce) { .sk-cur i { transition: none; } }
-/* No background grid (her call, 2026-12-05): plain background. The layout still snaps to 24px steps. */
-body { background-image: none; }
 
 /* 5. Redlines on real work */
 .sk-redline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 2; }
