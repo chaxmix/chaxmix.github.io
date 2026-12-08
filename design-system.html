@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Design system · Tiffany Chang</title>
+  <meta name="description" content="The colors, type, spacing, corners, icons and components behind this portfolio.">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="styles.css?v=202612080300">
+  <link rel="stylesheet" href="sketch.css?v=202612062330">
+  <link rel="stylesheet" href="toc.css?v=202612080300">
+  <link rel="stylesheet" href="ds.css?v=202612080300">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Tiffany Chang, home"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="seal-worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="w"/><feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="21" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -30 23.2" result="holes"/><feComposite in="w" in2="holes" operator="in"/></filter></defs><g class="seal-print" filter="url(#seal-worn)"><path class="seal-stone" d="M96.0 50.0 L95.9 67.3 L95.7 72.8 L95.4 76.8 L94.9 79.9 L94.2 82.6 L93.4 84.9 L92.5 86.8 L91.3 88.5 L90.0 90.0 L88.5 91.3 L86.8 92.5 L84.9 93.4 L82.6 94.2 L79.9 94.9 L76.8 95.4 L72.8 95.7 L67.3 95.9 L50.0 96.0 L32.7 95.9 L27.2 95.7 L23.2 95.4 L20.1 94.9 L17.4 94.2 L15.1 93.4 L13.2 92.5 L11.5 91.3 L10.0 90.0 L8.7 88.5 L7.5 86.8 L6.6 84.9 L5.8 82.6 L5.1 79.9 L4.6 76.8 L4.3 72.8 L4.1 67.3 L4.0 50.0 L4.1 32.7 L4.3 27.2 L4.6 23.2 L5.1 20.1 L5.8 17.4 L6.6 15.1 L7.5 13.2 L8.7 11.5 L10.0 10.0 L11.5 8.7 L13.2 7.5 L15.1 6.6 L17.4 5.8 L20.1 5.1 L23.2 4.6 L27.2 4.3 L32.7 4.1 L50.0 4.0 L67.3 4.1 L72.8 4.3 L76.8 4.6 L79.9 5.1 L82.6 5.8 L84.9 6.6 L86.8 7.5 L88.5 8.7 L90.0 10.0 L91.3 11.5 L92.5 13.2 L93.4 15.1 L94.2 17.4 L94.9 20.1 L95.4 23.2 L95.7 27.2 L95.9 32.7Z"/><g class="seal-glyph" transform="translate(50 50) scale(.78) translate(-50 -50)"><path d="M18 18 H34 Q40 18 40 24 V33 Q40 39 34 39 H24 Q18 39 18 45 V55 Q18 61 24 61 H34 Q40 61 40 67 V76 Q40 82 34 82 H24 Q18 82 18 76"/><path d="M55 18 V82"/><path d="M55 39 Q72 35 80 18"/><path d="M48 50 H82"/><path d="M66 50 Q71 74 82 82"/></g></g><g class="seal-build"><line class="seal-edge" x1="4" y1="4" x2="96" y2="4"/><line class="seal-edge" x1="4" y1="96" x2="96" y2="96"/><line class="seal-edge" x1="4" y1="4" x2="4" y2="96"/><line class="seal-edge" x1="96" y1="4" x2="96" y2="96"/><line class="seal-guide" x1="47.7" y1="4" x2="47.7" y2="96"/><line class="seal-guide" x1="4" y1="50" x2="96" y2="50"/><g class="seal-ghost" transform="translate(50 50) scale(.78) translate(-50 -50)"><path pathLength="1" d="M18 18 H34 Q40 18 40 24 V33 Q40 39 34 39 H24 Q18 39 18 45 V55 Q18 61 24 61 H34 Q40 61 40 67 V76 Q40 82 34 82 H24 Q18 82 18 76"/><path pathLength="1" d="M55 18 V82"/><path pathLength="1" d="M55 39 Q72 35 80 18"/><path pathLength="1" d="M48 50 H82"/><path pathLength="1" d="M66 50 Q71 74 82 82"/></g></g></svg></a>
+  <nav class="nav-pill" aria-label="Main" data-liquid-nav="">
+    <a href="index.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="play.html">Play</a>
+  </nav>
+  <div class="nav-widget" data-weather role="group" aria-label="Your local time"><span class="nw-weather" data-w-now hidden></span><time class="nw-time" data-clock></time></div>
+</header>
+
+<div class="ri-layout">
+<aside class="ri-toc" aria-label="On this page">
+  <ol>
+    <li><a href="#overview" data-toc="overview">Overview</a></li>
+    <li><a href="#color" data-toc="color">Color</a><div class="ri-toc-sub"><a href="#c-brand" data-toc-sub="c-brand">Brand</a><a href="#c-neutral" data-toc-sub="c-neutral">Neutrals</a><a href="#c-support" data-toc-sub="c-support">Support</a></div></li>
+    <li><a href="#type" data-toc="type">Typography</a><div class="ri-toc-sub"><a href="#t-families" data-toc-sub="t-families">Families</a><a href="#t-scale" data-toc-sub="t-scale">Scale</a></div></li>
+    <li><a href="#spacing" data-toc="spacing">Spacing</a></li>
+    <li><a href="#corners" data-toc="corners">Corners</a></li>
+    <li><a href="#surfaces" data-toc="surfaces">Surfaces</a></li>
+    <li><a href="#motion" data-toc="motion">Motion</a></li>
+    <li><a href="#icons" data-toc="icons">Iconography</a></li>
+    <li><a href="#components" data-toc="components">Components</a><div class="ri-toc-sub"><a href="#k-nav" data-toc-sub="k-nav">Navigation</a><a href="#k-actions" data-toc-sub="k-actions">Actions</a><a href="#k-cards" data-toc-sub="k-cards">Cards</a><a href="#k-content" data-toc-sub="k-content">Content</a><a href="#k-forms" data-toc-sub="k-forms">Forms</a></div></li>
+    <li><a href="#cleanup" data-toc="cleanup">Cleanup</a></li>
+  </ol>
+</aside>
+
+<main class="ri ds">
+  <section id="overview" class="ds-intro">
+    <h1>Design system</h1>
+    <p class="ds-lead">The tokens and components behind this site.</p>
+    <p>Everything on this page is built from the site's own stylesheet, so a change to a token or component shows up here too. Each entry is tagged by how it is set up today. Anything tagged one-off is a hardcoded value or a single-use style that should be folded into a token or shared component.</p>
+    <div class="tag-legend">
+      <div><span class="tag t-token">Token</span>CSS variable in styles.css</div>
+      <div><span class="tag t-shared">Shared</span>Reusable class used on more than one page</div>
+      <div><span class="tag t-oneoff">One-off</span>Hardcoded value or single use</div>
+      <div><span class="tag t-unused">Unused</span>Defined but no longer on the site</div>
+    </div>
+    <div class="ds-count">
+      <div><strong>15</strong><span>Color tokens</span></div>
+      <div><strong>2</strong><span>Font families</span></div>
+      <div><strong>12</strong><span>Shared components</span></div>
+      <div><strong>12</strong><span>Items to clean up</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= COLOR ======================= -->
+  <section id="color">
+    <h2 class="ds-eyebrow">Color</h2>
+    <p class="ds-lead">Neutral grays with one vermilion accent.</p>
+    <p>Vermilion comes from the 张 seal. It is used sparingly for the logo, the cursor, selected states and links, so it reads as a signature. Text colors list their contrast on white.</p>
+
+    <h3 id="c-brand">Brand</h3>
+    <div class="rows">
+      <div class="row"><span class="sw" style="background:var(--accent)"></span><div class="name"><b>Vermilion</b><span class="tok">--accent · #F2542D</span></div><span class="use">Logo, cursor, side nav marker, link underline, focus ring. Fills and lines only, never text (3.4:1).</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw txt" style="color:var(--accent-ink)">Aa</span><div class="name"><b>Vermilion ink</b><span class="tok">--accent-ink · #C73A17</span></div><span class="use">Selected nav tab, selected side nav item, primary button fill, links in text. <span class="aa">5.2:1</span></span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:var(--accent-tint)"></span><div class="name"><b>Vermilion tint</b><span class="tok">--accent-tint · #FFE9E2</span></div><span class="use">Soft wash behind vermilion. Only used on this page right now.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:#B33212"></span><div class="name"><b>Vermilion pressed</b><span class="tok">#B33212</span></div><span class="use">Primary button hover. Hardcoded in .btn.primary:hover.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row"><span class="sw txt" style="color:#BD3614;background:rgba(242,84,45,.14)">Aa</span><div class="name"><b>Text selection</b><span class="tok">#BD3614 on accent 14%</span></div><span class="use">::selection everywhere. A third vermilion that sits between accent and ink. <span class="aa">4.8:1</span></span><span class="tag t-oneoff">One-off</span></div>
+    </div>
+
+    <h3 id="c-neutral">Neutrals</h3>
+    <div class="rows">
+      <div class="row"><span class="sw" style="background:var(--bg)"></span><div class="name"><b>Background</b><span class="tok">--bg · #FBFBFD</span></div><span class="use">Page background.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:var(--surface)"></span><div class="name"><b>Surface</b><span class="tok">--surface · #FFFFFF</span></div><span class="use">Panels, form fields, play tiles, outcome cards.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw txt" style="color:var(--fg)">Aa</span><div class="name"><b>Foreground</b><span class="tok">--fg · #1D1D1F</span></div><span class="use">Headings and primary text. <span class="aa">16.8:1</span></span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw txt" style="color:#3B4044">Aa</span><div class="name"><b>Body (case study)</b><span class="tok">#3B4044</span></div><span class="use">Paragraphs on the RealInsight case study. Not a token, and other pages use --fg for body text. <span class="aa">10.5:1</span></span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row"><span class="sw txt" style="color:var(--muted)">Aa</span><div class="name"><b>Muted</b><span class="tok">--muted · #5E6170</span></div><span class="use">Secondary text, eyebrows, card descriptions, nav tabs. <span class="aa">6.1:1</span></span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw txt" style="color:var(--soft)">Aa</span><div class="name"><b>Soft</b><span class="tok">--soft · #6B7386</span></div><span class="use">Hero subtext only. Close enough to muted that the two could merge. <span class="aa">4.8:1</span></span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw txt" style="color:var(--faint)">Aa</span><div class="name"><b>Faint</b><span class="tok">--faint · #8A8E9C</span></div><span class="use">Captions and placeholder labels. Below 4.5:1, so keep it off text people need to read. <span class="aa">3.3:1</span></span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:var(--line)"></span><div class="name"><b>Line</b><span class="tok">--line · #ECECF1</span></div><span class="use">Dividers, panel borders, list rows.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:#E3E4EA"></span><div class="name"><b>Control border</b><span class="tok">#E3E4EA</span></div><span class="use">Secondary button and form field borders. Hardcoded twice.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row"><span class="sw" style="background:#A1A4B0"></span><div class="name"><b>Blueprint gray</b><span class="tok">#A1A4B0</span></div><span class="use">Logo hover outline and guides.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row"><span class="sw" style="background:var(--dot)"></span><div class="name"><b>Dot</b><span class="tok">--dot · #CDD1DC</span></div><span class="use">The old 24px dot grid. The grid was removed on Dec 5.</span><span class="tag t-unused">Unused</span></div>
+    </div>
+
+    <h3 id="c-support">Support</h3>
+    <div class="rows">
+      <div class="row"><span class="sw" style="background:var(--ph)"></span><div class="name"><b>Placeholder</b><span class="tok">--ph · #FFF3C4 / --ph-fg #6B5500</span></div><span class="use">Yellow highlight on placeholder copy. Goes away once real copy is in. <span class="aa">6.5:1</span></span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:var(--cover-accent)"></span><div class="name"><b>Cover blue</b><span class="tok">--cover-accent · #3B5BFF</span></div><span class="use">Placeholder product UI inside covers. Kept apart from the brand on purpose.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:var(--ok)"></span><div class="name"><b>Green</b><span class="tok">--ok · #2FB37A</span></div><span class="use">Chart line on one placeholder cover, and the shared tag on this page.</span><span class="tag t-token">Token</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= TYPE ======================= -->
+  <section id="type">
+    <h2 class="ds-eyebrow">Typography</h2>
+    <p class="ds-lead">Geist for everything, Geist Mono for numbers and labels.</p>
+    <p>There are no type tokens yet. Sizes are set per selector, so the scale below is what the site uses today, pulled from styles.css and the case study.</p>
+
+    <h3 id="t-families">Families</h3>
+    <div class="fam">
+      <div class="panel"><span class="big">Aa</span><b>Geist</b><span class="tok">--font · 400 500 600</span><span class="tag t-token">Token</span></div>
+      <div class="panel"><span class="big mono">01</span><b>Geist Mono</b><span class="tok">--mono · 500</span><span class="tag t-token">Token</span></div>
+      <div class="panel"><span class="big" style="font-family:'DM Sans',sans-serif">Aa</span><b>DM Sans</b><span class="tok">RealInsight's brand font</span><span class="note">Only inside the RealInsight demos, but the home page loads it too.</span></div>
+    </div>
+
+    <h3 id="t-scale">Scale</h3>
+    <div>
+      <div class="spec"><div class="sample hero-text"><h1 style="margin:0">tiffany chang</h1></div><div class="meta"><b>Display</b><span class="tok">40 / 48 · 400 · −1px</span><span class="src">.hero-text h1</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span style="font-size:40px;line-height:1.1;letter-spacing:-.03em;font-weight:500">Case study title</span></div><div class="meta"><b>Title</b><span class="tok">40 / 44 · 500 · −3%</span><span class="src">inline on the case study</span></div><span class="tag t-oneoff">One-off</span></div>
+      <div class="spec"><div class="sample page-head" style="padding:0"><h1>Page title</h1></div><div class="meta"><b>Page title</b><span class="tok">32–48 fluid · 600 · −3%</span><span class="src">.page-head h1 (about uses 44 inline)</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><p class="ds-lead" style="max-width:none">Section lead line</p></div><div class="meta"><b>Lead</b><span class="tok">32 / 38 · 500 · −2.5%</span><span class="src">.v2 .ri-lead</span></div><span class="tag t-oneoff">One-off</span></div>
+      <div class="spec"><div class="sample stack"><h2>Section heading</h2></div><div class="meta"><b>Heading</b><span class="tok">26 · 600 · −2%</span><span class="src">.stack h2</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span style="font-size:18px;line-height:1.5;color:var(--muted)">Intro paragraph under a page title.</span></div><div class="meta"><b>Lede</b><span class="tok">18 / 27 · 400</span><span class="src">.page-head .lede</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample card-meta" style="padding:0"><h3>Card title</h3></div><div class="meta"><b>Card title</b><span class="tok">17 / 24 · 600 · −1%</span><span class="src">.card-meta h3</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span>Body text for paragraphs and lists.</span></div><div class="meta"><b>Body</b><span class="tok">16 / 1.6 · 400</span><span class="src">body</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample card-meta" style="padding:0"><p>Card description</p></div><div class="meta"><b>Small</b><span class="tok">15 / 24 · 400 · muted</span><span class="src">.card-meta p</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><p class="ds-eyebrow">Eyebrow</p></div><div class="meta"><b>Eyebrow and UI</b><span class="tok">14 · 500 · muted</span><span class="src">nav tabs, eyebrows, facts labels</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span style="font-size:13px;color:var(--faint)">Caption under an image</span></div><div class="meta"><b>Caption</b><span class="tok">13 / 1.45 · faint</span><span class="src">.v2 .cap</span></div><span class="tag t-oneoff">One-off</span></div>
+      <div class="spec"><div class="sample"><span class="label">Label</span></div><div class="meta"><b>Label</b><span class="tok">Mono 12 · 500 · caps +6%</span><span class="src">.label</span></div><span class="tag t-shared">Shared</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= SPACING ======================= -->
+  <section id="spacing">
+    <h2 class="ds-eyebrow">Spacing</h2>
+    <p class="ds-lead">Everything steps in units of 24px.</p>
+    <p>The layout came from the dot grid. The dots are gone, but section padding, line heights and gaps still land on 24px steps, with 12px as the half step inside components.</p>
+    <div class="rows">
+      <div class="row"><span><span class="bar-ds" style="display:block;width:12px"></span></span><div class="name"><b>Half</b><span class="tok">12px</span></div><span class="use">Gaps inside components, card meta padding.</span><span class="tag t-shared">Shared</span></div>
+      <div class="row"><span><span class="bar-ds" style="display:block;width:24px"></span></span><div class="name"><b>1 unit</b><span class="tok">--u · 24px</span></div><span class="use">Base step. Line height of UI text, card row gap.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span><span class="bar-ds" style="display:block;width:48px"></span></span><div class="name"><b>2 units</b><span class="tok">48px</span></div><span class="use">Work grid column gap, hero bottom padding, nav pill height.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span><span class="bar-ds" style="display:block;width:72px"></span></span><div class="name"><b>3 units</b><span class="tok">72px</span></div><span class="use">Hero top padding, sections on this page.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span><span class="bar-ds" style="display:block;width:72px;opacity:.4"></span></span><div class="name"><b>4 units</b><span class="tok">96px</span></div><span class="use">Header height, bottom of every page.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="tok">1152</span><div class="name"><b>Content width</b><span class="tok">--max · 1152px</span></div><span class="use">48 units. Home, About, Play and Contact.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="tok">768</span><div class="name"><b>Reading width</b><span class="tok">768px</span></div><span class="use">Case study text column, with a 192px side nav.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row"><span class="tok">14 18 20 22 28</span><div class="name"><b>Off-grid values</b><span class="tok">various</span></div><span class="use">Paddings in list rows, outcome cards, buttons and the old footer. None of them land on 12 or 24.</span><span class="tag t-oneoff">One-off</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= CORNERS ======================= -->
+  <section id="corners">
+    <h2 class="ds-eyebrow">Corners</h2>
+    <p class="ds-lead">Continuous squircle corners on every container.</p>
+    <p>Containers use CSS corner-shape squircle, the curve Apple uses on its hardware and icons. A squircle at the same radius looks smaller than a round corner, so each radius is about 1.6 times its round value. Pills stay full capsules. Safari and Firefox don't support corner-shape yet and fall back to round corners at the smaller radius.</p>
+    <div class="seg" role="group" aria-label="Corner shape"><button type="button" aria-pressed="true" data-shape="squircle">Squircle</button><button type="button" aria-pressed="false" data-shape="round">Round</button></div>
+    <div class="corners" data-corners>
+      <figure><div class="box" style="border-radius:var(--radius-card)"></div><figcaption><b>Card <span class="tok">--radius-card</span></b><span class="tok">48 · 30 round</span><span>Covers, panels, portrait</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:36px"></div><figcaption><b>Large</b><span class="tok">36 · 22 round</span><span>Outcomes, figure frames</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:var(--radius-frame)"></div><figcaption><b>Frame <span class="tok">--radius-frame</span></b><span class="tok">26 · 16 round</span><span>Windows in covers, banners</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:20px"></div><figcaption><b>Small</b><span class="tok">20 · 12 round</span><span>Form fields, small cards</span></figcaption></figure>
+    </div>
+    <p class="note">Only card and frame are tokens. Large and small are repeated as numbers across styles.css, and play tiles use their own 38. The case study figures use 14 and 10.</p>
+  </section>
+
+  <!-- ======================= SURFACES ======================= -->
+  <section id="surfaces">
+    <h2 class="ds-eyebrow">Surfaces</h2>
+    <p class="ds-lead">Glass for the nav, flat panels for content.</p>
+    <div class="rows">
+      <div class="row wide"><div class="name"><b>Liquid glass</b><span class="tok">--glass-bg · --glass-border · --glass-shadow</span></div><span class="use">The nav pill. Live refraction in Chromium through glass.js, frosted blur elsewhere.</span><span class="tag t-token">Token</span></div>
+      <div class="row wide"><div class="name"><b>Progressive blur</b><span class="tok">.nav-fill</span></div><span class="use">Fades in behind the nav once the page scrolls. Strong at the top, gone by 120px.</span><span class="tag t-shared">Shared</span></div>
+      <div class="row wide"><div class="name"><b>Panel</b><span class="tok">.panel · surface, 1px line, card radius</span></div><span class="use">Flat white container with no shadow.</span><span class="tag t-shared">Shared</span></div>
+      <div class="row wide"><div class="name"><b>Floating shadow</b><span class="tok">0 30px 60px, tinted to the cover</span></div><span class="use">Product UI floating in covers. Each cover writes its own rgba.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row wide"><div class="name"><b>Raised shadow</b><span class="tok">0 1px 2px rgba(0,0,0,.06)</span></div><span class="use">Selected nav bubble.</span><span class="tag t-oneoff">One-off</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= MOTION ======================= -->
+  <section id="motion">
+    <h2 class="ds-eyebrow">Motion</h2>
+    <p class="ds-lead">Springs where something moves, plain fades where it appears.</p>
+    <div class="rows">
+      <div class="row wide"><div class="name"><b>Settle</b><span class="tok">cubic-bezier(.2, .8, .2, 1) · .4–.7s</span></div><span class="use">Page float-in, card reveal on scroll, card lift on hover.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row wide"><div class="name"><b>Bounce</b><span class="tok">cubic-bezier(.3, 1.6, .45, 1) · .7s</span></div><span class="use">Nav pill collapsing into icons.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row wide"><div class="name"><b>Spring</b><span class="tok">cubic-bezier(.3, 1.35, .5, 1) · .18–.55s</span></div><span class="use">Cursor morph and the side nav diamond (1.25 there).</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row wide"><div class="name"><b>Standard</b><span class="tok">cubic-bezier(.4, 0, .2, 1) · .3s</span></div><span class="use">Link underline, logo stroke trace, side nav fold.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row wide"><div class="name"><b>Reduced motion</b><span class="tok">prefers-reduced-motion</span></div><span class="use">Turns off every animation and transition site-wide.</span><span class="tag t-shared">Shared</span></div>
+    </div>
+    <p class="note">The same four curves are retyped in each rule. They are tagged one-off until they become variables.</p>
+  </section>
+
+  <!-- ======================= ICONS ======================= -->
+  <section id="icons">
+    <h2 class="ds-eyebrow">Iconography</h2>
+    <p class="ds-lead">Line icons on a 24px grid with round caps.</p>
+    <p>Icons are inline SVG drawn in currentColor, so they follow the text color around them. Stroke weight varies by set right now.</p>
+    <h3>Navigation</h3>
+    <div class="icons">
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="11.5" rx="2"/><path d="M2 19.5h20"/></svg><figcaption>Work<span>laptop · 1.7</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.2c.8 1.1 1.9 1.7 3.2 1.7s2.4-.6 3.2-1.7"/><path d="M9.3 9.8h.01M14.7 9.8h.01" stroke-width="2.4"/></svg><figcaption>About<span>smile · 1.7</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5c-3.5 1.2-7.4 4.6-9.6 7.6l2 2c3-2.2 6.4-6.1 7.6-9.6z"/><path d="M9.9 12.1c-2.2-.1-3.7 1.3-3.9 3.4-.1 1.4-.8 2.4-2 3 2.7 1.3 6.4.7 7.8-1.4.8-1.2.5-2.6-.6-3.6"/></svg><figcaption>Play<span>brush · 1.7</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><figcaption>Locked<span>lock · 2.2</span></figcaption></figure>
+    </div>
+    <h3>Weather</h3>
+    <div class="icons" style="--w-fill:var(--surface)">
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><figcaption>Clear<span>sun · 1.6</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><figcaption>Clear night<span>moon · 1.6</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2.5v1.3M2.5 8.5h1.3M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-6.97A4.8 4.8 0 0 0 9 12.3 3.9 3.9 0 0 0 9 20z" fill="var(--w-fill)"/></svg><figcaption>Partly cloudy<span>partsun · 1.6</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6 4.5 4.5 0 0 0 7 18.5z"/></svg><figcaption>Cloudy<span>cloud · 1.6</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M6 13h12M4 17h16"/></svg><figcaption>Fog<span>fog · 1.6</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5h10a3.6 3.6 0 0 0 .5-7.15A5 5 0 0 0 8 7.4a4 4 0 0 0-1 8.1z"/><path d="M8.5 18.5l-1 2.5M12.5 18.5l-1 2.5M16.5 18.5l-1 2.5"/></svg><figcaption>Rain<span>rain · 1.6</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5h10a3.6 3.6 0 0 0 .5-7.15A5 5 0 0 0 8 7.4a4 4 0 0 0-1 8.1z"/><path d="M8 19.5h.01M12 21h.01M16 19.5h.01M10 22.5h.01M14 22.5h.01" stroke-width="2.4"/></svg><figcaption>Snow<span>snow · 1.6</span></figcaption></figure>
+      <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5h10a3.6 3.6 0 0 0 .5-7.15A5 5 0 0 0 8 7.4a4 4 0 0 0-1 8.1z"/><path d="M12.5 16.5l-2 3.5h3l-2 3"/></svg><figcaption>Storm<span>storm · 1.6</span></figcaption></figure>
+    </div>
+    <h3>Marks</h3>
+    <div class="icons">
+      <figure><span class="cur-demo"><i style="width:16px;height:16px;border-radius:7px"></i></span><figcaption>Cursor<span>16 squircle</span></figcaption></figure>
+      <figure><span class="cur-demo"><i style="width:11px;height:11px;border-radius:5px;transform:rotate(-45deg)"></i></span><figcaption>Cursor on links<span>11 diamond</span></figcaption></figure>
+      <figure><span class="cur-demo"><i style="width:2.5px;height:18px;border-radius:1.25px"></i></span><figcaption>Cursor on text<span>2.5 × 18 bar</span></figcaption></figure>
+      <figure><span class="cur-demo"><i style="width:8px;height:8px;border-radius:2.5px;transform:rotate(-45deg)"></i></span><figcaption>Side nav marker<span>8 diamond</span></figcaption></figure>
+    </div>
+    <p class="note">The nav icons and the lock use different stroke weights (1.7 and 2.2), and the weather set uses 1.6. One weight for all three would make them read as one family.</p>
+  </section>
+
+  <!-- ======================= COMPONENTS ======================= -->
+  <section id="components">
+    <h2 class="ds-eyebrow">Components</h2>
+    <p class="ds-lead">Live components, rendered from the same classes as the pages.</p>
+
+    <h3 id="k-nav">Navigation</h3>
+    <div class="comp"><div class="stage"><a class="logo" href="index.html" aria-label="Logo example, home"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="seal-worn-ds" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="w"/><feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="21" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -30 23.2" result="holes"/><feComposite in="w" in2="holes" operator="in"/></filter></defs><g class="seal-print" filter="url(#seal-worn-ds)"><path class="seal-stone" d="M96.0 50.0 L95.9 67.3 L95.7 72.8 L95.4 76.8 L94.9 79.9 L94.2 82.6 L93.4 84.9 L92.5 86.8 L91.3 88.5 L90.0 90.0 L88.5 91.3 L86.8 92.5 L84.9 93.4 L82.6 94.2 L79.9 94.9 L76.8 95.4 L72.8 95.7 L67.3 95.9 L50.0 96.0 L32.7 95.9 L27.2 95.7 L23.2 95.4 L20.1 94.9 L17.4 94.2 L15.1 93.4 L13.2 92.5 L11.5 91.3 L10.0 90.0 L8.7 88.5 L7.5 86.8 L6.6 84.9 L5.8 82.6 L5.1 79.9 L4.6 76.8 L4.3 72.8 L4.1 67.3 L4.0 50.0 L4.1 32.7 L4.3 27.2 L4.6 23.2 L5.1 20.1 L5.8 17.4 L6.6 15.1 L7.5 13.2 L8.7 11.5 L10.0 10.0 L11.5 8.7 L13.2 7.5 L15.1 6.6 L17.4 5.8 L20.1 5.1 L23.2 4.6 L27.2 4.3 L32.7 4.1 L50.0 4.0 L67.3 4.1 L72.8 4.3 L76.8 4.6 L79.9 5.1 L82.6 5.8 L84.9 6.6 L86.8 7.5 L88.5 8.7 L90.0 10.0 L91.3 11.5 L92.5 13.2 L93.4 15.1 L94.2 17.4 L94.9 20.1 L95.4 23.2 L95.7 27.2 L95.9 32.7Z"/><g class="seal-glyph" transform="translate(50 50) scale(.78) translate(-50 -50)"><path d="M18 18 H34 Q40 18 40 24 V33 Q40 39 34 39 H24 Q18 39 18 45 V55 Q18 61 24 61 H34 Q40 61 40 67 V76 Q40 82 34 82 H24 Q18 82 18 76"/><path d="M55 18 V82"/><path d="M55 39 Q72 35 80 18"/><path d="M48 50 H82"/><path d="M66 50 Q71 74 82 82"/></g></g><g class="seal-build"><line class="seal-edge" x1="4" y1="4" x2="96" y2="4"/><line class="seal-edge" x1="4" y1="96" x2="96" y2="96"/><line class="seal-edge" x1="4" y1="4" x2="4" y2="96"/><line class="seal-edge" x1="96" y1="4" x2="96" y2="96"/><line class="seal-guide" x1="47.7" y1="4" x2="47.7" y2="96"/><line class="seal-guide" x1="4" y1="50" x2="96" y2="50"/><g class="seal-ghost" transform="translate(50 50) scale(.78) translate(-50 -50)"><path pathLength="1" d="M18 18 H34 Q40 18 40 24 V33 Q40 39 34 39 H24 Q18 39 18 45 V55 Q18 61 24 61 H34 Q40 61 40 67 V76 Q40 82 34 82 H24 Q18 82 18 76"/><path pathLength="1" d="M55 18 V82"/><path pathLength="1" d="M55 39 Q72 35 80 18"/><path pathLength="1" d="M48 50 H82"/><path pathLength="1" d="M66 50 Q71 74 82 82"/></g></g></svg></a></div><div class="info"><h4>Logo seal</h4><p>The 张 seal in a squircle stone. On hover the print fades to a gray blueprint, the frame and guides extend past the corners, and the strokes trace in order.</p><span class="src">.logo · .seal</span><span class="tag t-shared">Shared</span></div></div>
+    <div class="comp"><div class="stage"><nav class="nav-pill" aria-label="Example"><a href="#k-nav" aria-current="page">Work</a><a href="#k-nav">About</a><a href="#k-nav">Play</a></nav></div><div class="info"><h4>Nav pill</h4><p>Liquid glass capsule, centered in the header. A white bubble slides to the selected tab, and the selected label turns vermilion ink. After scrolling it collapses to icons and opens again on hover. The live one is at the top of this page.</p><span class="src">.nav-pill · site.js · glass.js</span><span class="tag t-shared">Shared</span></div></div>
+    <div class="comp"><div class="stage"><div class="nav-widget has-weather" style="justify-self:center"><span class="nw-weather" style="--w-fill:var(--bg)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span>18°</span></span><time class="nw-time">9:41 AM</time></div></div><div class="info"><h4>Time and weather</h4><p>The visitor's local time and weather as plain text on the right of the header. Hidden below 640px.</p><span class="src">.nav-widget · weather.js</span><span class="tag t-shared">Shared</span></div></div>
+    <div class="comp"><div class="stage"><div class="ri-toc demo" aria-hidden="true"><ol><li><a>Overview</a></li><li><a class="is-on">Foundations</a></li><li><a>Components</a></li><li><a>Result</a></li><span class="ri-toc-mark on" style="--y:48px"><b><i></i></b></span></ol></div></div><div class="info"><h4>Side nav</h4><p>Pinned on the left of long pages at 1100px and wider. A diamond travels to the section in view, and subsections open with branch lines. Pulled out of the case study into its own files so other pages can use it. The case study still has its own copy until it is switched over.</p><span class="src">.ri-toc · toc.css · toc.js</span><span class="tag t-shared">Shared</span></div></div>
+
+    <h3 id="k-actions">Actions</h3>
+    <div class="comp"><div class="stage"><div class="btn-row"><a class="btn primary" href="#k-actions">Primary</a><a class="btn" href="#k-actions">Secondary</a></div></div><div class="info"><h4>Button</h4><p>Capsule button in two styles. Primary is vermilion ink with white text (5.2:1). There is no small size, icon slot or disabled state yet.</p><span class="src">.btn · .btn.primary · .btn-row</span><span class="tag t-shared">Shared</span></div></div>
+    <div class="comp"><div class="stage"><p style="color:var(--soft)">Currently: product design <a class="link-hover" data-text="@RealInsight" href="#k-actions">@RealInsight</a></p></div><div class="info"><h4>Inline link</h4><p>On hover the underline draws in from the left and the text turns vermilion in step with it.</p><span class="src">.link-hover</span><span class="note">Used once, in the hero. Contact links use plain vermilion ink instead.</span><span class="tag t-oneoff">One-off</span></div></div>
+
+    <h3 id="k-cards">Cards</h3>
+    <div class="comp"><div class="stage"><a class="card" href="#k-cards" data-locked="true"><div class="cover dark" style="--c-bg:#15161b; --c-1:#3b47b8; --c-2:#15161b"><span class="blob one" style="opacity:.8; filter: blur(70px)"></span><span class="badge lock"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Password protected</span></div><div class="card-meta"><div><h3>Case study title</h3><p>One line on the outcome.</p></div></div></a></div><div class="info"><h4>Work card</h4><p>Cover, title and one line of meta. The cover lifts 4px on hover and fades up on scroll. Covers hold a video, a canvas, or the placeholder color blobs.</p><span class="src">.card · .cover · .card-meta · .reveal</span><span class="tag t-shared">Shared</span></div></div>
+    <div class="comp"><div class="stage"><span class="badge" style="position:static;color:var(--fg);background:var(--surface);border-color:var(--line)">Password protected</span></div><div class="info"><h4>Badge</h4><p>Small frosted capsule pinned to the top right of a cover. White text on dark covers, dark text on light ones.</p><span class="src">.badge</span><span class="tag t-shared">Shared</span></div></div>
+
+    <h3 id="k-content">Content</h3>
+    <div class="comp"><div class="stage"><div class="facts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span class="label">Role</span><span>Product design</span></div><div><span class="label">Team</span><span>3 people</span></div><div><span class="label">Time</span><span>6 months</span></div></div></div><div class="info"><h4>Facts row</h4><p>Key details at the top of a case study, between two hairlines.</p><span class="src">.facts</span><span class="note">The RealInsight page writes its own inline version with 14px gray labels.</span><span class="tag t-shared">Shared</span></div></div>
+    <div class="comp"><div class="stage"><div class="list-rows"><div><b>Product designer</b><span>RealInsight</span><span class="when">2024–now</span></div><div><b>Designer</b><span>Studio name</span><span class="when">2021–24</span></div></div></div><div class="info"><h4>List rows</h4><p>Rows split by hairlines, for experience on About and channels on Contact.</p><span class="src">.list-rows · .channels</span><span class="tag t-shared">Shared</span></div></div>
+    <div class="comp"><div class="stage"><blockquote>A quote from a teammate or user goes here.</blockquote></div><div class="info"><h4>Quote</h4><p>Large text with a vermilion rule on the left.</p><span class="src">blockquote</span><span class="tag t-shared">Shared</span></div></div>
+    <div class="comp"><div class="stage"><p>Copy with a <span class="ph">placeholder phrase</span> in it.</p></div><div class="info"><h4>Placeholder highlight</h4><p>Marks copy that still needs writing. The toast at the bottom left hides every highlight at once.</p><span class="src">.ph · .ph-banner</span><span class="tag t-shared">Shared</span></div></div>
+
+    <h3 id="k-forms">Forms</h3>
+    <div class="comp"><div class="stage"><div class="form"><div class="field"><label for="ds-name">Name</label><input id="ds-name" placeholder="Your name"></div></div></div><div class="info"><h4>Text field</h4><p>Label above, white field with a light border. Focus uses the site focus ring. No error or disabled styles yet.</p><span class="src">.field</span><span class="tag t-shared">Shared</span></div></div>
+  </section>
+
+  <!-- ======================= CLEANUP ======================= -->
+  <section id="cleanup">
+    <h2 class="ds-eyebrow">Cleanup</h2>
+    <p class="ds-lead">What to fold into tokens next.</p>
+    <p>These came out of going through every stylesheet for this page. Most of them leave the site looking the same and make a value editable in one place.</p>
+    <ol class="todo">
+      <li><b>Point the nav's selected color at --accent-ink</b><p>.nav-pill a[aria-current] uses #C73A17 typed out.</p></li>
+      <li><b>Add a pressed vermilion token</b><p>#B33212 for primary button hover, and fold the selection color #BD3614 into accent-ink or the new token.</p></li>
+      <li><b>Add a control border token</b><p>#E3E4EA on buttons and fields, plus #D6D9E2 on dashed figure frames.</p></li>
+      <li><b>Decide on body text color</b><p>The case study uses #3B4044 for paragraphs while other pages use --fg. Pick one and make it --body.</p></li>
+      <li><b>Merge --soft into --muted</b><p>They are 4.8 and 6.1 contrast and only the hero uses soft.</p></li>
+      <li><b>Remove --dot</b><p>Left over from the dot grid.</p></li>
+      <li><b>Add type tokens</b><p>Twelve sizes are set per selector. The case study title, lead, caption and the About heading are inline styles.</p></li>
+      <li><b>Add radius tokens for large and small</b><p>36 and 20 (22 and 12 round) are repeated as numbers, and play tiles use 38.</p></li>
+      <li><b>Snap off-grid padding</b><p>14, 18, 20, 22 and 28px paddings in list rows, outcomes and buttons.</p></li>
+      <li><b>Name the four easing curves</b><p>Settle, bounce, spring and standard as variables.</p></li>
+      <li><b>Pick one icon stroke weight</b><p>1.6, 1.7 and 2.2 today.</p></li>
+      <li><b>Move the case study onto shared parts</b><p>Switch its side nav to toc.css and toc.js, and replace its inline facts row and gray hex values with tokens. Best done when we pick the case study back up.</p></li>
+    </ol>
+  </section>
+</main>
+</div>
+<footer class="site-footer"><div class="wrap"><span>© <span data-year>2026</span> Tiffany Chang</span><a href="design-system.html" aria-current="page">Design system</a></div></footer>
+
+
+<script>
+// Corner shape toggle: compare squircle and round corners on the same radii
+document.querySelectorAll('[data-shape]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelector('[data-corners]').dataset.shape = b.dataset.shape;
+    document.querySelectorAll('.seg [data-shape]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  });
+});
+</script>
+<script src="site.js?v=202611280020"></script>
+<script src="toc.js?v=202612080300"></script>
+<script src="sketch.js?v=202612060320"></script>
+<script src="weather.js?v=202611252315"></script>
+<script src="glass.js?v=202611252315"></script>
+</body>
+</html>

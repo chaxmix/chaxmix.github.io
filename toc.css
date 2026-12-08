@@ -1,0 +1,67 @@
+/* Side nav (table of contents) shared by long pages: the design system page, and
+   the same component as the RealInsight case study's side nav (that page still
+   carries its own copy in covers/realinsight-cs.css + realinsight-v2.css; switch it
+   to this file next time the case study is edited). JS: toc.js. */
+.ri-layout { width: min(1392px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: 192px minmax(0, 1fr); gap: 48px; align-items: start; }
+.ri-layout > .ri { width: auto; min-width: 0; }
+.ri-toc { position: sticky; top: 96px; padding-top: 40px; display: grid; gap: 12px; max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: none; }
+.ri-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); display: grid; }
+.ri-toc a { color: var(--muted); text-decoration: none; }
+.ri-toc ol > li > a { display: flex; gap: 10px; align-items: baseline; margin-left: -1px; padding: 7px 0 7px 14px; font-size: 14px; font-weight: 500; line-height: 1.3; border-left: 2px solid transparent; transition: color .2s, border-color .2s; }
+.ri-toc ol > li > a span { font: 500 11px/1 'Geist Mono', monospace; color: #b4b7c2; transition: color .2s; }
+.ri-toc ol > li > a:hover { color: var(--fg); }
+.ri-toc ol > li > a.is-on { color: var(--fg); font-weight: 600; border-left-color: var(--accent); }
+.ri-toc ol > li > a.is-on span { color: var(--accent-ink, #C73A17); }
+.ri-toc-sub { display: none; gap: 6px; padding: 4px 0 10px 40px; }
+.ri-toc li.is-open .ri-toc-sub { display: grid; animation: ri-toc-in .3s ease; }
+@keyframes ri-toc-in { from { opacity: 0; transform: translateY(-4px); } }
+.ri-toc-sub .label { font-size: 10px; margin-top: 6px; }
+.ri-toc-sub a { font-size: 13px; padding: 1px 0; }
+.ri-toc-sub a:hover, .ri-toc-sub a.is-on { color: var(--fg); }
+@media (max-width: 1100px) {
+  .ri-layout { display: block; width: auto; }
+  .ri-layout > .ri { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+  .ri-toc { display: none; }
+}
+
+
+/* toc2: vermilion selected text, small squircle marker, no rail, indented subsections */
+.ri-toc ol { border-left: 0; }
+.ri-toc ol > li > a { position: relative; margin-left: 0; padding: 7px 0 7px 18px; border-left: 0; }
+.ri-toc ol > li > a.is-on { color: #C73A17; font-weight: 600; }
+/* one diamond marker that flows between sections (JS in realinsight-cs.js sets --y) */
+.ri-toc ol { position: relative; }
+.ri-toc-mark { position: absolute; left: 2px; top: -4px; width: 8px; height: 8px; pointer-events: none; transform: translateY(var(--y, 0px)); opacity: 0; transition: transform .55s cubic-bezier(.3,1.25,.5,1), opacity .2s ease; }
+.ri-toc-mark.on { opacity: 1; }
+.ri-toc-mark { z-index: 2; } /* always above the branch lines */
+.ri-toc-mark b { display: block; width: 100%; height: 100%; }
+.ri-toc-mark.go b { animation: ri-toc-flow .55s cubic-bezier(.3,.9,.4,1); }
+.ri-toc-mark.go i { animation: ri-toc-spin .55s cubic-bezier(.4,0,.2,1); }
+@keyframes ri-toc-spin { 0% { transform: rotate(-45deg); } 50% { transform: rotate(-135deg); } 100% { transform: rotate(-135deg); } }
+.ri-toc-mark.go.up i { animation-name: ri-toc-spin-up; }
+.ri-toc-mark.fold { transition: transform .45s cubic-bezier(.4,0,.2,1), opacity .2s ease; }
+.ri-toc-mark.fold.go b, .ri-toc-mark.fold.go i { animation-duration: .45s; }
+@keyframes ri-toc-spin-up { 0% { transform: rotate(-45deg); } 50% { transform: rotate(45deg); } 100% { transform: rotate(45deg); } }
+.ri-toc-mark i { display: block; width: 100%; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23F2542D' d='M8.00 4.00L7.99 5.77L7.94 6.33L7.88 6.72L7.78 7.03L7.65 7.28L7.48 7.48L7.28 7.65L7.03 7.78L6.72 7.88L6.33 7.94L5.77 7.99L4.00 8.00L2.23 7.99L1.67 7.94L1.28 7.88L0.97 7.78L0.72 7.65L0.52 7.48L0.35 7.28L0.22 7.03L0.12 6.72L0.06 6.33L0.01 5.77L0.00 4.00L0.01 2.23L0.06 1.67L0.12 1.28L0.22 0.97L0.35 0.72L0.52 0.52L0.72 0.35L0.97 0.22L1.28 0.12L1.67 0.06L2.23 0.01L4.00 0.00L5.77 0.01L6.33 0.06L6.72 0.12L7.03 0.22L7.28 0.35L7.48 0.52L7.65 0.72L7.78 0.97L7.88 1.28L7.94 1.67L7.99 2.23Z'/%3E%3C/svg%3E") center/contain no-repeat; transform: rotate(-45deg); }
+@keyframes ri-toc-flow { 0% { transform: none; } 30% { transform: scale(.9, 1.3); } 70% { transform: scale(1.03, .95); } 100% { transform: none; } }
+.ri-toc-sub { padding: 2px 0 8px 32px; gap: 8px; }
+/* fold: subsections open and close by height, together with the diamond and branches */
+.ri-toc li .ri-toc-sub { display: grid; max-height: 0; opacity: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; animation: none; transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .45s cubic-bezier(.4,0,.2,1), opacity .25s ease; }
+.ri-toc li.is-open .ri-toc-sub { max-height: calc(var(--h, 120px) + 4px); opacity: 1; padding-top: 2px; padding-bottom: 8px; transition: max-height .45s cubic-bezier(.4,0,.2,1) .3s, padding .45s cubic-bezier(.4,0,.2,1) .3s, opacity .2s ease .3s; } /* opens after the diamond lands */
+.ri-toc li:not(.is-open) .ri-toc-sub a { pointer-events: none; }
+.ri-toc-tree { transition: opacity .3s ease; }
+.ri-toc-tree.out { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .ri-toc li .ri-toc-sub, .ri-toc li.is-open .ri-toc-sub, .ri-toc-tree { transition: none; } }
+.ri-toc-sub a { font-size: 13px; }
+.ri-toc-sub a { transition: color .3s ease, font-weight .3s ease; }
+/* the selected subsection darkens once its branch has finished drawing (down) or retracting (up); is-lit is set in JS */
+.ri-toc-sub a.is-on { color: var(--muted); }
+.ri-toc-sub a.is-on:hover { color: #1d1d1f; }
+.ri-toc-sub a.is-lit { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .ri-toc-mark { transition: opacity .2s; } .ri-toc-mark.go b, .ri-toc-mark.go i { animation: none; } }
+/* /toc2 */
+/* toc tree */
+.ri-toc-tree { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ri-toc-tree path { fill: none; stroke: #C9CCD3; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset .5s cubic-bezier(.4,0,.2,1); }
+@media (prefers-reduced-motion: reduce) { .ri-toc-tree path { transition: none; } }
+
