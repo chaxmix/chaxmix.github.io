@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=202612082120">
+  <link rel="stylesheet" href="styles.css?v=202612082125">
   <link rel="stylesheet" href="sketch.css?v=202612082110">
-  <link rel="stylesheet" href="toc.css?v=202612082100">
-  <link rel="stylesheet" href="ds.css?v=202612082120">
+  <link rel="stylesheet" href="toc.css?v=202612082125">
+  <link rel="stylesheet" href="ds.css?v=202612082125">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -58,7 +58,7 @@
       <div><strong>13</strong><span>Color tokens</span></div>
       <div><strong>2</strong><span>Font families</span></div>
       <div><strong>12</strong><span>Shared components</span></div>
-      <div><strong>9</strong><span>Items to clean up</span></div>
+      <div><strong>8</strong><span>Items to clean up</span></div>
     </div>
   </section>
 
@@ -101,7 +101,7 @@
   <section id="type">
     <h2 class="ds-eyebrow">Typography</h2>
     <p class="ds-lead">Geist for everything, Geist Mono for numbers and labels.</p>
-    <p>There are no type tokens yet. Sizes are set per selector, so the scale below is what the site uses today, pulled from styles.css and the case study.</p>
+    <p>Seven sizes, set as tokens in styles.css and used with font: var(--text-*). Line heights land on 4px steps, and most land on the 24px grid.</p>
 
     <h3 id="t-families">Families</h3>
     <div class="fam">
@@ -110,17 +110,17 @@
     </div>
 
     <h3 id="t-scale">Scale</h3>
+    <p>Two weights. Regular 400 is for reading text, and Medium 500 is for titles, headings and UI labels. The only 600 left is the selected item in the side nav, where the weight change marks the selection.</p>
     <div>
-      <div class="spec"><div class="sample"><span class="title" style="display:block">tiffany chang</span></div><div class="meta"><b>Title</b><span class="tok">40 / 44 · 500 · −3%</span><span class="src">.title · hero name and every page's top title</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><p class="ds-lead" style="max-width:none">Section lead line</p></div><div class="meta"><b>Lead</b><span class="tok">32 / 38 · 500 · −2.5%</span><span class="src">.v2 .ri-lead</span></div><span class="tag t-oneoff">One-off</span></div>
-      <div class="spec"><div class="sample stack"><h2>Section heading</h2></div><div class="meta"><b>Heading</b><span class="tok">26 · 600 · −2%</span><span class="src">.stack h2</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><span style="font-size:18px;line-height:1.5;color:var(--soft)">Intro paragraph under a page title.</span></div><div class="meta"><b>Lede</b><span class="tok">18 / 27 · 400</span><span class="src">.page-head .lede</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample card-meta" style="padding:0"><h3>Card title</h3></div><div class="meta"><b>Card title</b><span class="tok">17 / 24 · 600 · −1%</span><span class="src">.card-meta h3</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><span>Body text for paragraphs and lists.</span></div><div class="meta"><b>Body</b><span class="tok">16 / 1.6 · 400</span><span class="src">body</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample card-meta" style="padding:0"><p>Card description</p></div><div class="meta"><b>Small</b><span class="tok">15 / 24 · 400 · soft</span><span class="src">.card-meta p</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><p class="ds-eyebrow">Eyebrow</p></div><div class="meta"><b>Eyebrow and UI</b><span class="tok">14 · 500 · soft</span><span class="src">nav tabs, eyebrows, facts labels</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><span style="font-size:13px;color:var(--faint)">Caption under an image</span></div><div class="meta"><b>Caption</b><span class="tok">13 / 1.45 · faint</span><span class="src">.v2 .cap</span></div><span class="tag t-oneoff">One-off</span></div>
-      <div class="spec"><div class="sample"><span class="label">Label</span></div><div class="meta"><b>Label</b><span class="tok">Mono 12 · 500 · caps +6%</span><span class="src">.label</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span class="title" style="display:block">tiffany chang</span></div><div class="meta"><b>Title</b><span class="tok">40 / 44 · 500 · −3%</span><span class="src">.title · hero name, every page title</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span style="display:block;font:var(--text-lead);letter-spacing:-.025em">Every module looked like a different product.</span></div><div class="meta"><b>Lead</b><span class="tok">32 / 40 · 500 · −2.5%</span><span class="src">--text-lead · section leads, big numbers</span></div><span class="tag t-token">Token</span></div>
+      <div class="spec"><div class="sample"><span style="display:block;font:var(--text-heading);letter-spacing:-.02em">How we got there</span></div><div class="meta"><b>Heading</b><span class="tok">24 / 32 · 500 · −2%</span><span class="src">--text-heading · section headings, quotes</span></div><span class="tag t-token">Token</span></div>
+      <div class="spec"><div class="sample"><span style="display:block;font:var(--text-large);color:var(--soft)">A product designer who cares about the details.</span></div><div class="meta"><b>Large</b><span class="tok">18 / 28 · 400</span><span class="src">--text-large · ledes, hero subtext</span></div><span class="tag t-token">Token</span></div>
+      <div class="spec"><div class="sample"><span style="display:block;font:var(--text-body)">Body text for paragraphs and lists.</span></div><div class="meta"><b>Body</b><span class="tok">16 / 24 · 400</span><span class="src">--text-body · paragraphs</span></div><span class="tag t-token">Token</span></div>
+      <div class="spec"><div class="sample"><span style="display:block;font:var(--text-body-medium)">Building RealInsight's design system</span></div><div class="meta"><b>Body medium</b><span class="tok">16 / 24 · 500</span><span class="src">--text-body-medium · card titles, buttons</span></div><span class="tag t-token">Token</span></div>
+      <div class="spec"><div class="sample"><span style="display:block;font:var(--text-small);color:var(--soft)">Tokens, components and docs for a loan servicing platform.</span></div><div class="meta"><b>Small</b><span class="tok">14 / 20 · 400</span><span class="src">--text-small · descriptions, captions</span></div><span class="tag t-token">Token</span></div>
+      <div class="spec"><div class="sample"><span style="display:block;font:var(--text-small-medium);color:var(--soft)">Overview</span></div><div class="meta"><b>Small medium</b><span class="tok">14 / 20 · 500</span><span class="src">--text-small-medium · nav, eyebrows, labels</span></div><span class="tag t-token">Token</span></div>
+      <div class="spec"><div class="sample"><span class="label">Label</span></div><div class="meta"><b>Label</b><span class="tok">Mono 12 / 16 · 500</span><span class="src">--text-label · mono labels, dates</span></div><span class="tag t-token">Token</span></div>
     </div>
   </section>
 
@@ -254,7 +254,6 @@
       <li><b>Point the nav's selected color at --accent-ink</b><p>.nav-pill a[aria-current] uses #C73A17 typed out.</p></li>
       <li><b>Add a pressed vermilion token</b><p>#B33212 for primary button hover, and fold the selection color #BD3614 into accent-ink or the new token.</p></li>
       <li><b>Add a control border token</b><p>#E3E4EA on buttons and fields, plus #D6D9E2 on dashed figure frames.</p></li>
-      <li><b>Add type tokens</b><p>Sizes are set per selector, and the lead and caption are inline styles. A consolidated scale is in review.</p></li>
       <li><b>Add radius tokens for large and small</b><p>36 and 20 (22 and 12 round) are repeated as numbers, and play tiles use 38.</p></li>
       <li><b>Snap off-grid padding</b><p>14, 18, 20, 22 and 28px paddings in list rows, outcomes and buttons.</p></li>
       <li><b>Name the four easing curves</b><p>Settle, bounce, spring and standard as variables.</p></li>
