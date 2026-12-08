@@ -24,7 +24,7 @@
   var useF = /^(US|LR|MM|BS|BZ|KY|PW|FM|MH)$/.test(region) || (!region && /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Kentucky|Boise)/.test(zone));
   var unit = useF ? 'fahrenheit' : 'celsius';
 
-  // Icons: 24px viewBox, drawn with a 1.6 stroke so they sit with Geist.
+  // Icons: 24px viewBox, drawn with a 1.6 stroke so they sit with Inter.
   var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>';
   var moon = '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>';
   var cloud = '<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.6 4.5 4.5 0 0 0 7 18.5z"/>';

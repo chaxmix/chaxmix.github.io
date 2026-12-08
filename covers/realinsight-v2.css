@@ -1,5 +1,5 @@
 /* Story-led case study (v2): board styles, hero animation, responsive overrides */
-.v2{color:#1d1d1f;font-family:Geist,Inter,system-ui,sans-serif}
+.v2{color:#1d1d1f;font-family:Inter,system-ui,sans-serif}
 .v2 h2{margin:0;font:var(--text-small-medium);letter-spacing:0;color:var(--soft)}
 .v2 .ri-lead{margin:-12px 0 0;max-width:820px;font:var(--text-lead);letter-spacing:-.025em;color:#1d1d1f;text-wrap:balance}
 @media (max-width:760px){.v2 .ri-lead{font:var(--text-heading);letter-spacing:-.02em}}
@@ -14,13 +14,13 @@
 .v2 .shot{border:1.5px dashed #c9ccd6;border-radius:16px;display:grid;place-items:center;color:#8a8e9c;font-size:13px;text-align:center;padding:24px}
 /* Intro animation: many buttons into one */
 
-.hx{position:relative;height:460px;width:768px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 15% 10%,#d9ecf8 0%,#eef3f8 45%,#f6f1ee 100%);font-family:Geist,Inter,system-ui,sans-serif;color:#2D3134}
+.hx{position:relative;height:460px;width:768px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 15% 10%,#d9ecf8 0%,#eef3f8 45%,#f6f1ee 100%);font-family:Inter,system-ui,sans-serif;color:#2D3134}
 .hx *{box-sizing:border-box}
 .hx .w{position:absolute;left:28px;right:28px;top:28px;bottom:28px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px rgba(11,11,11,.08),0 24px 60px rgba(31,60,90,.18);display:grid;grid-template-rows:34px 1fr;overflow:hidden}
-.hx .bar{display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #ececf1;font:500 11px/1 Geist,sans-serif;color:#5F646A}
+.hx .bar{display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #ececf1;font:500 11px/1 Inter,sans-serif;color:#5F646A}
 .hx .dots{display:flex;gap:5px}.hx .dots i{width:8px;height:8px;border-radius:50%;background:#e1e3e8}
 .hx .file{margin:0 auto;color:#2D3134}.hx .file b{font-weight:600}
-.hx .av{font:600 10px/1 Geist,sans-serif;color:#fff;background:#f2542d;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.hx .av{font:600 10px/1 Inter,sans-serif;color:#fff;background:#f2542d;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
 .hx .cv{position:relative;background:#f5f5f7;background-image:radial-gradient(#dcdde3 1px,transparent 1px);background-size:14px 14px;overflow:hidden}
 @media (prefers-reduced-motion: reduce){.hx *{animation-play-state:paused !important;animation-delay:-6s !important}}
 
@@ -32,18 +32,18 @@
 .a2 .a-lead{justify-content:center;overflow:hidden;padding:0}.a2 .a-lead>span{white-space:nowrap}
 .a2 .a-mt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .a2 .a-rows{position:absolute;inset:0}
-.a2 .a-rowh{position:absolute;left:24px;transform:translateY(-50%);font:500 16px/1 Geist,sans-serif;color:#5F646A}
-.a2 .a-colh{position:absolute;transform:translateX(-50%);font:500 16px/1 Geist,sans-serif;color:#8a8e9c}
+.a2 .a-rowh{position:absolute;left:24px;transform:translateY(-50%);font:500 16px/1 Inter,sans-serif;color:#5F646A}
+.a2 .a-colh{position:absolute;transform:translateX(-50%);font:500 16px/1 Inter,sans-serif;color:#8a8e9c}
 .a2 .a-set{position:absolute;border:1.6px dashed #9747FF;border-radius:9px}
-.a2 .a-setl{position:absolute;display:flex;align-items:center;gap:7px;font:500 15px/1 Geist,sans-serif;color:#9747FF}
+.a2 .a-setl{position:absolute;display:flex;align-items:center;gap:7px;font:500 15px/1 Inter,sans-serif;color:#9747FF}
 .a2 .a-setl .a-dia{width:10px;height:10px;border-width:2px}
 .a2 .a-dia{display:inline-block;width:7px;height:7px;border:1.4px solid #9747FF;transform:rotate(45deg);border-radius:1px;flex:none}
-.a2 .a-lab{position:absolute;left:10px;top:10px;font:500 10px/1 Geist,sans-serif;color:#5F646A;background:#fff;padding:5px 8px;border-radius:999px;box-shadow:0 0 0 1px rgba(11,11,11,.08);white-space:nowrap}
-.a2 .pl{border-right:1px solid #ececf1;font:500 11px/1 Geist,sans-serif;color:#5F646A;min-width:0}
+.a2 .a-lab{position:absolute;left:10px;top:10px;font:500 10px/1 Inter,sans-serif;color:#5F646A;background:#fff;padding:5px 8px;border-radius:999px;box-shadow:0 0 0 1px rgba(11,11,11,.08);white-space:nowrap}
+.a2 .pl{border-right:1px solid #ececf1;font:500 11px/1 Inter,sans-serif;color:#5F646A;min-width:0}
 .a2 .tabs{position:relative;display:flex;gap:18px;height:32px;align-items:center;padding:0 12px;border-bottom:1px solid #ececf1;color:#2D3134;font-weight:600}
 .a2 .tabs .off{color:#8a8e9c;font-weight:500}.a2 .tabs i{position:absolute;left:12px;bottom:-1px;width:19px;height:2px;background:#2D3134;border-radius:2px}
 .a2 .pad{padding:10px 8px}
-.a2 h6{margin:0 0 6px 6px;font:600 10px/1 Geist,sans-serif;color:#8a8e9c}
+.a2 h6{margin:0 0 6px 6px;font:600 10px/1 Inter,sans-serif;color:#8a8e9c}
 .a2 ul{margin:0;padding:0}.a2 li{list-style:none;height:22px;display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:6px;white-space:nowrap}
 .a2 li.sec{font-weight:600;font-size:10px;color:#8a8e9c}.a2 li.on{background:#E8F3FA;color:#2D3134}
 .a2 .layw{position:relative}
@@ -51,7 +51,7 @@
 .a2 .lay b{font-weight:600}
 .a2 .frm{display:inline-block;width:9px;height:9px;border:1.5px solid #8a8e9c;border-radius:1px;flex:none}
 .a2 .pr{position:relative;border-left:1px solid #ececf1}
-.a2 .rp{position:absolute;inset:0;background:#fff;padding:0;font:500 10px/1.2 Geist,sans-serif;color:#5F646A}
+.a2 .rp{position:absolute;inset:0;background:#fff;padding:0;font:500 10px/1.2 Inter,sans-serif;color:#5F646A}
 .a2 .rp h6{margin:0 0 8px}
 .a2 .sec{padding:12px}.a2 .sec+.sec{border-top:1px solid #ececf1}
 .a2 .ttl{display:flex;align-items:center;gap:6px;height:16px;font-weight:600;color:#2D3134}
@@ -212,7 +212,7 @@ main.ri.v2 > section > div { min-width: 0; }
   .v2-found .panel > div[style*="64px 1fr"] > span:last-child { white-space: nowrap; }
 }
 /* ftabs */
-.v2 .ft{display:flex;flex-direction:column;gap:12px;font-family:Geist,Inter,system-ui,sans-serif}
+.v2 .ft{display:flex;flex-direction:column;gap:12px;font-family:Inter,system-ui,sans-serif}
 .v2 .ft-list{display:flex;gap:4px;margin:0 0 0 -14px !important;overflow-x:auto;scrollbar-width:none}
 .v2 .ft-list button{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;font:500 14px/1 'DM Sans',sans-serif;color:#8a8e9c;transition:color .15s,background-color .2s}
 .v2 .ft-list button:hover{color:#3B4044;background:#F6F7F8}

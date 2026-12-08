@@ -21,7 +21,7 @@
   --ph-fg: #6b5500;
 
   /* Type */
-  --font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Type scale (2026-12-08): seven sizes, two weights. Regular 400 for reading text,
