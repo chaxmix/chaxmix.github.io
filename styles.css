@@ -218,7 +218,6 @@ main { padding-block: 0 calc(4 * var(--u)); }
 /* ---------- Home hero ---------- */
 .hero { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; padding-block: calc(3 * var(--u)) calc(2 * var(--u)); }
 .hero-text { display: grid; gap: 12px; /* 48 + 12 + 24 + 12 + 24 = 5 units */ flex: 1 1 360px; min-width: 0; }
-.hero-text h1 { font-size: 40px; letter-spacing: -1px; line-height: calc(2 * var(--u)); font-weight: 400; }
 .hero-text p { font-size: 17px; line-height: var(--u); color: var(--soft); }
 .hero-text strong { color: var(--fg); font-weight: 500; }
 .hero-object { position: relative; width: 300px; height: 280px; flex: none; }
@@ -305,9 +304,9 @@ main { padding-block: 0 calc(4 * var(--u)); }
 
 /* ---------- Shared page pieces (case study, about, contact, play) ---------- */
 .page-head { display: grid; gap: 16px; padding-block: calc(2 * var(--u)) var(--u); }
-/* Page title: one style for the top title of every page (case study, About, Play, Contact,
-   lock screen, design system). Set by the RealInsight case study title (her call, 2026-12-08). */
-.page-title, .page-head h1, .lock-panel h1 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
+/* Title: the one style for the top title of every page (hero name, case study, About, Play,
+   Contact, lock screen, design system). Set by the RealInsight case study title (her call, 2026-12-08). */
+.title, .page-head h1, .lock-panel h1 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
 .page-head .lede { font-size: 18px; color: var(--soft); max-width: 60ch; line-height: 1.5; }
 .stack-lg { display: grid; gap: clamp(56px, 8vw, 96px); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; }

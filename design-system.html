@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=202612082115">
+  <link rel="stylesheet" href="styles.css?v=202612082120">
   <link rel="stylesheet" href="sketch.css?v=202612082110">
   <link rel="stylesheet" href="toc.css?v=202612082100">
-  <link rel="stylesheet" href="ds.css?v=202612082115">
+  <link rel="stylesheet" href="ds.css?v=202612082120">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -45,7 +45,7 @@
 
 <main class="ri ds">
   <section id="overview" class="ds-intro">
-    <h1 class="page-title">Design system</h1>
+    <h1 class="title">Design system</h1>
     <p class="ds-lead">The tokens and components behind this site.</p>
     <p>Everything on this page is built from the site's own stylesheet, so a change to a token or component shows up here too. Each entry is tagged by how it is set up today. Anything tagged one-off is a hardcoded value or a single-use style that should be folded into a token or shared component.</p>
     <div class="tag-legend">
@@ -111,8 +111,7 @@
 
     <h3 id="t-scale">Scale</h3>
     <div>
-      <div class="spec"><div class="sample hero-text"><h1 style="margin:0">tiffany chang</h1></div><div class="meta"><b>Display</b><span class="tok">40 / 48 · 400 · −1px</span><span class="src">.hero-text h1</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><span class="page-title" style="display:block">Page title</span></div><div class="meta"><b>Page title</b><span class="tok">40 / 44 · 500 · −3%</span><span class="src">.page-title · every page's top title</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span class="title" style="display:block">tiffany chang</span></div><div class="meta"><b>Title</b><span class="tok">40 / 44 · 500 · −3%</span><span class="src">.title · hero name and every page's top title</span></div><span class="tag t-shared">Shared</span></div>
       <div class="spec"><div class="sample"><p class="ds-lead" style="max-width:none">Section lead line</p></div><div class="meta"><b>Lead</b><span class="tok">32 / 38 · 500 · −2.5%</span><span class="src">.v2 .ri-lead</span></div><span class="tag t-oneoff">One-off</span></div>
       <div class="spec"><div class="sample stack"><h2>Section heading</h2></div><div class="meta"><b>Heading</b><span class="tok">26 · 600 · −2%</span><span class="src">.stack h2</span></div><span class="tag t-shared">Shared</span></div>
       <div class="spec"><div class="sample"><span style="font-size:18px;line-height:1.5;color:var(--soft)">Intro paragraph under a page title.</span></div><div class="meta"><b>Lede</b><span class="tok">18 / 27 · 400</span><span class="src">.page-head .lede</span></div><span class="tag t-shared">Shared</span></div>
