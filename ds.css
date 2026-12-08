@@ -8,18 +8,18 @@
 .ds h3[id] { scroll-margin-top: calc(5 * var(--u)); }
 
 /* Section heads reuse the case study's pattern: gray eyebrow, then a lead line */
-.ds-eyebrow { margin: 0; font: 500 14px/1.3 var(--font); letter-spacing: 0; color: var(--muted); }
+.ds-eyebrow { margin: 0; font: 500 14px/1.3 var(--font); letter-spacing: 0; color: var(--soft); }
 .ds-lead { margin: 0; max-width: 34ch; font: 500 32px/1.2 var(--font); letter-spacing: -.025em; color: var(--fg); text-wrap: balance; }
 @media (max-width: 760px) { .ds-lead { font-size: 26px; } }
 .ds-intro h1 { font-size: 40px; line-height: calc(2 * var(--u)); font-weight: 500; letter-spacing: -.03em; }
-.ds > section > p, .ds-intro p { max-width: 68ch; color: var(--muted); text-wrap: pretty; }
+.ds > section > p, .ds-intro p { max-width: 68ch; color: var(--soft); text-wrap: pretty; }
 .ds p.ds-lead { color: var(--fg); }
 .ds > section > h3 { font-size: 17px; line-height: var(--u); letter-spacing: -.01em; margin-top: 12px; }
 .ds code, .ds .tok { font: 500 12px/1.5 var(--mono); color: var(--fg); }
 .ds .src { font: 500 12px/1.5 var(--mono); color: var(--faint); }
 
 /* Status tags, same idea as the legend on liumichelle.com/design-system */
-.tag { display: inline-flex; align-items: center; gap: 6px; height: var(--u); padding: 0 10px; border-radius: 999px; font: 500 12px/1 var(--font); white-space: nowrap; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+.tag { display: inline-flex; align-items: center; gap: 6px; height: var(--u); padding: 0 10px; border-radius: 999px; font: 500 12px/1 var(--font); white-space: nowrap; border: 1px solid var(--line); color: var(--soft); background: var(--surface); }
 .tag { justify-self: start; }
 .tag::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: currentColor; transform: rotate(45deg); }
 .tag.t-token { color: var(--fg); }
@@ -27,13 +27,13 @@
 .tag.t-oneoff { color: var(--accent-ink); border-color: var(--accent-tint); background: var(--accent-tint); }
 .tag.t-unused { color: var(--faint); }
 .tag-legend { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-.tag-legend div { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.tag-legend div { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--soft); }
 
 /* Count tiles in the overview */
 .ds-count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--u); padding-block: var(--u); border-block: 1px solid var(--line); }
 .ds-count div { display: grid; gap: 4px; }
 .ds-count strong { font-size: 32px; line-height: 1.1; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.ds-count span { font-size: 14px; color: var(--muted); }
+.ds-count span { font-size: 14px; color: var(--soft); }
 @media (max-width: 640px) { .ds-count { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Token rows: preview, name and value, usage, status */
@@ -42,7 +42,7 @@
 .row > :last-child { justify-self: end; }
 .row .name { display: grid; gap: 2px; min-width: 0; }
 .row .name b { font-size: 15px; font-weight: 500; }
-.row .use { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.row .use { font-size: 14px; line-height: 1.5; color: var(--soft); }
 .row.wide { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) 104px; }
 @media (max-width: 760px) {
   .row, .row.wide { grid-template-columns: 56px minmax(0, 1fr); }
@@ -75,19 +75,19 @@
 
 /* Corners */
 .seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); align-self: flex-start; }
-.seg button { font: 500 14px/1 var(--font); height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--muted); }
+.seg button { font: 500 14px/1 var(--font); height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--soft); }
 .seg button[aria-pressed="true"] { background: var(--bg); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 .corners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--u); }
 .corners figure { display: grid; gap: 12px; }
 .corners .box { height: 144px; background: var(--accent-tint); border: 1.5px solid var(--accent); }
 .corners figcaption { display: grid; gap: 2px; font-size: 14px; }
-.corners figcaption span { color: var(--muted); }
+.corners figcaption span { color: var(--soft); }
 @media (max-width: 760px) { .corners { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @supports (corner-shape: squircle) {
   .corners .box { corner-shape: squircle; }
   .corners[data-shape="round"] .box { corner-shape: round; }
 }
-.note { font-size: 14px; color: var(--muted); }
+.note { font-size: 14px; color: var(--soft); }
 
 /* Icons */
 .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
@@ -104,8 +104,8 @@
 .comp .stage { display: grid; place-items: center; gap: var(--u); padding: calc(2 * var(--u)) var(--u); background: var(--bg); min-height: calc(8 * var(--u)); min-width: 0; }
 .comp .info { display: grid; align-content: start; gap: 12px; padding: var(--u); border-left: 1px solid var(--line); }
 .comp .info h4 { margin: 0; font-size: 17px; font-weight: 600; line-height: var(--u); letter-spacing: -.01em; }
-.comp .info p { font-size: 14px; line-height: 1.5; color: var(--muted); }
-.comp .info ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.comp .info p { font-size: 14px; line-height: 1.5; color: var(--soft); }
+.comp .info ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--soft); }
 @media (max-width: 760px) { .comp { grid-template-columns: 1fr; } .comp .info { border-left: 0; border-top: 1px solid var(--line); } }
 @supports (corner-shape: squircle) { .comp { corner-shape: squircle; } }
 .comp .stage .card { width: min(100%, 360px); }
@@ -123,4 +123,4 @@ html[data-navcompact] .stage .nav-pill a { padding: 0 18px; width: auto !importa
 .todo li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; padding-block: 16px; border-bottom: 1px solid var(--line); counter-increment: todo; }
 .todo li::before { content: counter(todo, decimal-leading-zero); font: 500 12px/24px var(--mono); color: var(--faint); }
 .todo b { font-weight: 500; }
-.todo p { grid-column: 2; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.todo p { grid-column: 2; font-size: 14px; line-height: 1.5; color: var(--soft); }

@@ -59,7 +59,7 @@ body { background-image: none; }
 .sk-redline.on .sk-stroke { stroke-dashoffset: 0; transition: stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1) calc(var(--sk-i, 0) * 60ms); }
 .sk-redline.on .sk-label { opacity: 1; transition: opacity .2s .3s; }
 [data-redline] { cursor: crosshair; }
-[data-redline-toggle] { font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+[data-redline-toggle] { font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--soft); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
 [data-redline-toggle][aria-pressed="true"] { color: var(--accent-ink); border-color: var(--accent); }
 
 /* 10. Title-block footer: links on the left, a drawing-sheet title block on the right */

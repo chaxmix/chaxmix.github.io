@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=202612080300">
-  <link rel="stylesheet" href="sketch.css?v=202612062330">
-  <link rel="stylesheet" href="toc.css?v=202612080255">
-  <link rel="stylesheet" href="ds.css?v=202612080255">
+  <link rel="stylesheet" href="styles.css?v=202612082100">
+  <link rel="stylesheet" href="sketch.css?v=202612082100">
+  <link rel="stylesheet" href="toc.css?v=202612082100">
+  <link rel="stylesheet" href="ds.css?v=202612082100">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -55,10 +55,10 @@
       <div><span class="tag t-unused">Unused</span>Defined but no longer on the site</div>
     </div>
     <div class="ds-count">
-      <div><strong>15</strong><span>Color tokens</span></div>
+      <div><strong>14</strong><span>Color tokens</span></div>
       <div><strong>2</strong><span>Font families</span></div>
       <div><strong>12</strong><span>Shared components</span></div>
-      <div><strong>12</strong><span>Items to clean up</span></div>
+      <div><strong>11</strong><span>Items to clean up</span></div>
     </div>
   </section>
 
@@ -83,8 +83,7 @@
       <div class="row"><span class="sw" style="background:var(--surface)"></span><div class="name"><b>Surface</b><span class="tok">--surface · #FFFFFF</span></div><span class="use">Panels, form fields, play tiles, outcome cards.</span><span class="tag t-token">Token</span></div>
       <div class="row"><span class="sw txt" style="color:var(--fg)">Aa</span><div class="name"><b>Foreground</b><span class="tok">--fg · #1D1D1F</span></div><span class="use">Headings and primary text. <span class="aa">16.8:1</span></span><span class="tag t-token">Token</span></div>
       <div class="row"><span class="sw txt" style="color:#3B4044">Aa</span><div class="name"><b>Body (case study)</b><span class="tok">#3B4044</span></div><span class="use">Paragraphs on the RealInsight case study. Not a token, and other pages use --fg for body text. <span class="aa">10.5:1</span></span><span class="tag t-oneoff">One-off</span></div>
-      <div class="row"><span class="sw txt" style="color:var(--muted)">Aa</span><div class="name"><b>Muted</b><span class="tok">--muted · #5E6170</span></div><span class="use">Secondary text, eyebrows, card descriptions, nav tabs. <span class="aa">6.1:1</span></span><span class="tag t-token">Token</span></div>
-      <div class="row"><span class="sw txt" style="color:var(--soft)">Aa</span><div class="name"><b>Soft</b><span class="tok">--soft · #6B7386</span></div><span class="use">Hero subtext only. Close enough to muted that the two could merge. <span class="aa">4.8:1</span></span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw txt" style="color:var(--soft)">Aa</span><div class="name"><b>Soft</b><span class="tok">--soft · #6B7386</span></div><span class="use">Secondary text, eyebrows, captions, card descriptions, nav tabs, hero subtext. Replaced --muted on Dec 8. <span class="aa">4.8:1</span></span><span class="tag t-token">Token</span></div>
       <div class="row"><span class="sw txt" style="color:var(--faint)">Aa</span><div class="name"><b>Faint</b><span class="tok">--faint · #8A8E9C</span></div><span class="use">Captions and placeholder labels. Below 4.5:1, so keep it off text people need to read. <span class="aa">3.3:1</span></span><span class="tag t-token">Token</span></div>
       <div class="row"><span class="sw" style="background:var(--line)"></span><div class="name"><b>Line</b><span class="tok">--line · #ECECF1</span></div><span class="use">Dividers, panel borders, list rows.</span><span class="tag t-token">Token</span></div>
       <div class="row"><span class="sw" style="background:#E3E4EA"></span><div class="name"><b>Control border</b><span class="tok">#E3E4EA</span></div><span class="use">Secondary button and form field borders. Hardcoded twice.</span><span class="tag t-oneoff">One-off</span></div>
@@ -120,11 +119,11 @@
       <div class="spec"><div class="sample page-head" style="padding:0"><h1>Page title</h1></div><div class="meta"><b>Page title</b><span class="tok">32–48 fluid · 600 · −3%</span><span class="src">.page-head h1 (about uses 44 inline)</span></div><span class="tag t-shared">Shared</span></div>
       <div class="spec"><div class="sample"><p class="ds-lead" style="max-width:none">Section lead line</p></div><div class="meta"><b>Lead</b><span class="tok">32 / 38 · 500 · −2.5%</span><span class="src">.v2 .ri-lead</span></div><span class="tag t-oneoff">One-off</span></div>
       <div class="spec"><div class="sample stack"><h2>Section heading</h2></div><div class="meta"><b>Heading</b><span class="tok">26 · 600 · −2%</span><span class="src">.stack h2</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><span style="font-size:18px;line-height:1.5;color:var(--muted)">Intro paragraph under a page title.</span></div><div class="meta"><b>Lede</b><span class="tok">18 / 27 · 400</span><span class="src">.page-head .lede</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><span style="font-size:18px;line-height:1.5;color:var(--soft)">Intro paragraph under a page title.</span></div><div class="meta"><b>Lede</b><span class="tok">18 / 27 · 400</span><span class="src">.page-head .lede</span></div><span class="tag t-shared">Shared</span></div>
       <div class="spec"><div class="sample card-meta" style="padding:0"><h3>Card title</h3></div><div class="meta"><b>Card title</b><span class="tok">17 / 24 · 600 · −1%</span><span class="src">.card-meta h3</span></div><span class="tag t-shared">Shared</span></div>
       <div class="spec"><div class="sample"><span>Body text for paragraphs and lists.</span></div><div class="meta"><b>Body</b><span class="tok">16 / 1.6 · 400</span><span class="src">body</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample card-meta" style="padding:0"><p>Card description</p></div><div class="meta"><b>Small</b><span class="tok">15 / 24 · 400 · muted</span><span class="src">.card-meta p</span></div><span class="tag t-shared">Shared</span></div>
-      <div class="spec"><div class="sample"><p class="ds-eyebrow">Eyebrow</p></div><div class="meta"><b>Eyebrow and UI</b><span class="tok">14 · 500 · muted</span><span class="src">nav tabs, eyebrows, facts labels</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample card-meta" style="padding:0"><p>Card description</p></div><div class="meta"><b>Small</b><span class="tok">15 / 24 · 400 · soft</span><span class="src">.card-meta p</span></div><span class="tag t-shared">Shared</span></div>
+      <div class="spec"><div class="sample"><p class="ds-eyebrow">Eyebrow</p></div><div class="meta"><b>Eyebrow and UI</b><span class="tok">14 · 500 · soft</span><span class="src">nav tabs, eyebrows, facts labels</span></div><span class="tag t-shared">Shared</span></div>
       <div class="spec"><div class="sample"><span style="font-size:13px;color:var(--faint)">Caption under an image</span></div><div class="meta"><b>Caption</b><span class="tok">13 / 1.45 · faint</span><span class="src">.v2 .cap</span></div><span class="tag t-oneoff">One-off</span></div>
       <div class="spec"><div class="sample"><span class="label">Label</span></div><div class="meta"><b>Label</b><span class="tok">Mono 12 · 500 · caps +6%</span><span class="src">.label</span></div><span class="tag t-shared">Shared</span></div>
     </div>
@@ -261,7 +260,6 @@
       <li><b>Add a pressed vermilion token</b><p>#B33212 for primary button hover, and fold the selection color #BD3614 into accent-ink or the new token.</p></li>
       <li><b>Add a control border token</b><p>#E3E4EA on buttons and fields, plus #D6D9E2 on dashed figure frames.</p></li>
       <li><b>Decide on body text color</b><p>The case study uses #3B4044 for paragraphs while other pages use --fg. Pick one and make it --body.</p></li>
-      <li><b>Merge --soft into --muted</b><p>They are 4.8 and 6.1 contrast and only the hero uses soft.</p></li>
       <li><b>Remove --dot</b><p>Left over from the dot grid.</p></li>
       <li><b>Add type tokens</b><p>Twelve sizes are set per selector. The case study title, lead, caption and the About heading are inline styles.</p></li>
       <li><b>Add radius tokens for large and small</b><p>36 and 20 (22 and 12 round) are repeated as numbers, and play tiles use 38.</p></li>
