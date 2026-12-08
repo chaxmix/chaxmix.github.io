@@ -310,3 +310,6 @@ main.ri.v2 > section > div { min-width: 0; }
 main.ri.v2 { gap: 48px; }
 main.ri.v2 > section + section { border-top: 1px solid #ececf1; padding-top: 48px; }
 @media (max-width: 760px) { main.ri.v2 { gap: 36px; } main.ri.v2 > section + section { padding-top: 36px; } }
+
+/* case study cover above the title (her call 2026-12-08), same live cover as the home card */
+main.ri.v2 .ri-cover { height: auto; aspect-ratio: 16 / 9; width: 100%; margin-bottom: 24px; }
