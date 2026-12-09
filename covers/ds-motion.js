@@ -50,7 +50,7 @@
     // 2. button label
     ['btl', 'dm-btl', 'Create invoice', { x: BX, y: BY, z: 2, w: 96, h: 16, s: .6 }, [[2.45, .6, { o: 1, s: 1 }, 'sp'], [4.35, .2, { o: 0, s: .8 }, 'io']]],
     // 3. redlines, styled like Figma's Dev Mode inspect: a selection box with handles, the padding
-    // hatched, a measurement with end caps and a value pill on each side.
+    // hatched, and a measurement with end caps on each side (no numbers: too quick to read).
     ['sel', 'dm-sel', '<i></i><i></i><i></i><i></i>', { x: BX, y: BY, z: 3, w: 124, h: 32, s: 1.06 }, [[3.05, .35, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
     ['pt', 'dm-pad', '', { x: BX, y: BY - 12, z: 2.5, w: 124, h: 8 }, [[3.2, .3, { o: 1 }, 'out'], FADE(4.3)]],
     ['pb', 'dm-pad', '', { x: BX, y: BY + 12, z: 2.5, w: 124, h: 8 }, [[3.2, .3, { o: 1 }, 'out'], FADE(4.3)]],
@@ -60,10 +60,6 @@
     ['dr', 'dm-dim', '', { x: BX + 54, y: BY, z: 3.5, w: 16, h: 1, s: 0 }, [[3.45, .3, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
     ['dt', 'dm-dim dm-dim-v', '', { x: BX, y: BY - 12, z: 3.5, w: 1, h: 8, s: 0 }, [[3.5, .3, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
     ['db', 'dm-dim dm-dim-v', '', { x: BX, y: BY + 12, z: 3.5, w: 1, h: 8, s: 0 }, [[3.55, .3, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
-    ['ml', 'dm-pill', '16', { x: BX - 76, y: BY, z: 4, w: 13, h: 9 }, [[3.6, .3, { o: 1 }, 'out'], FADE(4.3)]],
-    ['mr', 'dm-pill', '16', { x: BX + 76, y: BY, z: 4, w: 13, h: 9 }, [[3.64, .3, { o: 1 }, 'out'], FADE(4.3)]],
-    ['mt', 'dm-pill', '8', { x: BX, y: BY - 27, z: 4, w: 9, h: 9 }, [[3.68, .3, { o: 1 }, 'out'], FADE(4.3)]],
-    ['mb', 'dm-pill', '8', { x: BX, y: BY + 27, z: 4, w: 9, h: 9 }, [[3.72, .3, { o: 1 }, 'out'], FADE(4.3)]],
     // 4. the button morphs into the R mark (white R, like the wordmark), then the wordmark slides in
     ['mk', 'dm-mark', R_GLYPH, { x: MX, y: 0, z: 2, w: 88, h: 88 }, [[4.85, .35, { o: 1 }, 'io'], [9.7, .45, { o: 0, s: .9 }, 'io']]],
     ['wd', 'dm-word', '<span class="dm-wt">RealInsight<span class="dm-typed"></span><i class="dm-caret"></i></span>', { x: TL + 160 + 28, y: 0, w: 320, h: 44 }, [[5.0, .9, { o: 1, x: TL + 160 }, 'sf'], [9.7, .45, { o: 0 }, 'io']]],
