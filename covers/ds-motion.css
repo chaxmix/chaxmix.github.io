@@ -116,3 +116,13 @@
 .dsm .dm-mark { border-radius: 20px; background: #44A5DE; display: grid; place-items: center; box-shadow: 0 20px 50px rgba(68,165,222,.45); }
 .dsm .dm-mark svg { width: 100%; height: 100%; }
 .dsm .dm-word { font-family: "DM Sans", var(--sans, system-ui), sans-serif; font-size: 40px; font-weight: 600; line-height: 44px; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
+
+/* End scene: a cursor double-clicks the wordmark and types ".design" */
+.dsm .dm-word { text-align: left; }
+.dsm .dm-wt { position: relative; display: inline-block; }
+.dsm .dm-wt::before { content: ""; position: absolute; inset: -2px -6px; border: 1.5px solid #F2542D; border-radius: 2px; opacity: 0; transition: opacity .15s ease; }
+.dsm .dm-wt.is-edit::before { opacity: 1; }
+.dsm .dm-caret { position: absolute; right: -3px; top: 6px; width: 2px; height: 34px; background: #fff; opacity: 0; transition: none; }
+.dsm .dm-cur svg { display: block; width: 20px; height: 22px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+.dsm .dm-cur { transform-origin: 2px 2px; }
+.dsm .dm-cur b { position: absolute; left: 14px; top: 20px; padding: 3px 8px; border-radius: 6px; background: #F2542D; color: #fff; font: 500 11px/14px "DM Sans", sans-serif; white-space: nowrap; }

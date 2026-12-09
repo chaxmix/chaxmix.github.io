@@ -1,13 +1,13 @@
 // Design system cover, camera version, built from RealInsight's real components (fake data).
 // A tiny timeline engine with spring easing drives a camera through a CSS 3D
 // scene: tokens up close -> they snap into a button -> redlines measure it ->
-// a card assembles around it -> it all funnels into the logo.
+// the button becomes the R mark -> a cursor edits the wordmark to read RealInsight.design.
 // Pauses off screen; shows a still frame for people who prefer reduced motion.
 (function () {
   var hosts = document.querySelectorAll('[data-ds-motion]');
   if (!hosts.length) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LOOP = 11.05;
+  var LOOP = 10.4;
 
   // ---- easing ----
   function spring(z) {
@@ -25,24 +25,21 @@
   // ---- scene ----
   // Each object: [id, className, innerHTML, initial props, keys]. Keys: [start, duration, {props}, ease].
   // World units are px.
-  var R_GLYPH = '<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#0B0B0B" d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336"/></svg>';
-  // Beats (seconds): 0 tokens | 2.1 button forms | 3.0 redlines | 4.6 card assembles around the button |
-  // 6.2 press | 6.8 dark mode | 8.05 collapse | 8.6 logo | loop at 11.2. See storyboard for notes.
-  // The button sits at 0,0 the whole time; it is Button / size sm: 128x32 (hug), 16/8 padding, radius 10.
+  var R_GLYPH = '<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff" d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336"/></svg>';
+  // Beats (seconds): 0 tokens | 2.1 button forms | 3.0 redlines | 4.4 the button morphs into the R mark |
+  // 5.0 wordmark | 5.9 a cursor double-clicks the wordmark | 7.25 types ".design" | 9.7 fade | loop at 10.4.
+  // The button sits at 0,0; it is Button / size sm: 128x32 (hug), 16/8 padding, radius 10.
   var BX = 0, BY = 0;
-  function sk(w, extra) { return '<i class="dm-sk' + (extra ? ' ' + extra : '') + '" style="width:' + w + 'px"></i>'; }
-  var CARD = { l: -272, t: -300, w: 360, h: 340 };      // card: right edge 88, bottom 40 (24px padding around the button)
-  var cx = CARD.l + CARD.w / 2, cy = CARD.t + CARD.h / 2, L = CARD.l + 24;
-  function row(w, y) { return { x: L + w / 2, y: y, w: w }; }
-  var DOWN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-  // content rows: start 12px high and invisible, settle into place
-  var IN = function (t) { return [[t, .55, { o: 1, dy: 0 }, 'sf']]; };
-  var SUN = '<svg class="dm-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  var MOON = '<svg class="dm-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
   var FADE = function (t) { return [t, .3, { o: 0 }, 'io']; };
+  // Logo lockup, laid out for the final "RealInsight.design" (text 304px wide at 40px DM Sans 600).
+  // The button turns into the mark where it stands (0,0). Mark 88 + gap 20 + text: "RealInsight" is 182
+  // wide, so the camera pans to that lockup's centre (101), then on to 162 as ".design" types in (304).
+  var MX = 0, TL = 64, TW0 = 182, C0 = 101, C1 = 162;
+  var TYPED = '.design', T_TYPE = 7.25, T_CH = .11, T_EDIT = 6.98, T_OUT = 8.6;
+  var ARROW = '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2 L2 17.5 L6.2 13.6 L9 20 L11.8 18.8 L9.1 12.5 L14.8 12.5 Z" fill="#F2542D" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Tiffany</b>';
   var S = [
     // 1. tokens, gathered around the spot where the button will live
-    ['tkc', 'dm-tk dm-tk-c dm-btn', '', { x: BX, y: BY, z: 1, w: 56, h: 56, r: 14, s: 0 }, [[0.25, .9, { o: 1, s: 1 }, 'sp'], [2.1, 1, { w: 128, h: 32, r: 10 }, 'sp']]],
+    ['tkc', 'dm-tk dm-tk-c dm-btn', '', { x: BX, y: BY, z: 1, w: 56, h: 56, r: 14, s: 0 }, [[0.25, .9, { o: 1, s: 1 }, 'sp'], [2.1, 1, { w: 128, h: 32, r: 10 }, 'sp'], [4.45, .9, { w: 88, h: 88, r: 20 }, 'sp'], [5.2, .2, { o: 0 }, 'io']]],
     ['lc', 'dm-lbl', '<b>Brand Blue/500</b>#1F8ACA', { x: BX, y: BY + 56, w: 150, h: 26 }, [[0.6, .6, { o: 1, y: BY + 48 }, 'sf'], [1.25, .3, { o: 0, y: BY + 40 }, 'io']]],
     ['lc2', 'dm-lbl', '<b>background/brand/bold</b>semantic token', { x: BX, y: BY + 58, w: 170, h: 26 }, [[1.35, .6, { o: 1, y: BY + 48 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
     ['tka', 'dm-tk dm-tk-a', 'Aa', { x: BX - 106, y: BY - 30, w: 56, h: 56, s: 0 }, [[0.85, .9, { o: 1, s: 1 }, 'sp'], [2.0, .55, { x: BX, y: BY, s: .3, o: 0 }, 'io']]],
@@ -52,7 +49,7 @@
     ['tks', 'dm-tk dm-tk-s', '<i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:26px"></i>', { x: BX, y: BY - 84, w: 56, h: 50, s: 0 }, [[1.4, .9, { o: 1, s: 1 }, 'sp'], [2.05, .55, { y: BY - 10, s: .3, o: 0 }, 'io']]],
     ['ls', 'dm-lbl', '<b>space/lg</b>16px', { x: BX, y: BY - 122, w: 100, h: 26 }, [[1.55, .6, { o: 1, y: BY - 126 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
     // 2. button label
-    ['btl', 'dm-btl', 'Create invoice', { x: BX, y: BY, z: 2, w: 96, h: 16, s: .6 }, [[2.45, .6, { o: 1, s: 1 }, 'sp']]],
+    ['btl', 'dm-btl', 'Create invoice', { x: BX, y: BY, z: 2, w: 96, h: 16, s: .6 }, [[2.45, .6, { o: 1, s: 1 }, 'sp'], [4.35, .2, { o: 0, s: .8 }, 'io']]],
     // 3. redlines: just the padding, like a spec sheet. Short solid vermilion lines on the button's
     // edges and padding edges (12px past it), 16 above each side, 8 on the left.
     ['h1', 'dm-gl', '', { x: BX, y: BY + -16, z: 3, w: 0, h: 1 }, [[3.05, .45, { o: 1, w: 152 }, 'out'], FADE(4.3)]],
@@ -67,31 +64,14 @@
     ['m2', 'dm-num16', '16', { x: BX + 56, y: BY + -40, z: 4, w: 24, h: 14 }, [[3.59, .4, { o: 1 }, 'out'], FADE(4.3)]],
     ['m3', 'dm-num16', '8', { x: BX + -90, y: BY + -12, z: 4, w: 14, h: 14 }, [[3.63, .4, { o: 1 }, 'out'], FADE(4.3)]],
     ['m4', 'dm-num16', '8', { x: BX + -90, y: BY + 12, z: 4, w: 14, h: 14 }, [[3.67, .4, { o: 1 }, 'out'], FADE(4.3)]],
-    // 4. a generic card grows behind the button, then its content fills in top to bottom
-    // (a light fade and 12px settle per row, 0.1s apart).
-    ['card', 'dm-card', '', { x: cx, y: cy, z: -2, w: CARD.w, h: CARD.h, s: .85 }, [[4.55, 1, { o: 1, s: 1 }, 'sf']]],
-    ['ttl', 'dm-h3', 'New invoice', at(row(200, -262), { h: 28 }), IN(4.9)],
-    ['thm', 'dm-theme', '<i class="dm-knob"></i>' + SUN + MOON, { x: 24, y: -262, w: 80, h: 32 }, IN(4.95).concat([[5.8, .3, { s: 1.22 }, 'out'], [6.35, .7, { s: 1 }, 'sp']])],
-    ['sub', 'dm-row', sk(180), at(row(180, -240), { h: 8 }), IN(5.0)],
-    ['l1', 'dm-row', sk(56, 'dm-sk-strong'), at(row(56, -216), { h: 8 }), IN(5.1)],
-    ['in1', 'dm-inp', '<span class="dm-pre">$</span>12,400.00', at(row(312, -186), { h: 36 }), IN(5.15)],
-    ['l2', 'dm-row', sk(64, 'dm-sk-strong'), at(row(64, -152), { h: 8 }), IN(5.25)],
-    ['in2', 'dm-inp dm-dd', 'Net 30' + DOWN, at(row(312, -122), { h: 36 }), IN(5.3)],
-    ['tg', 'dm-tgl', '', at(row(36, -76), { h: 20 }), IN(5.4)],
-    ['tgl', 'dm-tlbl', 'Send to borrower', { x: L + 48 + 60, y: -76, w: 120, h: 20 }, IN(5.42)],
-    ['div', 'dm-div', '', { x: cx, y: -40, z: 1, w: 0, h: 1 }, [[5.5, .5, { o: 1, w: CARD.w }, 'out']]],
-    ['cn', 'dm-ghost', 'Cancel', { x: BX - 112, y: BY, w: 80, h: 32 }, IN(5.6)],
-    // 8. logo: RealInsight's R mark (from the Figma Logos page)
-    ['mk', 'dm-mark', R_GLYPH, { x: -110, y: 0, w: 88, h: 88, s: 0, rz: -40 }, [[8.45, 1, { o: 1, s: 1, rz: 0 }, 'sp'], [10.3, .45, { o: 0, s: .9 }, 'io']]],
-    ['wd', 'dm-word', 'RealInsight', { x: 90, y: 0, w: 236, h: 44 }, [[8.7, .9, { o: 1, x: 62 }, 'sf'], [10.3, .45, { o: 0 }, 'io']]]
+    // 4. the button morphs into the R mark (white R, like the wordmark), then the wordmark slides in
+    ['mk', 'dm-mark', R_GLYPH, { x: MX, y: 0, z: 2, w: 88, h: 88 }, [[4.85, .35, { o: 1 }, 'io'], [9.7, .45, { o: 0, s: .9 }, 'io']]],
+    ['wd', 'dm-word', '<span class="dm-wt">RealInsight<span class="dm-typed"></span><i class="dm-caret"></i></span>', { x: TL + 160 + 28, y: 0, w: 320, h: 44 }, [[5.0, .9, { o: 1, x: TL + 160 }, 'sf'], [9.7, .45, { o: 0 }, 'io']]],
+    // 5. a cursor comes in, double-clicks the end of the wordmark to edit it, and steps aside while ".design" is typed
+    ['cur', 'dm-cur', ARROW, { x: TL + TW0 + 150, y: 120, z: 6, w: 20, h: 22 }, [[5.9, .3, { o: 1 }, 'io'], [5.9, .75, { x: TL + TW0 + 12, y: 12 }, 'io'],
+      [6.7, .06, { s: .82 }, 'out'], [6.76, .08, { s: 1 }, 'out'], [6.86, .06, { s: .82 }, 'out'], [6.92, .08, { s: 1 }, 'out'],
+      [7.05, .5, { x: TL + TW0 + 30, y: 40 }, 'sf'], [T_OUT, .35, { o: 0 }, 'io']]]
   ];
-  function at(r, extra) { var o = {}, k; for (k in r) o[k] = r[k]; for (k in extra) o[k] = extra[k]; return o; }
-  // 7. everything funnels into the centre before the logo appears
-  var funnel = ['cn', 'btl', 'tkc', 'div', 'tgl', 'tg', 'in2', 'l2', 'in1', 'l1', 'sub', 'thm', 'ttl', 'card'];
-  funnel.forEach(function (id, i) {
-    var o = S.filter(function (x) { return x[0] === id; })[0];
-    o[4].push([7.6 + i * .03, .55, { x: 0, y: 0, s: 0, o: 0 }, 'in']);
-  });
   // Camera keys
   var CAM0 = { cx: BX, cy: BY, z: 3.1, rx: 0, ry: 0, rz: 0 };
   var CAM = [
@@ -99,9 +79,9 @@
     [1.9, .5, { z: 2.0, cx: BX, cy: BY, rx: 0, ry: 0, rz: 0 }, 'io'],   // square up before the button forms
     [2.3, 1.0, { z: 2.4 }, 'sf'],
     [2.95, 1.0, { z: 2.4, cx: BX, cy: BY, rx: 0, ry: 0, rz: 0 }, 'sf'],   // flat, head-on for the redlines
-    [4.45, 1.7, { z: .92, cx: cx, cy: cy, rx: 26, ry: -18, rz: -6 }, 'sf'],
-    [5.9, 1.4, { z: .98, rx: 10, ry: 10, rz: 2 }, 'sf'],
-    [8.3, .7, { z: 1, cx: 0, cy: 0, rx: 0, ry: 0, rz: 0 }, 'io']   // collapse keeps frame 6's angle, then the camera flattens for the logo
+    [4.4, 1.1, { z: 1 }, 'sf'],                                             // pull back as the button becomes the mark
+    [5.0, 1.0, { cx: C0 }, 'sf'],                                            // pan with the wordmark as it slides in
+    [T_TYPE, TYPED.length * T_CH + .4, { cx: C1 }, 'io']                     // drift right as ".design" is typed
   ];
 
   // Holds: retime() can push every key after a given time back to add a pause.
@@ -130,9 +110,17 @@
       if (init.dy === undefined && d[4].some(function (k) { return 'dy' in k[2]; })) init.dy = -12;
       return { el: el, init: init, keys: d[4].slice().sort(function (a, b) { return a[0] - b[0]; }), path: el.querySelector('path[pathLength]'), lw: 0, lh: 0, lr: -1 };
     });
+    var typed = host.querySelector('.dm-typed'), wt = host.querySelector('.dm-wt'), caret = host.querySelector('.dm-caret'), lastN = -1;
     function render(T) {
-      var dark = T > retime(6.0);                            // toggle pops at 5.8 and slides at 6.0; the card goes dark with it and stays dark
-      if (host.classList.contains('is-dark') !== dark) host.classList.toggle('is-dark', dark);
+      if (typed) {                                           // the wordmark's edit state: box + caret after the double-click, then ".design" types in
+        var n = Math.max(0, Math.min(TYPED.length, Math.floor((T - T_TYPE) / T_CH) + 1));
+        if (T < T_TYPE) n = 0;
+        if (n !== lastN) { typed.textContent = TYPED.slice(0, n); lastN = n; }
+        var edit = T > T_EDIT && T < T_OUT;
+        if (wt.classList.contains('is-edit') !== edit) wt.classList.toggle('is-edit', edit);
+        var typing = T > T_TYPE && T < T_TYPE + TYPED.length * T_CH + .1;
+        caret.style.opacity = edit && (typing || Math.floor((T - T_EDIT) / .5) % 2 === 0) ? 1 : 0;
+      }
       var c = sample(CAM0, CAM, T);
       cam.style.transform = 'scale(' + c.z + ') rotateX(' + c.rx + 'deg) rotateY(' + c.ry + 'deg) rotateZ(' + c.rz + 'deg) translate3d(' + (-c.cx) + 'px,' + (-c.cy) + 'px,0)';
       for (var i = 0; i < objs.length; i++) {
@@ -147,7 +135,7 @@
         if (o.path && v.p !== undefined) o.path.style.strokeDashoffset = 1 - v.p;
       }
     }
-    if (reduce) { render(6.6); return; }
+    if (reduce) { render(9); return; }
     var visible = false, raf = 0, clock = 0, last = 0;
     function frame(now) {
       if (last && !host.dsPaused) clock = (clock + Math.min(.05, (now - last) / 1000)) % LOOP;
