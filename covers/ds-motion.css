@@ -92,9 +92,21 @@
 .dsm .dm-pager b { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 0 0 1px var(--rt-border) inset; display: grid; place-items: center; font-size: 12px; font-weight: 500; color: var(--rt-text); }
 .dsm .dm-pager b.dm-on { background: var(--rt-neutral-subtle); }
 
-/* Redlines: padding only, solid lines in Tiffany's vermilion */
-.dsm .dm-gl { background: var(--rt-redline); }
-.dsm .dm-num16 { display: grid; place-items: center; color: var(--rt-redline); font: 700 12px/1 "DM Sans", sans-serif; white-space: nowrap; }
+/* Redlines, Dev Mode style: selection box with handles, hatched padding, capped measurements, value pills */
+.dsm .dm-sel { box-shadow: 0 0 0 .75px var(--rt-redline); border-radius: 0; }
+.dsm .dm-sel i { position: absolute; width: 3.5px; height: 3.5px; background: #fff; box-shadow: 0 0 0 .75px var(--rt-redline); }
+.dsm .dm-sel i:nth-child(1) { left: -1.75px; top: -1.75px; } .dsm .dm-sel i:nth-child(2) { right: -1.75px; top: -1.75px; }
+.dsm .dm-sel i:nth-child(3) { left: -1.75px; bottom: -1.75px; } .dsm .dm-sel i:nth-child(4) { right: -1.75px; bottom: -1.75px; }
+.dsm .dm-pad { background: repeating-linear-gradient(-45deg, rgba(242,84,45,.55) 0 .6px, rgba(242,84,45,.12) .6px 2.4px); }
+.dsm .dm-dim { background: var(--rt-redline); }
+.dsm .dm-dim:not(.dm-dim-v) { height: .75px !important; }
+.dsm .dm-dim::before, .dsm .dm-dim::after { content: ""; position: absolute; top: -2px; width: .75px; height: 4.75px; background: var(--rt-redline); }
+.dsm .dm-dim::before { left: 0; } .dsm .dm-dim::after { right: 0; }
+.dsm .dm-dim-v { width: .75px !important; }
+.dsm .dm-dim-v::before, .dsm .dm-dim-v::after { left: -2px; right: auto; width: 4.75px; height: .75px; top: auto; }
+.dsm .dm-dim-v::before { top: 0; } .dsm .dm-dim-v::after { bottom: 0; }
+.dsm .dm-pill { display: grid; place-items: center; border-radius: 2px; background: var(--rt-redline); color: #fff; font: 600 6.5px/1 "DM Sans", sans-serif; white-space: nowrap; }
+.dsm .dm-size { border-radius: 2.5px; }
 
 /* Generic card bits */
 .dsm .dm-theme { border-radius: 99px; background: var(--rt-neutral-subtle); box-shadow: 0 0 0 1px var(--rt-border) inset; display: flex; align-items: center; justify-content: space-around; color: var(--rt-text-muted); }

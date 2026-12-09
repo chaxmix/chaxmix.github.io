@@ -49,20 +49,22 @@
     ['ls', 'dm-lbl', '<b>space/lg</b>', { x: BX, y: BY - 122, w: 100, h: 26 }, [[1.55, .6, { o: 1, y: BY - 126 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
     // 2. button label
     ['btl', 'dm-btl', 'Create invoice', { x: BX, y: BY, z: 2, w: 96, h: 16, s: .6 }, [[2.45, .6, { o: 1, s: 1 }, 'sp'], [4.35, .2, { o: 0, s: .8 }, 'io']]],
-    // 3. redlines: just the padding, like a spec sheet. Short solid vermilion lines on the button's
-    // edges and padding edges (12px past it), 16 above each side, 8 on the left.
-    ['h1', 'dm-gl', '', { x: BX, y: BY + -16, z: 3, w: 0, h: 1 }, [[3.05, .45, { o: 1, w: 148 }, 'out'], FADE(4.3)]],
-    ['h2', 'dm-gl', '', { x: BX, y: BY + -8, z: 3, w: 0, h: 1 }, [[3.10, .45, { o: 1, w: 148 }, 'out'], FADE(4.3)]],
-    ['h3', 'dm-gl', '', { x: BX, y: BY + 8, z: 3, w: 0, h: 1 }, [[3.15, .45, { o: 1, w: 148 }, 'out'], FADE(4.3)]],
-    ['h4', 'dm-gl', '', { x: BX, y: BY + 16, z: 3, w: 0, h: 1 }, [[3.20, .45, { o: 1, w: 148 }, 'out'], FADE(4.3)]],
-    ['v1', 'dm-gl', '', { x: BX + -62, y: BY, z: 3, w: 1, h: 0 }, [[3.25, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
-    ['v2', 'dm-gl', '', { x: BX + -46, y: BY, z: 3, w: 1, h: 0 }, [[3.30, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
-    ['v3', 'dm-gl', '', { x: BX + 46, y: BY, z: 3, w: 1, h: 0 }, [[3.35, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
-    ['v4', 'dm-gl', '', { x: BX + 62, y: BY, z: 3, w: 1, h: 0 }, [[3.40, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
-    ['m1', 'dm-num16', '16', { x: BX + -54, y: BY + -40, z: 4, w: 24, h: 14 }, [[3.55, .4, { o: 1 }, 'out'], FADE(4.3)]],
-    ['m2', 'dm-num16', '16', { x: BX + 54, y: BY + -40, z: 4, w: 24, h: 14 }, [[3.59, .4, { o: 1 }, 'out'], FADE(4.3)]],
-    ['m3', 'dm-num16', '8', { x: BX + -88, y: BY + -12, z: 4, w: 14, h: 14 }, [[3.63, .4, { o: 1 }, 'out'], FADE(4.3)]],
-    ['m4', 'dm-num16', '8', { x: BX + -88, y: BY + 12, z: 4, w: 14, h: 14 }, [[3.67, .4, { o: 1 }, 'out'], FADE(4.3)]],
+    // 3. redlines, styled like Figma's Dev Mode inspect: a selection box with handles, the padding
+    // hatched, a measurement with end caps and a value pill on each side, and the size badge below.
+    ['sel', 'dm-sel', '<i></i><i></i><i></i><i></i>', { x: BX, y: BY, z: 3, w: 124, h: 32, s: 1.06 }, [[3.05, .35, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
+    ['pt', 'dm-pad', '', { x: BX, y: BY - 12, z: 2.5, w: 124, h: 8 }, [[3.2, .3, { o: 1 }, 'out'], FADE(4.3)]],
+    ['pb', 'dm-pad', '', { x: BX, y: BY + 12, z: 2.5, w: 124, h: 8 }, [[3.2, .3, { o: 1 }, 'out'], FADE(4.3)]],
+    ['pl', 'dm-pad', '', { x: BX - 54, y: BY, z: 2.5, w: 16, h: 16 }, [[3.2, .3, { o: 1 }, 'out'], FADE(4.3)]],
+    ['pr', 'dm-pad', '', { x: BX + 54, y: BY, z: 2.5, w: 16, h: 16 }, [[3.2, .3, { o: 1 }, 'out'], FADE(4.3)]],
+    ['dl', 'dm-dim', '', { x: BX - 54, y: BY, z: 3.5, w: 16, h: 1, s: 0 }, [[3.4, .3, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
+    ['dr', 'dm-dim', '', { x: BX + 54, y: BY, z: 3.5, w: 16, h: 1, s: 0 }, [[3.45, .3, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
+    ['dt', 'dm-dim dm-dim-v', '', { x: BX - 30, y: BY - 12, z: 3.5, w: 1, h: 8, s: 0 }, [[3.5, .3, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
+    ['db', 'dm-dim dm-dim-v', '', { x: BX - 30, y: BY + 12, z: 3.5, w: 1, h: 8, s: 0 }, [[3.55, .3, { o: 1, s: 1 }, 'out'], FADE(4.3)]],
+    ['ml', 'dm-pill', '16', { x: BX - 76, y: BY, z: 4, w: 13, h: 9 }, [[3.6, .3, { o: 1 }, 'out'], FADE(4.3)]],
+    ['mr', 'dm-pill', '16', { x: BX + 76, y: BY, z: 4, w: 13, h: 9 }, [[3.64, .3, { o: 1 }, 'out'], FADE(4.3)]],
+    ['mt', 'dm-pill', '8', { x: BX - 21, y: BY - 12, z: 4, w: 9, h: 9 }, [[3.68, .3, { o: 1 }, 'out'], FADE(4.3)]],
+    ['mb', 'dm-pill', '8', { x: BX - 21, y: BY + 12, z: 4, w: 9, h: 9 }, [[3.72, .3, { o: 1 }, 'out'], FADE(4.3)]],
+    ['msz', 'dm-pill dm-size', '124 × 32', { x: BX, y: BY + 27, z: 4, w: 36, h: 10 }, [[3.8, .3, { o: 1 }, 'out'], FADE(4.3)]],
     // 4. the button morphs into the R mark (white R, like the wordmark), then the wordmark slides in
     ['mk', 'dm-mark', R_GLYPH, { x: MX, y: 0, z: 2, w: 88, h: 88 }, [[4.85, .35, { o: 1 }, 'io'], [9.7, .45, { o: 0, s: .9 }, 'io']]],
     ['wd', 'dm-word', '<span class="dm-wt">RealInsight<span class="dm-typed"></span><i class="dm-caret"></i></span>', { x: TL + 160 + 28, y: 0, w: 320, h: 44 }, [[5.0, .9, { o: 1, x: TL + 160 }, 'sf'], [9.7, .45, { o: 0 }, 'io']]],
