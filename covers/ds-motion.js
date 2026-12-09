@@ -28,7 +28,7 @@
   var R_GLYPH = '<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff" d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336"/></svg>';
   // Beats (seconds): 0 tokens | 2.1 button forms | 3.0 redlines | 4.4 the button morphs into the R mark |
   // 5.0 wordmark | 5.9 a cursor double-clicks the wordmark | 7.25 types ".design" | 9.7 fade | loop at 10.4.
-  // The button sits at 0,0; it is Button / size sm: 128x32 (hug), 16/8 padding, radius 10.
+  // The button sits at 0,0; it is Button / size sm: 124x32 (hug, label 92 + 16 + 16), 16/8 padding, radius 10.
   var BX = 0, BY = 0;
   var FADE = function (t) { return [t, .3, { o: 0 }, 'io']; };
   // Logo lockup, laid out for the final "RealInsight.design" (text 304px wide at 40px DM Sans 600).
@@ -39,7 +39,7 @@
   var ARROW = '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2 L2 17.5 L6.2 13.6 L9 20 L11.8 18.8 L9.1 12.5 L14.8 12.5 Z" fill="#F2542D" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Tiffany</b>';
   var S = [
     // 1. tokens, gathered around the spot where the button will live
-    ['tkc', 'dm-tk dm-tk-c dm-btn', '', { x: BX, y: BY, z: 1, w: 56, h: 56, r: 14, s: 0 }, [[0.25, .9, { o: 1, s: 1 }, 'sp'], [2.1, 1, { w: 128, h: 32, r: 10 }, 'sp'], [4.45, .9, { w: 88, h: 88, r: 20 }, 'sp'], [5.2, .2, { o: 0 }, 'io']]],
+    ['tkc', 'dm-tk dm-tk-c dm-btn', '', { x: BX, y: BY, z: 1, w: 56, h: 56, r: 14, s: 0 }, [[0.25, .9, { o: 1, s: 1 }, 'sp'], [2.1, 1, { w: 124, h: 32, r: 10 }, 'sp'], [4.45, .9, { w: 88, h: 88, r: 20 }, 'sp'], [5.2, .2, { o: 0 }, 'io']]],
     ['lc', 'dm-lbl', '<b>background/brand</b>', { x: BX, y: BY + 56, w: 150, h: 26 }, [[0.6, .6, { o: 1, y: BY + 48 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
     ['tka', 'dm-tk dm-tk-a', 'Aa', { x: BX - 106, y: BY - 30, w: 56, h: 56, s: 0 }, [[0.85, .9, { o: 1, s: 1 }, 'sp'], [2.0, .55, { x: BX, y: BY, s: .3, o: 0 }, 'io']]],
     ['la', 'dm-lbl', '<b>DM Sans Medium</b>', { x: BX - 106, y: BY + 20, w: 110, h: 26 }, [[1.05, .6, { o: 1, y: BY + 14 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
@@ -51,18 +51,18 @@
     ['btl', 'dm-btl', 'Create invoice', { x: BX, y: BY, z: 2, w: 96, h: 16, s: .6 }, [[2.45, .6, { o: 1, s: 1 }, 'sp'], [4.35, .2, { o: 0, s: .8 }, 'io']]],
     // 3. redlines: just the padding, like a spec sheet. Short solid vermilion lines on the button's
     // edges and padding edges (12px past it), 16 above each side, 8 on the left.
-    ['h1', 'dm-gl', '', { x: BX, y: BY + -16, z: 3, w: 0, h: 1 }, [[3.05, .45, { o: 1, w: 152 }, 'out'], FADE(4.3)]],
-    ['h2', 'dm-gl', '', { x: BX, y: BY + -8, z: 3, w: 0, h: 1 }, [[3.10, .45, { o: 1, w: 152 }, 'out'], FADE(4.3)]],
-    ['h3', 'dm-gl', '', { x: BX, y: BY + 8, z: 3, w: 0, h: 1 }, [[3.15, .45, { o: 1, w: 152 }, 'out'], FADE(4.3)]],
-    ['h4', 'dm-gl', '', { x: BX, y: BY + 16, z: 3, w: 0, h: 1 }, [[3.20, .45, { o: 1, w: 152 }, 'out'], FADE(4.3)]],
-    ['v1', 'dm-gl', '', { x: BX + -64, y: BY, z: 3, w: 1, h: 0 }, [[3.25, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
-    ['v2', 'dm-gl', '', { x: BX + -48, y: BY, z: 3, w: 1, h: 0 }, [[3.30, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
-    ['v3', 'dm-gl', '', { x: BX + 48, y: BY, z: 3, w: 1, h: 0 }, [[3.35, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
-    ['v4', 'dm-gl', '', { x: BX + 64, y: BY, z: 3, w: 1, h: 0 }, [[3.40, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
-    ['m1', 'dm-num16', '16', { x: BX + -56, y: BY + -40, z: 4, w: 24, h: 14 }, [[3.55, .4, { o: 1 }, 'out'], FADE(4.3)]],
-    ['m2', 'dm-num16', '16', { x: BX + 56, y: BY + -40, z: 4, w: 24, h: 14 }, [[3.59, .4, { o: 1 }, 'out'], FADE(4.3)]],
-    ['m3', 'dm-num16', '8', { x: BX + -90, y: BY + -12, z: 4, w: 14, h: 14 }, [[3.63, .4, { o: 1 }, 'out'], FADE(4.3)]],
-    ['m4', 'dm-num16', '8', { x: BX + -90, y: BY + 12, z: 4, w: 14, h: 14 }, [[3.67, .4, { o: 1 }, 'out'], FADE(4.3)]],
+    ['h1', 'dm-gl', '', { x: BX, y: BY + -16, z: 3, w: 0, h: 1 }, [[3.05, .45, { o: 1, w: 148 }, 'out'], FADE(4.3)]],
+    ['h2', 'dm-gl', '', { x: BX, y: BY + -8, z: 3, w: 0, h: 1 }, [[3.10, .45, { o: 1, w: 148 }, 'out'], FADE(4.3)]],
+    ['h3', 'dm-gl', '', { x: BX, y: BY + 8, z: 3, w: 0, h: 1 }, [[3.15, .45, { o: 1, w: 148 }, 'out'], FADE(4.3)]],
+    ['h4', 'dm-gl', '', { x: BX, y: BY + 16, z: 3, w: 0, h: 1 }, [[3.20, .45, { o: 1, w: 148 }, 'out'], FADE(4.3)]],
+    ['v1', 'dm-gl', '', { x: BX + -62, y: BY, z: 3, w: 1, h: 0 }, [[3.25, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
+    ['v2', 'dm-gl', '', { x: BX + -46, y: BY, z: 3, w: 1, h: 0 }, [[3.30, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
+    ['v3', 'dm-gl', '', { x: BX + 46, y: BY, z: 3, w: 1, h: 0 }, [[3.35, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
+    ['v4', 'dm-gl', '', { x: BX + 62, y: BY, z: 3, w: 1, h: 0 }, [[3.40, .45, { o: 1, h: 56 }, 'out'], FADE(4.3)]],
+    ['m1', 'dm-num16', '16', { x: BX + -54, y: BY + -40, z: 4, w: 24, h: 14 }, [[3.55, .4, { o: 1 }, 'out'], FADE(4.3)]],
+    ['m2', 'dm-num16', '16', { x: BX + 54, y: BY + -40, z: 4, w: 24, h: 14 }, [[3.59, .4, { o: 1 }, 'out'], FADE(4.3)]],
+    ['m3', 'dm-num16', '8', { x: BX + -88, y: BY + -12, z: 4, w: 14, h: 14 }, [[3.63, .4, { o: 1 }, 'out'], FADE(4.3)]],
+    ['m4', 'dm-num16', '8', { x: BX + -88, y: BY + 12, z: 4, w: 14, h: 14 }, [[3.67, .4, { o: 1 }, 'out'], FADE(4.3)]],
     // 4. the button morphs into the R mark (white R, like the wordmark), then the wordmark slides in
     ['mk', 'dm-mark', R_GLYPH, { x: MX, y: 0, z: 2, w: 88, h: 88 }, [[4.85, .35, { o: 1 }, 'io'], [9.7, .45, { o: 0, s: .9 }, 'io']]],
     ['wd', 'dm-word', '<span class="dm-wt">RealInsight<span class="dm-typed"></span><i class="dm-caret"></i></span>', { x: TL + 160 + 28, y: 0, w: 320, h: 44 }, [[5.0, .9, { o: 1, x: TL + 160 }, 'sf'], [9.7, .45, { o: 0 }, 'io']]],
