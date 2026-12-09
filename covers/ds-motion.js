@@ -71,7 +71,9 @@
       [4.27, .06, { s: .82 }, 'out'], [4.35, .65, { x: 52, y: 53 }, 'io'], [5.02, .08, { s: 1 }, 'out'],
       [5.75, .6, { x: TL + TW0 + 12, y: 12 }, 'io'],
       [6.45, .06, { s: .82 }, 'out'], [6.51, .08, { s: 1 }, 'out'], [6.61, .06, { s: .82 }, 'out'], [6.67, .08, { s: 1 }, 'out'],
-      [6.8, .5, { x: TL + TW0 + 30, y: 40 }, 'sf'], [T_OUT, .35, { o: 0 }, 'io']]]
+      [6.75, .25, { x: TL + TW0 + 30, y: 40 }, 'out'],
+      [T_TYPE, TYPED.length * T_CH + .4, { x: TL + TW0 + 30 + (C1 - C0) }, 'io'],   // ride along with the camera pan so it holds still on screen
+      [T_OUT, .35, { o: 0 }, 'io']]]
   ];
   // Camera keys
   var CAM0 = { cx: BX, cy: BY, z: 3.1, rx: 0, ry: 0, rz: 0 };
