@@ -40,7 +40,7 @@
 .dsm .o { font-family: "DM Sans", var(--sans, system-ui), sans-serif; }
 .dsm .o i[style*="left"] { position: absolute; display: block; }
 .dsm .dm-btn { border-radius: 10px; background: var(--rt-brand); box-shadow: 0 6px 16px var(--rt-brand-glow); }
-.dsm .dm-btl { display: grid; place-items: center; color: var(--rt-inverse); font-size: 14px; font-weight: 500; line-height: 16px; white-space: nowrap; }
+.dsm .dm-btl { display: grid; place-items: center; color: var(--rt-inverse); font-size: 14px; font-weight: 500; line-height: 16px; letter-spacing: -0.02em; white-space: nowrap; }
 .dsm .dm-sk { display: block; height: 8px; border-radius: 4px; background: var(--rt-skel); flex: none; }
 .dsm .dm-sk-strong { background: var(--rt-skel-strong); }
 .dsm .dm-sk-brand { background: var(--rt-brand-subtle); height: 9px; }
