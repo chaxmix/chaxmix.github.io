@@ -40,7 +40,7 @@
   var ARROW = '<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2 L2 17.5 L6.2 13.6 L9 20 L11.8 18.8 L9.1 12.5 L14.8 12.5 Z" fill="#F2542D" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Tiffany</b>';
   var S = [
     // 1. tokens, gathered around the spot where the button will live
-    ['tkc', 'dm-tk dm-tk-c dm-btn', '', { x: BX, y: BY, z: 1, w: 56, h: 56, r: 14, s: 0 }, [[0.25, .9, { o: 1, s: 1 }, 'sp'], [2.1, 1, { w: 124, h: 32, r: 10 }, 'sp'], [4.35, .65, { w: 88, h: 88, r: 20 }, 'io'], [5.15, .2, { o: 0 }, 'io']]],
+    ['tkc', 'dm-tk dm-tk-c dm-btn', '', { x: BX, y: BY, z: 1, w: 56, h: 56, r: 14, s: 0 }, [[0.25, .9, { o: 1, s: 1 }, 'sp'], [2.1, 1, { w: 124, h: 32, r: 10 }, 'sf'], [4.35, .65, { w: 88, h: 88, r: 20 }, 'io'], [5.15, .2, { o: 0 }, 'io']]],
     ['lc', 'dm-lbl', '<b>background/brand</b>', { x: BX, y: BY + 56, w: 150, h: 26 }, [[0.6, .6, { o: 1, y: BY + 48 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
     ['tka', 'dm-tk dm-tk-a', 'Aa', { x: BX - 106, y: BY - 30, w: 56, h: 56, s: 0 }, [[0.85, .9, { o: 1, s: 1 }, 'sp'], [2.0, .55, { x: BX, y: BY, s: .3, o: 0 }, 'io']]],
     ['la', 'dm-lbl', '<b>DM Sans Medium</b>', { x: BX - 106, y: BY + 20, w: 110, h: 26 }, [[1.05, .6, { o: 1, y: BY + 14 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
