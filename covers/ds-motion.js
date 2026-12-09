@@ -69,7 +69,7 @@
     // Handle tip = element centre + (-8, -9). It keeps a constant on-screen size (see render).
     ['cur', 'dm-cur', ARROW, { x: 150, y: 110, z: 6, w: 20, h: 22 }, [[3.65, .25, { o: 1 }, 'io'], [3.65, .6, { x: 70, y: 25 }, 'io'],
       [4.27, .06, { s: .82 }, 'out'], [4.35, .65, { x: 52, y: 53 }, 'io'], [5.02, .08, { s: 1 }, 'out'],
-      [5.75, .6, { x: TL + TW0 + 12, y: 12 }, 'io'],
+      [5.2, .9, { x: TL + TW0 + 12, y: 12 }, 'sf'],   // leaves as the camera starts panning, so it never rides along with the logo
       [6.45, .06, { s: .82 }, 'out'], [6.51, .08, { s: 1 }, 'out'], [6.61, .06, { s: .82 }, 'out'], [6.67, .08, { s: 1 }, 'out'],
       [6.75, .25, { x: TL + TW0 + 30, y: 40 }, 'out'],
       [T_TYPE, TYPED.length * T_CH + .4, { x: TL + TW0 + 30 + (C1 - C0) }, 'io'],   // ride along with the camera pan so it holds still on screen
