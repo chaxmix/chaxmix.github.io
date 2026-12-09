@@ -40,8 +40,7 @@
   var S = [
     // 1. tokens, gathered around the spot where the button will live
     ['tkc', 'dm-tk dm-tk-c dm-btn', '', { x: BX, y: BY, z: 1, w: 56, h: 56, r: 14, s: 0 }, [[0.25, .9, { o: 1, s: 1 }, 'sp'], [2.1, 1, { w: 128, h: 32, r: 10 }, 'sp'], [4.45, .9, { w: 88, h: 88, r: 20 }, 'sp'], [5.2, .2, { o: 0 }, 'io']]],
-    ['lc', 'dm-lbl', '<b>Brand Blue/500</b>', { x: BX, y: BY + 56, w: 150, h: 26 }, [[0.6, .6, { o: 1, y: BY + 48 }, 'sf'], [1.25, .3, { o: 0, y: BY + 40 }, 'io']]],
-    ['lc2', 'dm-lbl', '<b>background/brand/bold</b>', { x: BX, y: BY + 58, w: 170, h: 26 }, [[1.35, .6, { o: 1, y: BY + 48 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
+    ['lc', 'dm-lbl', '<b>background/brand</b>', { x: BX, y: BY + 56, w: 150, h: 26 }, [[0.6, .6, { o: 1, y: BY + 48 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
     ['tka', 'dm-tk dm-tk-a', 'Aa', { x: BX - 106, y: BY - 30, w: 56, h: 56, s: 0 }, [[0.85, .9, { o: 1, s: 1 }, 'sp'], [2.0, .55, { x: BX, y: BY, s: .3, o: 0 }, 'io']]],
     ['la', 'dm-lbl', '<b>DM Sans Medium</b>', { x: BX - 106, y: BY + 20, w: 110, h: 26 }, [[1.05, .6, { o: 1, y: BY + 14 }, 'sf'], [1.9, .25, { o: 0 }, 'io']]],
     ['tkr', 'dm-tk dm-tk-r', '', { x: BX + 106, y: BY - 30, w: 50, h: 50, s: 0 }, [[1.15, .9, { o: 1, s: 1 }, 'sp'], [2.05, .55, { x: BX + 60, y: BY - 10, s: .3, o: 0 }, 'io']]],
