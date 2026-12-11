@@ -25,7 +25,9 @@ html[data-theme="dark"] { --track: #c73a17; --knob: #f5f5f7; --clockface: #1f202
 html[data-theme="dark"] .t-clock svg { box-shadow: 0 18px 40px rgba(0,0,0,.4), inset 0 0 0 1px #2a2b31; }
 
 .dash {
-  height: max(640px, calc(100svh - 4 * var(--u)));
+  /* Always exactly the first screen: tiles shrink with the window (her rule). */
+  height: calc(100svh - 4 * var(--u));
+  min-height: 360px;
   box-sizing: border-box; padding: 12px 0 24px;
   display: grid; gap: 12px;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -98,10 +100,17 @@ html[data-theme="dark"] .t-mode .moon { display: block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Contact */
-.t-contact { grid-area: t; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding-bottom: 24px; }
+.t-contact { grid-area: t; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding-bottom: 24px; }
 .t-contact a { width: 56px; height: 56px; border-radius: 20px; background: var(--tile2); display: grid; place-items: center; color: var(--fg); font: 600 17px/1 var(--font); text-decoration: none; transition: transform .2s; }
 .t-contact a:hover { transform: translateY(-2px); }
 .t-contact svg { width: 20px; height: 20px; }
+/* Short contact tile: the three links sit in a row instead of a column */
+@container (max-height: 250px) and (min-width: 150px) {
+  .t-contact a { width: 44px; height: 44px; border-radius: 14px; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .t-contact { flex-direction: row; align-items: flex-end; justify-content: center; gap: 8px; padding: 0 12px 18px; }
+}
 
 /* Currently at */
 .t-now { grid-area: c; background: #0f2c3d; border-color: #0f2c3d; display: grid; place-items: center; }
@@ -110,8 +119,8 @@ html[data-theme="dark"] .t-mode .moon { display: block; }
 .t-now:hover .mark { transform: scale(1.08) rotate(-4deg); }
 
 /* Clock: a bare face, no tile */
-.t-clock { grid-area: k; display: grid; place-items: center; }
-.t-clock svg { width: 100%; height: auto; max-height: 100%; aspect-ratio: 1; overflow: visible; border-radius: 50%; box-shadow: 0 18px 40px rgba(20,24,40,.12), 0 2px 6px rgba(20,24,40,.06); }
+.t-clock { grid-area: k; display: grid; place-items: center; container-type: size; }
+.t-clock svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); overflow: visible; border-radius: 50%; box-shadow: 0 18px 40px rgba(20,24,40,.12), 0 2px 6px rgba(20,24,40,.06); }
 .t-clock .face { fill: var(--clockface); }
 .t-clock .tick { stroke: var(--soft); }
 .t-clock .tick.h { stroke: var(--fg); }
@@ -136,41 +145,55 @@ html.hide-ph .t-open { visibility: hidden; }
   .t-now .mark { corner-shape: squircle; border-radius: 34px; }
 }
 
-/* Tablet: 4 columns, rows grow with content */
-@media (max-width: 1099px) {
+/* Tablet (portrait, or narrower than 900px): 4 columns, 7 rows, still one screen */
+@media (max-width: 899px), (max-width: 1099px) and (orientation: portrait) {
   .dash {
-    height: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 132px;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr));
     grid-template-areas:
       "i i i i"
       "i i i i"
-      "d d m m"
-      "d d w t"
       "a a a a"
-      "c c k k"
-      "c c k k";
+      "d d m m"
+      "d d k k"
+      "c w k k"
+      "c t t t";
   }
   .t-open { display: none; }
-  .t-contact { flex-direction: row; align-items: flex-end; justify-content: center; gap: 8px; padding: 0 12px 16px; }
-  .t-contact a { width: 48px; height: 48px; border-radius: 16px; }
-  .t-weather .wx { width: 52px; height: 52px; }
-}
-/* Phone: 2 columns */
-@media (max-width: 640px) {
-  .dash {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 120px;
-    grid-template-areas:
-      "i i"
-      "i i"
-      "a a"
-      "d d"
-      "d d"
-      "m m"
-      "w t"
-      "c k"
-      "c k";
-  }
-  .t-intro { padding: 24px; }
-  .t-contact a { width: 40px; height: 40px; border-radius: 14px; }
-  .t-contact svg { width: 18px; height: 18px; }
+  .t-contact { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; }
+  .t-contact > .label { top: 50%; transform: translateY(-50%); }
+  .t-contact a { width: 44px; height: 44px; border-radius: 14px; }
+  .t-weather { flex-direction: column-reverse; align-items: flex-start; justify-content: space-between; padding: 14px 16px; }
+  .t-weather > .label { display: none; }
+  .t-weather .wx { width: 40px; height: 40px; align-self: flex-start; }
   .t-weather .temp { font: var(--text-lead); }
+  .t-now > .label { left: 14px; top: 14px; font-size: 10px; letter-spacing: .04em; }
+  .t-now .mark { width: 56px; height: 56px; border-radius: 18px; font-size: 32px; }
 }
+/* Phone */
+@media (max-width: 640px) {
+  .dash { gap: 8px; padding: 4px 0 16px; }
+  .tile, .t-open { border-radius: 22px; }
+  .tile > .label { left: 14px; top: 12px; font-size: 10px; }
+  .t-intro { padding: 18px; gap: 8px; }
+  .t-intro .title { font: var(--text-lead); letter-spacing: -.025em; }
+  .t-intro .lede { font: var(--text-small); }
+  .t-ask { padding: 0 10px 0 14px; gap: 6px; }
+  .t-ask form { height: 44px; padding: 0 4px; gap: 8px; }
+  .t-ask input { font-size: 14px; }
+  .t-ask .chat-orb { width: 32px; height: 32px; }
+  .t-ask .chat-send { width: 34px; height: 34px; }
+  .t-ds .btn-demo b { padding: 10px 18px; font: var(--text-small-medium); }
+  .t-ds .swatches { left: 14px; right: 14px; bottom: 12px; gap: 4px; }
+  .t-ds .swatches i { height: 6px; }
+  .t-mode .knob { top: 6px; bottom: 6px; left: 6px; }
+  .t-mode .knob svg { width: 24px; height: 24px; }
+  .t-weather { padding: 10px 12px; }
+  .t-weather .wx { width: 28px; height: 28px; }
+  .t-weather .temp { font: 500 20px/24px var(--font); }
+  .t-now > .label { display: none; }
+  .t-now .mark { width: 44px; height: 44px; border-radius: 14px; font-size: 26px; }
+  .t-contact { padding: 0 10px; gap: 6px; }
+  .t-contact a { width: 36px; height: 36px; border-radius: 12px; }
+  .t-contact svg { width: 16px; height: 16px; }
+}
+@media (max-width: 640px) { @supports (corner-shape: squircle) { .tile, .t-open { border-radius: 34px; } } }

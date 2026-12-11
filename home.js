@@ -6,7 +6,7 @@
   var mode = document.querySelector('.t-mode');
   if (mode) {
     var knob = mode.querySelector('.knob');
-    var measure = function () { mode.style.setProperty('--kx', (mode.clientWidth - knob.offsetWidth - 16) + 'px'); };
+    var measure = function () { mode.style.setProperty('--kx', (mode.clientWidth - knob.offsetWidth - 2 * knob.offsetLeft) + 'px'); };
     measure();
     window.addEventListener('resize', measure);
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(mode);
