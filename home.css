@@ -90,7 +90,7 @@ html[data-theme="dark"] .t-mode .moon { display: block; }
 .t-ask input { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 15px/20px var(--font); color: var(--fg); outline: none; }
 .t-ask input::placeholder { color: var(--soft); }
 .t-ask .chat-orb { width: 36px; height: 36px; border-radius: 999px; }
-.t-ask .chat-orb svg { width: 22px; height: 22px; }
+.t-ask .chat-orb svg { width: 24px; height: 24px; }
 
 /* Weather in New York */
 .t-weather { grid-area: w; display: flex; align-items: flex-end; justify-content: space-between; padding: 20px; }
