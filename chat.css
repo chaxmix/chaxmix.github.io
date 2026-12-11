@@ -9,12 +9,12 @@
   .nav-pill a, html[data-navcompact] .nav-pill a { padding: 0 12px; width: auto; }
 }
 
-.chat-orb { flex: none; width: 38px; height: 38px; border-radius: 13px; background: var(--accent); display: grid; place-items: center; }
-.chat-orb svg { width: 23px; height: 23px; }
+.chat-orb { flex: none; width: 38px; height: 38px; border-radius: 13px; color: var(--accent); display: grid; place-items: center; }
+.chat-orb svg { width: 26px; height: 26px; }
 .chat-orb.sm { width: 36px; height: 36px; border-radius: 12px; }
-.chat-orb.sm svg { width: 22px; height: 22px; }
+.chat-orb.sm svg { width: 24px; height: 24px; }
 .chat-orb.xs { width: 28px; height: 28px; border-radius: 10px; }
-.chat-orb.xs svg { width: 17px; height: 17px; }
+.chat-orb.xs svg { width: 20px; height: 20px; }
 
 /* Glass, like the nav pill */
 .chat-btn, .ask-chip {
