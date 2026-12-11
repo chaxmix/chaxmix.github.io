@@ -41,6 +41,7 @@
   --radius-card: 30px;
   --radius-frame: 16px;
   --u: 24px;                /* grid unit: dot spacing, and every layout step */
+  --header: 80px;           /* top bar height: 48px pill + 16px above and below */
   --max: 1152px;            /* 48 units */
   --gutter: max(24px, env(safe-area-inset-left, 0px));
 
@@ -97,7 +98,7 @@ html.hide-ph .ph-banner { display: none; }
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center; gap: 16px;
-  height: calc(4 * var(--u));   /* logo and pill are 2 units tall, centered on a dot row */
+  height: var(--header);
 }
 .logo { justify-self: start; display: block; width: 40px; height: 40px; margin-left: 4px; /* centered where the 48px logo was */ text-decoration: none; border-radius: 12px; transition: transform .2s ease-out; }
 /* 张 seal (carved). On hover it turns into its blueprint: the red print fades to a
@@ -163,7 +164,7 @@ html.hide-ph .ph-banner { display: none; }
    (site.js adds .nav-fill) because the header's view-transition-name stops
    backdrop blur from seeing the page behind it. */
 .nav-fill {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 9; height: calc(5 * var(--u));
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9; height: calc(var(--header) + var(--u));
   pointer-events: none; opacity: 0; transition: opacity .3s ease;
   background: linear-gradient(color-mix(in srgb, var(--bg) 70%, transparent), color-mix(in srgb, var(--bg) 35%, transparent) 55%, transparent);
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
