@@ -41,7 +41,7 @@ html[data-theme="dark"] .t-clock svg { box-shadow: 0 18px 40px rgba(0,0,0,.4), i
 }
 .dash > * { min-width: 0; min-height: 0; }
 .tile {
-  position: relative; overflow: hidden; border-radius: 28px; background: var(--surface); border: 1px solid var(--line);
+  position: relative; overflow: hidden; border-radius: 28px; background: var(--tile2); border: 1px solid var(--line);
   color: var(--fg); text-decoration: none;
 }
 .tile > .label { position: absolute; left: 20px; top: 18px; font-size: 11px; line-height: 16px; }
@@ -85,7 +85,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 /* Ask tile: one input, hands off to the side panel */
 .t-ask { grid-area: a; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 16px 0 20px; }
 .t-ask > .label { position: static; }
-.t-ask form { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--tile2); }
+.t-ask form { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 .t-ask label { flex: 1; min-width: 0; display: flex; }
 .t-ask input { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 15px/20px var(--font); color: var(--fg); outline: none; }
 .t-ask input::placeholder { color: var(--soft); }
@@ -101,7 +101,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 
 /* Contact */
 .t-contact { grid-area: t; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding-bottom: 24px; }
-.t-contact a { width: 56px; height: 56px; border-radius: 20px; background: var(--tile2); display: grid; place-items: center; color: var(--fg); font: 600 17px/1 var(--font); text-decoration: none; transition: transform .2s; }
+.t-contact a { width: 56px; height: 56px; border-radius: 20px; background: var(--surface); display: grid; place-items: center; color: var(--fg); font: 600 17px/1 var(--font); text-decoration: none; transition: transform .2s; }
 .t-contact a:hover { transform: translateY(-2px); }
 .t-contact svg { width: 20px; height: 20px; }
 /* Short contact tile: the three links sit in a row instead of a column */
