@@ -28,7 +28,7 @@ html[data-theme="dark"] .t-clock svg { box-shadow: 0 18px 40px rgba(0,0,0,.4), i
   /* Always exactly the first screen: tiles shrink with the window (her rule). */
   height: calc(100svh - 4 * var(--u));
   min-height: 360px;
-  box-sizing: border-box; padding: 12px 0 24px;
+  box-sizing: border-box; padding: 0 0 24px;
   display: grid; gap: 8px;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: repeat(6, minmax(0, 1fr));
