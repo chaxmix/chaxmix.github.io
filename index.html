@@ -76,18 +76,19 @@
       <svg role="img" aria-label="New York time" viewBox="0 0 200 200">
         <defs>
           <pattern id="dial-slats" width="3.2" height="200" patternUnits="userSpaceOnUse"><rect width="1.5" height="200" class="slat"/></pattern>
-          <clipPath id="dial-face"><circle cx="100" cy="100" r="93"/></clipPath>
-          <mask id="dial-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><rect x="100" y="91" width="75" height="18" rx="9" fill="#000"/><rect x="177.5" y="94.5" width="13" height="11" rx="5.5" fill="#000"/></mask>
+          <clipPath id="dial-face"><circle cx="100" cy="100" r="95"/></clipPath>
+          <mask id="dial-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><rect x="100" y="91" width="76" height="18" rx="9" fill="#000"/><rect x="182.5" y="94.5" width="11" height="11" rx="5.5" fill="#000"/></mask>
         </defs>
         <circle class="rim" cx="100" cy="100" r="100"/>
-        <circle class="face" cx="100" cy="100" r="93"/>
-        <rect class="cut" x="100" y="91" width="75" height="18" rx="9"/><rect class="cut" x="177.5" y="94.5" width="13" height="11" rx="5.5"/>
+        <circle class="face" cx="100" cy="100" r="95"/>
+        <rect class="cut" x="100" y="91" width="76" height="18" rx="9"/><rect class="cut" x="182.5" y="94.5" width="11" height="11" rx="5.5"/>
         <g clip-path="url(#dial-face)">
           <g class="dials"></g>
-          <circle class="edge" cx="100" cy="100" r="41"/>
+          <circle class="edge" cx="100" cy="100" r="42"/>
+          <circle class="edge" cx="100" cy="100" r="82"/>
           <rect width="200" height="200" fill="url(#dial-slats)" mask="url(#dial-cut)" opacity=".9"/>
         </g>
-        <rect class="cut-line" x="100" y="91" width="75" height="18" rx="9"/><rect class="cut-line" x="177.5" y="94.5" width="13" height="11" rx="5.5"/>
+        <rect class="cut-line" x="100" y="91" width="76" height="18" rx="9"/><rect class="cut-line" x="182.5" y="94.5" width="11" height="11" rx="5.5"/>
       </svg>
     </div>
 
@@ -152,7 +153,7 @@
 <script src="chat.js?v=202612112300"></script>
 <script src="site.js?v=202612112300"></script>
 <script src="sketch.js?v=202612060320"></script>
-<script src="home.js?v=202612112340"></script>
+<script src="home.js?v=202612112350"></script>
 <script src="glass.js?v=202611252315"></script>
 </body>
 </html>

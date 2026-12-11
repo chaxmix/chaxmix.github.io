@@ -28,11 +28,11 @@
   if (clock) {
     var NS = 'http://www.w3.org/2000/svg', D = '0123456789'.split('');
     var dials = [
-      { set: [' ', '1'], r: 11, edge: 19, fs: 12, clear: 16 },
-      { set: D, r: 27, edge: 35, fs: 12, clear: 16 },
-      { set: '012345'.split(''), r: 49.5, edge: 58, fs: 12, clear: 16 },
-      { set: D, r: 66.5, edge: 75, fs: 12, clear: 16 },
-      { set: ['AM', 'PM'], r: 84, fs: 6, clear: 14 }
+      { set: [' ', '1'], r: 11, edge: 19, fs: 15, clear: 16 },
+      { set: D, r: 27.5, edge: 36, fs: 15, clear: 16 },
+      { set: '012345'.split(''), r: 50.5, edge: 59, fs: 15, clear: 16 },
+      { set: D, r: 67.5, edge: 76, fs: 15, clear: 16 },
+      { set: ['AM', 'PM'], r: 88, fs: 6, clear: 14 }
     ];
     var host = clock.querySelector('.dials');
     dials.forEach(function (d) {
