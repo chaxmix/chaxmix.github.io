@@ -14,7 +14,6 @@ html[data-theme="dark"] {
 }
 html[data-theme="dark"] .nav-bubble, html[data-theme="dark"] .nav-pill:not(.has-bubble) a[aria-current="page"] { background: #2a2b31; box-shadow: none; }
 html[data-theme="dark"] .live-glass { background: linear-gradient(180deg, rgba(40,41,47,.6), rgba(30,31,36,.4)); }
-html[data-theme="dark"] .ph { background: #4a3f12; color: #ffe9a3; }
 body.home, body.home .tile, body.home .nav-pill { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
 
 .home main.dash-main {
@@ -133,7 +132,6 @@ html[data-theme="dark"] .t-mode .moon { display: block; }
 .t-open { grid-area: o; border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
 .t-open.s { grid-area: s; }
 .t-open .label { font-size: 11px; }
-html.hide-ph .t-open { visibility: hidden; }
 
 /* Work grid under the dashboard: full width */
 .home #work { scroll-margin-top: var(--header); padding-top: 48px; }

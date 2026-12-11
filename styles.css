@@ -17,8 +17,6 @@
   --accent-tint: #ffe9e2;   /* soft vermilion wash */
   --cover-accent: #3b5bff;  /* placeholder product UI inside covers, not brand */
   --ok: #2fb37a;
-  --ph: #fff3c4;            /* placeholder highlight */
-  --ph-fg: #6b5500;
 
   /* Type */
   --font: "Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -80,14 +78,6 @@ p { margin: 0; }
 /* Placeholder notice + highlight (delete when your content is in) */
 /* Fixed toast at the bottom, so it never pushes the sticky header down (that made the
    nav jump between pages) and never sits behind the glass pill. */
-.ph-banner { position: fixed; left: 16px; bottom: 16px; z-index: 50; max-width: calc(100% - 32px); background: var(--ph); color: var(--ph-fg); font: var(--text-small); border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.12); view-transition-name: ph-banner; }
-.ph-banner .wrap { width: auto; margin: 0; display: flex; gap: 4px 12px; align-items: center; flex-wrap: wrap; padding: 8px 8px 8px 16px; line-height: var(--u); }
-::view-transition-group(ph-banner), ::view-transition-old(ph-banner), ::view-transition-new(ph-banner) { animation: none; }
-::view-transition-old(ph-banner) { display: none; }
-.ph-banner button { font: inherit; font-weight: 500; line-height: 22px; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 0 12px; cursor: pointer; }
-.ph { background: var(--ph); color: var(--ph-fg); border-radius: 4px; padding: 0 3px; }
-html.hide-ph .ph { background: none; color: inherit; padding: 0; }
-html.hide-ph .ph-banner { display: none; }
 
 /* ---------- Nav: logo left, glass pill centered, clock right ---------- */
 .site-header {
@@ -441,11 +431,11 @@ main > *:nth-child(n+4) { animation-delay: .24s; }
   :root { --radius-card: 48px; --radius-frame: 26px; }
   .cover, .cs-cover, .ri-cover, .panel, .portrait, .ri-ask, .ui-window,
   .outcomes div, .figure .frame, .play-grid .tile, .ri-ph, .ri-stats div, .ri-hard li, .ri-slider, .ri-ba,
-  .ph-banner, .field input, .field textarea, .field select, .phone, .phone .screen, .chart-card,
+  .field input, .field textarea, .field select, .phone, .phone .screen, .chart-card,
   .v2 .panel, .v2 .shot, .hx-wrap, .hx, #started figure, .v2 .ft-card { corner-shape: squircle; }
 html .outcomes div, html .figure .frame, html .ri-ph, html .ri-stats div, html .ri-hard li, html .ri-slider, html .ri-slider .ri-ph, html .ri-ba, html .v2 .ri-ba { border-radius: 36px; }
 html .play-grid .tile { border-radius: 38px; }
-html .ph-banner, html .v2 .shot, html .v2 .panel, html .hx-wrap, html .hx { border-radius: 26px; }
+html .v2 .shot, html .v2 .panel, html .hx-wrap, html .hx { border-radius: 26px; }
 html #started figure { border-radius: 22px !important; }
 html .v2 .ft-card, html .field input, html .field textarea, html .field select { border-radius: 20px; }
 html .phone { border-radius: 52px; }html .phone .screen { border-radius: 40px; }html .chart-card { border-radius: 32px; }
