@@ -21,7 +21,6 @@ body.home, body.home .tile, body.home .nav-pill { transition: background-color .
 }
 :root { --tile2: #f6f6f9; --track: #f4f4f6; --knob: var(--accent); --dial: #e2583a; }
 html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
-html[data-theme="dark"] .t-clock svg { box-shadow: 0 18px 40px rgba(0,0,0,.4), inset 0 0 0 1px #2a2b31; }
 
 .dash {
   /* Always exactly the first screen: tiles shrink with the window (her rule). */
@@ -120,7 +119,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 
 /* Clock: a bare dial face, no tile. Digit rings turn to spell New York time in the cutout. */
 .t-clock { grid-area: k; display: grid; place-items: center; container-type: size; }
-.t-clock svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); overflow: visible; border-radius: 50%; box-shadow: 0 18px 40px rgba(20,24,40,.12), 0 2px 6px rgba(20,24,40,.06); }
+.t-clock svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); overflow: visible; }
 .t-clock .rim, .t-clock .slat { fill: var(--dial); }
 .t-clock .face { fill: #f7ddd4; }
 .t-clock .cut { fill: #fff; }
