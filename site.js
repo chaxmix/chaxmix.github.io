@@ -134,3 +134,40 @@ if (form) {
   }, { rootMargin: '100px 0px' });
   loops.forEach(function (el) { el.classList.add('is-offscreen'); io.observe(el); });
 })();
+
+// 7. "Ask Tiffany" chat on every page. Loaded from here so pages built by the
+//    private build scripts pick it up without their own tags.
+(function () {
+  var base = (document.querySelector('script[src*="site.js"]').getAttribute('src') || '').replace(/site\.js.*$/, '');
+  var V = '202612102330';
+  if (!document.querySelector('link[href*="chat.css"]')) {
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'chat.css?v=' + V; document.head.appendChild(l);
+  }
+  if (!window.TCChat && !document.querySelector('script[src*="chat.js"]')) {
+    var s = document.createElement('script'); s.src = base + 'chat.js?v=' + V; document.body.appendChild(s);
+  }
+})();
+
+// 8. The Work tab and the logo. Work lands on the work grid below the home
+//    dashboard (#work); the logo goes to the very top of home.
+(function () {
+  var work = document.querySelector('.nav-pill a[href$="index.html"]');
+  if (!work) return;
+  work.addEventListener('click', function (e) {
+    var grid = document.getElementById('work');
+    if (grid && document.body.classList.contains('home')) {
+      e.preventDefault();
+      grid.scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', '#work');
+    } else {
+      e.preventDefault();
+      location.href = work.getAttribute('href') + '#work';
+    }
+  });
+  var logo = document.querySelector('.site-header .logo');
+  if (logo && document.body.classList.contains('home')) logo.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    history.replaceState(null, '', location.pathname);
+  });
+})();
