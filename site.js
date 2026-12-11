@@ -73,19 +73,6 @@
   if ('ResizeObserver' in window) new ResizeObserver(place).observe(pill);
 })();
 
-// 1. Placeholder highlight toggle. Placeholder copy is wrapped in
-//    <span class="ph">…</span>. Delete the banner when you're done.
-(function () {
-  var root = document.documentElement;
-  try { if (localStorage.getItem('hidePh') === '1') root.classList.add('hide-ph'); } catch (e) {}
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-toggle-ph]');
-    if (!btn) return;
-    root.classList.toggle('hide-ph');
-    try { localStorage.setItem('hidePh', root.classList.contains('hide-ph') ? '1' : '0'); } catch (e) {}
-  });
-})();
-
 // 2. Clock in the nav, in the visitor's own time zone.
 (function () {
   var els = document.querySelectorAll('[data-clock]');
@@ -139,7 +126,7 @@ if (form) {
 //    private build scripts pick it up without their own tags.
 (function () {
   var base = (document.querySelector('script[src*="site.js"]').getAttribute('src') || '').replace(/site\.js.*$/, '');
-  var V = '202612112250';
+  var V = '202612112300';
   if (!document.querySelector('link[href*="chat.css"]')) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'chat.css?v=' + V; document.head.appendChild(l);
   }
