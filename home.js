@@ -30,8 +30,8 @@
     var dials = [
       { set: [' ', '1'], r: 11, edge: 19, fs: 15, clear: 16 },
       { set: D, r: 27.5, edge: 36, fs: 15, clear: 16 },
-      { set: '012345'.split(''), r: 50.5, edge: 59, fs: 15, clear: 16 },
-      { set: D, r: 67.5, edge: 76, fs: 15, clear: 16 },
+      { set: '012345'.split(''), r: 50.5, edge: 59, fs: 15, clear: 22 },
+      { set: D, r: 67.5, edge: 76, fs: 15, clear: 22 },
       { set: ['AM', 'PM'], r: 88, fs: 6, clear: 14 }
     ];
     var host = clock.querySelector('.dials');
