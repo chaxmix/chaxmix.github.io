@@ -22,32 +22,21 @@
 
 
   // ---- Clock flip on mode switch ----
-  // The stack spreads into layers, turns once round its vertical axis (forward into dark, back into light)
-  // and takes the new colours at the quarter turn, while it is edge-on.
+  // The clock is a coin: light face on the front, dark face on the back. Switching modes flips it a half turn
+  // while its layers spread apart, then they settle flat again.
   var ck = document.querySelector('.t-clock .ck');
   if (ck) {
     var isDark = function () { return root.getAttribute('data-theme') === 'dark'; };
-    ck.setAttribute('data-ct', isDark() ? 'dark' : 'light');
-    var DUR = 1600, EASE = [.65, 0, .35, 1];
-    // time at which the eased turn reaches a quarter (cubic-bezier solved numerically)
-    var bez = function (t, a, b) { var u = 1 - t; return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t; };
-    var quarter = (function () { for (var t = 0; t <= 1; t += .001) if (bez(t, EASE[1], EASE[3]) >= .25) return bez(t, EASE[0], EASE[2]); return .5; })();
+    ck.classList.toggle('dark', isDark());
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ck.classList.add('anim'); }); });
     var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var spin = null, swap = 0;
+    var spread = null;
     new MutationObserver(function () {
-      var want = isDark() ? 'dark' : 'light';
-      if (want === ck.getAttribute('data-ct') && !spin) return;
-      clearTimeout(swap);
-      if (spin) spin.forEach(function (a) { a.cancel(); });
-      spin = null;
-      if (still.matches || !ck.animate) { ck.setAttribute('data-ct', want); return; }
-      var dir = want === 'dark' ? 1 : -1, ease = 'cubic-bezier(' + EASE.join(',') + ')';
-      spin = [
-        ck.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + 360 * dir + 'deg)' }], { duration: DUR, easing: ease }),
-        ck.animate([{ '--gap': '0cqmin' }, { '--gap': '7cqmin', offset: .22 }, { '--gap': '7cqmin', offset: .78 }, { '--gap': '0cqmin' }], { duration: DUR, easing: 'ease-in-out' })
-      ];
-      spin[0].onfinish = function () { spin = null; };
-      swap = setTimeout(function () { ck.setAttribute('data-ct', want); }, DUR * quarter);
+      if (ck.classList.contains('dark') === isDark()) return;
+      ck.classList.toggle('dark', isDark());
+      if (still.matches || !ck.animate) return;
+      if (spread) spread.cancel();
+      spread = ck.animate([{ '--gap': '0cqmin' }, { '--gap': '6cqmin', offset: .5 }, { '--gap': '0cqmin' }], { duration: 1200, easing: 'ease-in-out' });
     }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
@@ -58,8 +47,8 @@
   if (clock) {
     var parts = { h: { r: 86 }, m: { r: 66 }, s: { r: 42 } };
     Object.keys(parts).forEach(function (k) {
-      parts[k].hand = clock.querySelector('.hand-' + k);
-      parts[k].wedge = clock.querySelector('.w-' + k);
+      parts[k].hand = clock.querySelectorAll('.hand-' + k);
+      parts[k].wedge = clock.querySelectorAll('.w-' + k);
       parts[k].lap = 0; parts[k].last = null;
     });
     var pt = function (r, a) { var t = a * Math.PI / 180; return (100 + r * Math.sin(t)).toFixed(2) + ' ' + (100 - r * Math.cos(t)).toFixed(2); };
@@ -81,8 +70,9 @@
         // hands only ever turn forward: add a lap when the angle wraps past 12
         if (o.last !== null && a + o.lap * 360 < o.last - 1) o.lap++;
         o.last = a + o.lap * 360;
-        o.hand.style.transform = 'rotate(' + o.last + 'deg)';
-        o.wedge.setAttribute('d', o.lap % 2 === 0 ? arc(o.r, 0, a) : arc(o.r, a, 360));
+        var d = o.lap % 2 === 0 ? arc(o.r, 0, a) : arc(o.r, a, 360);
+        o.hand.forEach(function (el) { el.style.transform = 'rotate(' + o.last + 'deg)'; });
+        o.wedge.forEach(function (el) { el.setAttribute('d', d); });
       });
       clock.setAttribute('aria-label', 'New York time, ' + say.format(now));
     };
