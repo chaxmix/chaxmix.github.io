@@ -41,6 +41,26 @@
     }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
+
+  // ---- Currently at: draw the R mark in once the tile is on screen; hovering draws it again ----
+  var now = document.querySelector('.t-now');
+  if (now) {
+    var draw = function () { now.classList.add('drawn'); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { setTimeout(draw, 250); io.disconnect(); } });
+      io.observe(now);
+    } else draw();
+    var redrawing = false;
+    now.addEventListener('mouseenter', function () {
+      if (redrawing || !now.classList.contains('drawn')) return;
+      redrawing = true;
+      now.classList.add('reset'); now.classList.remove('drawn');
+      void now.offsetWidth;
+      now.classList.remove('reset');
+      requestAnimationFrame(function () { draw(); setTimeout(function () { redrawing = false; }, 1500); });
+    });
+  }
+
   // ---- Wedge clock, New York time ----
   // Each hand pours a wedge of colour from 12 behind it (hours widest, then minutes, then seconds).
   // On the next lap it wipes the colour away instead, so a wedge never pops back to empty.
