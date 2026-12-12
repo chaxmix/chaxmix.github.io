@@ -112,10 +112,36 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 }
 
 /* Currently at */
-.t-now { grid-area: c; background: #0f2c3d; border-color: #0f2c3d; display: grid; place-items: center; }
-.t-now > .label { color: #9fc3d9; }
-.t-now .mark { width: 72px; height: 72px; border-radius: 22px; background: #1f8aca; color: #fff; display: grid; place-items: center; font: 500 40px/1 var(--font); transition: transform .4s cubic-bezier(.3,1.5,.5,1); }
-.t-now:hover .mark { transform: scale(1.08) rotate(-4deg); }
+/* Currently at: a dark tile. The R mark draws itself in, then fills; RealInsight blues and teal
+   glow up from the bottom and breathe on slow, out-of-step loops. */
+.t-now { grid-area: c; container-type: size; background: #121316; border-color: #1c1d22; color: #f5f5f7; display: grid; place-items: center; isolation: isolate; }
+.t-now > .label { color: #9aa0ae; z-index: 1; }
+.t-now .glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
+.t-now .glow i { position: absolute; border-radius: 50%; filter: blur(32px); opacity: .7; animation: riBreathe 9s ease-in-out infinite alternate; }
+/* RealInsight primitives: Brand Blue/500, Lime/300, Teal/500 (#42BDAC). Each orb is a radial fade to transparent, then blurred, so they melt together. */
+.t-now .glow i:nth-child(1) { width: 110%; height: 80%; left: -45%; bottom: -38%; background: radial-gradient(closest-side, #42bdac, transparent); animation-duration: 8s; }
+.t-now .glow i:nth-child(2) { width: 100%; height: 60%; left: 0; bottom: -34%; background: radial-gradient(closest-side, #ced982, transparent); animation-duration: 11s; animation-delay: -4s; }
+.t-now .glow i:nth-child(3) { width: 110%; height: 85%; right: -50%; bottom: -30%; background: radial-gradient(closest-side, #1f8aca, transparent); animation-duration: 9.5s; animation-delay: -2s; }
+.t-now .glow i:nth-child(4) { width: 80%; height: 70%; left: -50%; top: 15%; background: radial-gradient(closest-side, #1f8aca, transparent); opacity: .35; animation-duration: 13s; animation-delay: -7s; }
+@keyframes riBreathe { 0% { transform: translate(0, 6%) scale(.92); opacity: .65; } 100% { transform: translate(4%, -4%) scale(1.1); opacity: 1; } }
+.t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: #5f646a; }
+.t-now .logo { position: absolute; left: 50%; top: 50%; width: 28cqmin; height: auto; overflow: visible; transform: translate(-50%, -50%); }
+/* A thick pen follows the R's centreline, clipped to the real glyph, so the mark draws itself in
+   stroke by stroke (stem, bowl, leg), holds, then erases from where it started, and loops.
+   The glow brightens while the mark is on screen. */
+.t-now .logo .stroke { fill: none; stroke: url(#riGrad); stroke-width: 6.4; stroke-linecap: butt; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: riPen 6s infinite; }
+@keyframes riPen {
+  0%, 8% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.45,0,.2,1); }
+  22% { stroke-dashoffset: 0; }
+  76% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5,0,.3,1); }
+  90%, 100% { stroke-dashoffset: -1; }
+}
+.t-now .glow { animation: riLit 6s ease-in-out infinite; }
+@keyframes riLit { 0%, 6% { opacity: .7; } 26%, 74% { opacity: 1; } 94%, 100% { opacity: .7; } }
+.t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: #9aa0ae; font: var(--text-small); }
+@container (max-width: 200px) { .t-now .role { display: none; } }
+@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow i, .t-now .logo .stroke { animation: none; } .t-now .logo .stroke { stroke-dashoffset: 0; } }
 
 /* Clock: a bare wedge face, no tile. Each hand pours a wedge of colour behind it, then wipes it away on the next lap. */
 /* Clock: a coin. The light clock is on the front, the dark clock on the back, a thick rim between.
@@ -156,7 +182,6 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 @supports (corner-shape: squircle) {
   .tile, .t-open { corner-shape: squircle; border-radius: 44px; }
   .t-contact a { corner-shape: squircle; border-radius: 30px; }
-  .t-now .mark { corner-shape: squircle; border-radius: 34px; }
 }
 
 /* Tablet (portrait, or narrower than 900px): 4 columns, 7 rows, still one screen */
@@ -181,7 +206,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
   .t-weather .wx { width: 40px; height: 40px; align-self: flex-start; }
   .t-weather .temp { font: var(--text-lead); }
   .t-now > .label { left: 14px; top: 14px; font-size: 10px; letter-spacing: .04em; }
-  .t-now .mark { width: 56px; height: 56px; border-radius: 18px; font-size: 32px; }
+  .t-now .corner { display: none; }
 }
 /* Phone */
 @media (max-width: 640px) {
@@ -204,7 +229,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
   .t-weather .wx { width: 28px; height: 28px; }
   .t-weather .temp { font: 500 20px/24px var(--font); }
   .t-now > .label { display: none; }
-  .t-now .mark { width: 44px; height: 44px; border-radius: 14px; font-size: 26px; }
+  .t-now .corner { display: none; }
   .t-contact { padding: 0 10px; gap: 6px; }
   .t-contact a { width: 36px; height: 36px; border-radius: 12px; }
   .t-contact svg { width: 16px; height: 16px; }
