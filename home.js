@@ -20,10 +20,41 @@
     });
   }
 
+
+  // ---- Clock flip on mode switch ----
+  // The stack spreads into layers, turns once round its vertical axis (forward into dark, back into light)
+  // and takes the new colours at the quarter turn, while it is edge-on.
+  var ck = document.querySelector('.t-clock .ck');
+  if (ck) {
+    var isDark = function () { return root.getAttribute('data-theme') === 'dark'; };
+    ck.setAttribute('data-ct', isDark() ? 'dark' : 'light');
+    var DUR = 1600, EASE = [.65, 0, .35, 1];
+    // time at which the eased turn reaches a quarter (cubic-bezier solved numerically)
+    var bez = function (t, a, b) { var u = 1 - t; return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t; };
+    var quarter = (function () { for (var t = 0; t <= 1; t += .001) if (bez(t, EASE[1], EASE[3]) >= .25) return bez(t, EASE[0], EASE[2]); return .5; })();
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var spin = null, swap = 0;
+    new MutationObserver(function () {
+      var want = isDark() ? 'dark' : 'light';
+      if (want === ck.getAttribute('data-ct') && !spin) return;
+      clearTimeout(swap);
+      if (spin) spin.forEach(function (a) { a.cancel(); });
+      spin = null;
+      if (still.matches || !ck.animate) { ck.setAttribute('data-ct', want); return; }
+      var dir = want === 'dark' ? 1 : -1, ease = 'cubic-bezier(' + EASE.join(',') + ')';
+      spin = [
+        ck.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + 360 * dir + 'deg)' }], { duration: DUR, easing: ease }),
+        ck.animate([{ '--gap': '0cqmin' }, { '--gap': '7cqmin', offset: .22 }, { '--gap': '7cqmin', offset: .78 }, { '--gap': '0cqmin' }], { duration: DUR, easing: 'ease-in-out' })
+      ];
+      spin[0].onfinish = function () { spin = null; };
+      swap = setTimeout(function () { ck.setAttribute('data-ct', want); }, DUR * quarter);
+    }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
   // ---- Wedge clock, New York time ----
   // Each hand pours a wedge of colour from 12 behind it (hours widest, then minutes, then seconds).
   // On the next lap it wipes the colour away instead, so a wedge never pops back to empty.
-  var clock = document.querySelector('.t-clock svg');
+  var clock = document.querySelector('.t-clock .ck');
   if (clock) {
     var parts = { h: { r: 86 }, m: { r: 66 }, s: { r: 42 } };
     Object.keys(parts).forEach(function (k) {

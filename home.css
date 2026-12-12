@@ -19,8 +19,8 @@ body.home, body.home .tile, body.home .nav-pill { transition: background-color .
 .home main.dash-main {
   width: calc(100% - 2 * var(--u)); margin-inline: auto;
 }
-:root { --tile2: #f6f6f9; --track: #f4f4f6; --knob: var(--accent); --clock-face: #ececf1; --clock-hour: #1d1d1f; --clock-sec: #f9c4b5; --clock-hand: #6b7386; }
-html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; --clock-face: #1f2025; --clock-hour: #f5f5f7; --clock-sec: #6b2a1b; --clock-hand: #9aa0ae; }
+:root { --tile2: #f6f6f9; --track: #f4f4f6; --knob: var(--accent); }
+html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 
 .dash {
   /* Always exactly the first screen: tiles shrink with the window (her rule). */
@@ -118,8 +118,16 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 .t-now:hover .mark { transform: scale(1.08) rotate(-4deg); }
 
 /* Clock: a bare wedge face, no tile. Each hand pours a wedge of colour behind it, then wipes it away on the next lap. */
-.t-clock { grid-area: k; display: grid; place-items: center; container-type: size; }
-.t-clock svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); overflow: visible; }
+/* Clock: each part is its own layer stacked in 3D. On a mode switch the stack spreads apart,
+   turns a full circle on its vertical axis, and the colours swap while it is edge-on. */
+@property --gap { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.t-clock { grid-area: k; display: grid; place-items: center; container-type: size; perspective: 1400px; }
+.t-clock .ck { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); transform-style: preserve-3d;
+  --clock-face: #ececf1; --clock-edge: #d6d6de; --clock-hour: #1d1d1f; --clock-sec: #f9c4b5; --clock-hand: #6b7386; }
+.t-clock .ck[data-ct="dark"] { --clock-face: #1f2025; --clock-edge: #0e0e11; --clock-hour: #f5f5f7; --clock-sec: #6b2a1b; --clock-hand: #9aa0ae; }
+.t-clock .ly { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(calc(var(--n) * (var(--gap) + .12cqmin))); }
+.t-clock .rim { transform: translateZ(calc(var(--n) * .5cqmin)); }
+.t-clock .edge { fill: var(--clock-edge); }
 .t-clock .face { fill: var(--clock-face); }
 .t-clock .w-h { fill: var(--clock-hour); }
 .t-clock .w-m { fill: var(--accent); }
