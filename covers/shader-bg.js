@@ -46,8 +46,14 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     var U = {}; ['r', 't', 'm', 'c0', 'c1', 'c2', 'c3'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
-    var cols = (cv.dataset.colors || '#0d0f1a,#3b47b8,#f2542d,#8a5cff').split(',');
-    ['c0', 'c1', 'c2', 'c3'].forEach(function (k, i) { var c = hex(cols[i] || cols[0]); gl.uniform3f(U[k], c[0], c[1], c[2]); });
+    function applyColors() {
+      var cols = (cv.dataset.colors || '#0d0f1a,#3b47b8,#f2542d,#8a5cff').split(',');
+      ['c0', 'c1', 'c2', 'c3'].forEach(function (k, i) { var c = hex(cols[i] || cols[0]); gl.uniform3f(U[k], c[0], c[1], c[2]); });
+    }
+    applyColors();
+    // a page can swap palettes (light/dark) by changing data-colors
+    new MutationObserver(function () { applyColors(); if (!raf) { size(); gl.drawArrays(gl.TRIANGLES, 0, 3); } })
+      .observe(cv, { attributes: true, attributeFilter: ['data-colors'] });
 
     var host = cv.closest('.card') || cv.parentNode;
     var mouse = { x: .5, y: .5, z: 0 }, target = { x: .5, y: .5, z: 0 };

@@ -42,6 +42,19 @@
   }
 
 
+
+  // ---- Currently at: shader palette follows the mode (Blue/400 light, Blue/500-600 dark) ----
+  var field = document.querySelector('.t-now .shader-bg');
+  if (field) {
+    var pal = function () {
+      field.setAttribute('data-colors', root.getAttribute('data-theme') === 'dark'
+        ? '#1d72a5,#42bdac,#ced982,#1f8aca'   // Blue/600, Teal/500, Lime/300, Blue/500
+        : '#77bbe4,#42bdac,#ced982,#91d4cb'); // Blue/300, Teal/500, Lime/300, Teal/300
+    };
+    pal();
+    new MutationObserver(pal).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
   // ---- Wedge clock, New York time ----
   // Each hand pours a wedge of colour from 12 behind it (hours widest, then minutes, then seconds).
   // On the next lap it wipes the colour away instead, so a wedge never pops back to empty.

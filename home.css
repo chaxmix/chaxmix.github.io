@@ -114,34 +114,61 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 /* Currently at */
 /* Currently at: a dark tile. The R mark draws itself in, then fills; RealInsight blues and teal
    glow up from the bottom and breathe on slow, out-of-step loops. */
-.t-now { grid-area: c; container-type: size; background: #121316; border-color: #1c1d22; color: #f5f5f7; display: grid; place-items: center; isolation: isolate; }
-.t-now > .label { color: #9aa0ae; z-index: 1; }
-.t-now .glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
-.t-now .glow i { position: absolute; border-radius: 50%; filter: blur(32px); opacity: .7; animation: riBreathe 9s ease-in-out infinite alternate; }
-/* RealInsight primitives: Brand Blue/500, Lime/300, Teal/500 (#42BDAC). Each orb is a radial fade to transparent, then blurred, so they melt together. */
-.t-now .glow i:nth-child(1) { width: 110%; height: 80%; left: -45%; bottom: -38%; background: radial-gradient(closest-side, #42bdac, transparent); animation-duration: 8s; }
-.t-now .glow i:nth-child(2) { width: 100%; height: 60%; left: 0; bottom: -34%; background: radial-gradient(closest-side, #ced982, transparent); animation-duration: 11s; animation-delay: -4s; }
-.t-now .glow i:nth-child(3) { width: 110%; height: 85%; right: -50%; bottom: -30%; background: radial-gradient(closest-side, #1f8aca, transparent); animation-duration: 9.5s; animation-delay: -2s; }
-.t-now .glow i:nth-child(4) { width: 80%; height: 70%; left: -50%; top: 15%; background: radial-gradient(closest-side, #1f8aca, transparent); opacity: .35; animation-duration: 13s; animation-delay: -7s; }
-@keyframes riBreathe { 0% { transform: translate(0, 6%) scale(.92); opacity: .65; } 100% { transform: translate(4%, -4%) scale(1.1); opacity: 1; } }
-.t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: #5f646a; }
+.t-now { grid-area: c; container-type: size; display: grid; place-items: center; isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black); /* keeps the moving orbs inside the rounded corners in Safari */
+  --now-soft: var(--soft); --now-mark: #c5c9ce; --orb: .75; --now-blue: #44a5de; --now-blue-lt: #77bbe4; /* Blue/400 in light mode, Blue/500 in dark */ }
+html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --now-soft: #9aa0ae; --now-mark: #5f646a; --orb: 1; --now-blue: #1f8aca; --now-blue-lt: #44a5de; }
+.t-now > .label { color: var(--now-soft); z-index: 1; }
+/* RealInsight primitives as a mesh: each brand colour brings its neighbouring shades (Teal 300/500/700,
+   Lime 300/400, Blue 300/400/500/600). Two soft layers (a base sweep with deep shades, and lighter highlights) drift
+   against each other inside one elliptical mask, so the field reads as one continuous, shifting colour. */
+.t-now .glow { position: absolute; inset: 0; z-index: -1; opacity: var(--orb); overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 10%, transparent 48%, rgba(0,0,0,.35) 64%, rgba(0,0,0,.8) 82%, #000 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 10%, transparent 48%, rgba(0,0,0,.35) 64%, rgba(0,0,0,.8) 82%, #000 100%);
+  animation: riLit 6s ease-in-out infinite; }
+.t-now .glow::before, .t-now .glow::after { content: ""; position: absolute; inset: -12%; }
+.t-now .glow::before { background:
+    radial-gradient(45% 55% at 0% 60%, #2b6e65, color-mix(in srgb, #2b6e65 60%, transparent) 40%, transparent 100%),
+    radial-gradient(40% 40% at 24% 100%, #91d4cb, color-mix(in srgb, #91d4cb 60%, transparent) 40%, transparent 100%),
+    radial-gradient(45% 60% at 100% 50%, #1d72a5, color-mix(in srgb, #1d72a5 60%, transparent) 40%, transparent 100%),
+    linear-gradient(95deg, #42bdac 0%, #42bdac 12%, #ced982 40%, #9fd0bd 56%, var(--now-blue) 74%, var(--now-blue) 100%);
+  animation: riDriftA 13s ease-in-out infinite alternate; }
+.t-now .glow::after { background:
+    radial-gradient(30% 35% at 46% 100%, #c1cf59, color-mix(in srgb, #c1cf59 50%, transparent) 40%, transparent 100%),
+    radial-gradient(35% 40% at 70% 100%, var(--now-blue-lt), color-mix(in srgb, var(--now-blue-lt) 50%, transparent) 40%, transparent 100%),
+    radial-gradient(30% 40% at 10% 85%, #42bdac, color-mix(in srgb, #42bdac 50%, transparent) 40%, transparent 100%),
+    radial-gradient(30% 35% at 88% 90%, #1f8aca, color-mix(in srgb, #1f8aca 50%, transparent) 40%, transparent 100%);
+  animation: riDriftB 9.5s ease-in-out infinite alternate; animation-delay: -3s; }
+/* Live shader field (covers/shader-bg.js) when WebGL is on; the CSS mesh above is the fallback. */
+.t-now .glow canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
+.t-now .glow canvas.is-live { opacity: 1; }
+.t-now .glow:has(canvas.is-live)::before, .t-now .glow:has(canvas.is-live)::after { display: none; }
+@keyframes riDriftA { from { transform: translateX(-5%) scale(1.02); } to { transform: translateX(5%) scale(1.08); } }
+@keyframes riDriftB { from { transform: translate(7%, 3%) scale(1.05); } to { transform: translate(-7%, -3%) scale(.95); } }
+@keyframes riLit { 0%, 6% { filter: opacity(.7); } 26%, 74% { filter: opacity(1); } 94%, 100% { filter: opacity(.7); } }
+.t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: var(--now-mark); }
+.t-now .logo .blue { stop-color: var(--now-blue); }
 .t-now .logo { position: absolute; left: 50%; top: 50%; width: 28cqmin; height: auto; overflow: visible; transform: translate(-50%, -50%); }
-/* A thick pen follows the R's centreline, clipped to the real glyph, so the mark draws itself in
-   stroke by stroke (stem, bowl, leg), holds, then erases from where it started, and loops.
-   The glow brightens while the mark is on screen. */
-.t-now .logo .stroke { fill: none; stroke: url(#riGrad); stroke-width: 6.4; stroke-linecap: butt; stroke-linejoin: round;
-  stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: riPen 6s infinite; }
-@keyframes riPen {
-  0%, 8% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.45,0,.2,1); }
-  22% { stroke-dashoffset: 0; }
-  76% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5,0,.3,1); }
+/* Two pens follow the R's centreline, clipped to the real glyph: first the stem, top and bowl back to the middle bar,
+   then the leg. They hold, erase in the same order, and loop. */
+.t-now .logo .pen { fill: none; stroke: url(#riGrad); stroke-linecap: butt; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: 6s infinite; }
+.t-now .logo .pen-a { stroke-width: 5.8; animation-name: riPenA; }
+.t-now .logo .pen-b { stroke-width: 5; animation-name: riPenB; }
+@keyframes riPenA {
+  0%, 8% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.45,0,.35,1); }
+  19% { stroke-dashoffset: 0; }
+  76% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.35,1); }
+  86%, 100% { stroke-dashoffset: -1; }
+}
+@keyframes riPenB {
+  0%, 18.5% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.3,0,.25,1); }
+  23% { stroke-dashoffset: 0; }
+  85.5% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.35,1); }
   90%, 100% { stroke-dashoffset: -1; }
 }
-.t-now .glow { animation: riLit 6s ease-in-out infinite; }
-@keyframes riLit { 0%, 6% { opacity: .7; } 26%, 74% { opacity: 1; } 94%, 100% { opacity: .7; } }
-.t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: #9aa0ae; font: var(--text-small); }
+.t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: var(--now-soft); font: var(--text-small); }
 @container (max-width: 200px) { .t-now .role { display: none; } }
-@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow i, .t-now .logo .stroke { animation: none; } .t-now .logo .stroke { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow::before, .t-now .glow::after, .t-now .logo .pen { animation: none; } .t-now .logo .pen { stroke-dashoffset: 0; } }
 
 /* Clock: a bare wedge face, no tile. Each hand pours a wedge of colour behind it, then wipes it away on the next lap. */
 /* Clock: a coin. The light clock is on the front, the dark clock on the back, a thick rim between.
