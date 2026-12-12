@@ -116,8 +116,8 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
    glow up from the bottom and breathe on slow, out-of-step loops. */
 .t-now { grid-area: c; container-type: size; display: grid; place-items: center; isolation: isolate;
   -webkit-mask-image: -webkit-radial-gradient(white, black); /* keeps the moving orbs inside the rounded corners in Safari */
-  --now-soft: var(--soft); --now-mark: #c5c9ce; --orb: .5; }
-html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --now-soft: #9aa0ae; --now-mark: #5f646a; --orb: 1; }
+  --now-soft: var(--soft); --now-mark: #c5c9ce; --orb: .5; --now-blue: #44a5de; /* Blue/400 in light mode, Blue/500 in dark */ }
+html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --now-soft: #9aa0ae; --now-mark: #5f646a; --orb: 1; --now-blue: #1f8aca; }
 .t-now > .label { color: var(--now-soft); z-index: 1; }
 /* RealInsight primitives: Brand Blue/500, Lime/300, Teal/500 (#42BDAC). Each orb is a radial gradient with an eased
    falloff to transparent (no blur filter), so they melt into each other and stay clipped by the tile's corners. */
@@ -126,11 +126,12 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
   background: radial-gradient(closest-side, var(--c), color-mix(in srgb, var(--c) 72%, transparent) 30%, color-mix(in srgb, var(--c) 38%, transparent) 55%, color-mix(in srgb, var(--c) 12%, transparent) 78%, transparent); }
 .t-now .glow i:nth-child(1) { --c: #42bdac; width: 130%; height: 95%; left: -55%; bottom: -45%; animation-duration: 8s; }
 .t-now .glow i:nth-child(2) { --c: #ced982; width: 120%; height: 75%; left: -10%; bottom: -42%; animation-duration: 11s; animation-delay: -4s; }
-.t-now .glow i:nth-child(3) { --c: #1f8aca; width: 130%; height: 100%; right: -60%; bottom: -38%; animation-duration: 9.5s; animation-delay: -2s; }
-.t-now .glow i:nth-child(4) { --c: #1f8aca; width: 100%; height: 85%; left: -60%; top: 5%; opacity: .45; animation-duration: 13s; animation-delay: -7s; }
+.t-now .glow i:nth-child(3) { --c: var(--now-blue); width: 130%; height: 100%; right: -60%; bottom: -38%; animation-duration: 9.5s; animation-delay: -2s; }
+.t-now .glow i:nth-child(4) { --c: var(--now-blue); width: 100%; height: 85%; left: -60%; top: 5%; opacity: .45; animation-duration: 13s; animation-delay: -7s; }
 @keyframes riBreathe { 0% { transform: translate(0, 6%) scale(.92); opacity: .7; } 100% { transform: translate(4%, -4%) scale(1.1); opacity: 1; } }
 @keyframes riLit { 0%, 6% { filter: opacity(.7); } 26%, 74% { filter: opacity(1); } 94%, 100% { filter: opacity(.7); } }
 .t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: var(--now-mark); }
+.t-now .logo .blue { stop-color: var(--now-blue); }
 .t-now .logo { position: absolute; left: 50%; top: 50%; width: 28cqmin; height: auto; overflow: visible; transform: translate(-50%, -50%); }
 /* Two pens follow the R's centreline, clipped to the real glyph: first the stem, top and bowl back to the middle bar,
    then the leg. They hold, erase in the same order, and loop. */
