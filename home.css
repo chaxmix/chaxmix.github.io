@@ -157,19 +157,19 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
 @keyframes riPenA {
   0%, 8% { stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.45,0,.35,1); }
   19% { stroke-dashoffset: 0; }
-  78.5% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.35,1); }
-  89%, 100% { stroke-dashoffset: -1.1; }
+  73% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.35,1); }
+  84%, 100% { stroke-dashoffset: -1.1; }
 }
-/* while the leg is away the bowl closes with a bottom curve mirrored from its top; that rounded closure
-   fades as the leg grows out of it and comes back as the leg pulls in */
+/* before the leg arrives the bowl closes with a bottom curve mirrored from its top; that rounded closure
+   fades as the leg grows out of it (back at the loop start, when nothing is drawn) */
 .t-now .logo .round { animation: riRound 6s infinite; }
-@keyframes riRound { 0%, 19.5% { opacity: 1; } 21.5% { opacity: 0; } 76.5% { opacity: 0; } 78.5%, 100% { opacity: 1; } }
-/* the leg grows down out of the finished bowl, and on the way out pulls back up into it before the bowl erases */
+@keyframes riRound { 0%, 19.5% { opacity: 1; } 21.5%, 99% { opacity: 0; } 100% { opacity: 1; } }
+/* the leg grows down out of the finished bowl; on the way out the bowl erases first, then the leg from its top to its tip */
 @keyframes riPenB {
   0%, 19.5% { stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3,0,.25,1); }
   25% { stroke-dashoffset: 0; }
-  73% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5,0,.6,1); }
-  78.5%, 100% { stroke-dashoffset: 1.1; }
+  84% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3,0,.25,1); }
+  89.5%, 100% { stroke-dashoffset: -1.1; }
 }
 .t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: var(--now-soft); font: var(--text-small); }
 @container (max-width: 200px) { .t-now .role { display: none; } }
