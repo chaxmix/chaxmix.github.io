@@ -34,9 +34,9 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
     "i i i i i i d d d d m m"
     "i i i i i i d d d d s s"
     "i i i i i i w w a a a a"
-    "c c c k k k w w o o o o"
-    "c c c k k k t t o o o o"
-    "c c c k k k t t o o o o";
+    "c c c t t t w w o o o o"
+    "c c c t t t k k o o o o"
+    "c c c t t t k k o o o o";
 }
 .dash > * { min-width: 0; min-height: 0; }
 .tile {
@@ -168,9 +168,9 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
       "i i i i"
       "a a a a"
       "d d m m"
-      "d d k k"
-      "c w k k"
-      "c t t t";
+      "d d t t"
+      "c w t t"
+      "c k k k";
   }
   .t-open { display: none; }
   .t-contact { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; }
