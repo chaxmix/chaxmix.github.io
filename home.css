@@ -118,8 +118,8 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 .t-now > .label { color: #9aa0ae; z-index: 1; }
 .t-now .glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
 .t-now .glow i { position: absolute; border-radius: 50%; filter: blur(32px); opacity: .7; animation: riBreathe 9s ease-in-out infinite alternate; }
-/* RealInsight primitives: Brand Blue/500, Lime/300, Teal/500. Each orb is a radial fade to transparent, then blurred, so they melt together. */
-.t-now .glow i:nth-child(1) { width: 110%; height: 80%; left: -45%; bottom: -38%; background: radial-gradient(closest-side, #4aae9f, transparent); animation-duration: 8s; }
+/* RealInsight primitives: Brand Blue/500, Lime/300, Teal/500 (#42BDAC). Each orb is a radial fade to transparent, then blurred, so they melt together. */
+.t-now .glow i:nth-child(1) { width: 110%; height: 80%; left: -45%; bottom: -38%; background: radial-gradient(closest-side, #42bdac, transparent); animation-duration: 8s; }
 .t-now .glow i:nth-child(2) { width: 100%; height: 60%; left: 0; bottom: -34%; background: radial-gradient(closest-side, #ced982, transparent); animation-duration: 11s; animation-delay: -4s; }
 .t-now .glow i:nth-child(3) { width: 110%; height: 85%; right: -50%; bottom: -30%; background: radial-gradient(closest-side, #1f8aca, transparent); animation-duration: 9.5s; animation-delay: -2s; }
 .t-now .glow i:nth-child(4) { width: 80%; height: 70%; left: -50%; top: 15%; background: radial-gradient(closest-side, #1f8aca, transparent); opacity: .35; animation-duration: 13s; animation-delay: -7s; }
