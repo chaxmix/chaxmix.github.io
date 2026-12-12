@@ -117,12 +117,13 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 .t-now { grid-area: c; container-type: size; background: #121316; border-color: #1c1d22; color: #f5f5f7; display: grid; place-items: center; isolation: isolate; }
 .t-now > .label { color: #9aa0ae; z-index: 1; }
 .t-now .glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
-.t-now .glow i { position: absolute; border-radius: 50%; filter: blur(28px); opacity: .55; animation: riBreathe 9s ease-in-out infinite alternate; }
-.t-now .glow i:nth-child(1) { width: 75%; height: 55%; left: -25%; bottom: -22%; background: #1d72a5; animation-duration: 8s; }
-.t-now .glow i:nth-child(2) { width: 70%; height: 45%; left: 20%; bottom: -28%; background: #0e9aa7; animation-duration: 11s; animation-delay: -4s; }
-.t-now .glow i:nth-child(3) { width: 70%; height: 55%; right: -28%; bottom: -18%; background: #44a5de; animation-duration: 9.5s; animation-delay: -2s; }
-.t-now .glow i:nth-child(4) { width: 45%; height: 40%; left: -20%; top: 30%; background: #1f8aca; opacity: .3; animation-duration: 13s; animation-delay: -7s; }
-@keyframes riBreathe { 0% { transform: translate(0, 6%) scale(.9); opacity: .32; } 100% { transform: translate(4%, -4%) scale(1.12); opacity: .62; } }
+.t-now .glow i { position: absolute; border-radius: 50%; filter: blur(32px); opacity: .7; animation: riBreathe 9s ease-in-out infinite alternate; }
+/* RealInsight primitives: Brand Blue/500, Lime/300, Teal/500. Each orb is a radial fade to transparent, then blurred, so they melt together. */
+.t-now .glow i:nth-child(1) { width: 110%; height: 80%; left: -45%; bottom: -38%; background: radial-gradient(closest-side, #4aae9f, transparent); animation-duration: 8s; }
+.t-now .glow i:nth-child(2) { width: 100%; height: 60%; left: 0; bottom: -34%; background: radial-gradient(closest-side, #ced982, transparent); animation-duration: 11s; animation-delay: -4s; }
+.t-now .glow i:nth-child(3) { width: 110%; height: 85%; right: -50%; bottom: -30%; background: radial-gradient(closest-side, #1f8aca, transparent); animation-duration: 9.5s; animation-delay: -2s; }
+.t-now .glow i:nth-child(4) { width: 80%; height: 70%; left: -50%; top: 15%; background: radial-gradient(closest-side, #1f8aca, transparent); opacity: .35; animation-duration: 13s; animation-delay: -7s; }
+@keyframes riBreathe { 0% { transform: translate(0, 6%) scale(.92); opacity: .65; } 100% { transform: translate(4%, -4%) scale(1.1); opacity: 1; } }
 .t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: #5f646a; }
 .t-now .logo { position: absolute; left: 50%; top: 50%; width: 28cqmin; height: auto; overflow: visible; transform: translate(-50%, -50%); }
 /* A thick pen follows the R's centreline, clipped to the real glyph, so the mark draws itself in
@@ -137,7 +138,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
   90%, 100% { stroke-dashoffset: -1; }
 }
 .t-now .glow { animation: riLit 6s ease-in-out infinite; }
-@keyframes riLit { 0%, 6% { opacity: .55; } 26%, 74% { opacity: 1; } 94%, 100% { opacity: .55; } }
+@keyframes riLit { 0%, 6% { opacity: .7; } 26%, 74% { opacity: 1; } 94%, 100% { opacity: .7; } }
 .t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: #9aa0ae; font: var(--text-small); }
 @container (max-width: 200px) { .t-now .role { display: none; } }
 @media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow i, .t-now .logo .stroke { animation: none; } .t-now .logo .stroke { stroke-dashoffset: 0; } }
