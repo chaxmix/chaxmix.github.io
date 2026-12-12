@@ -116,19 +116,20 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
    glow up from the bottom and breathe on slow, out-of-step loops. */
 .t-now { grid-area: c; container-type: size; display: grid; place-items: center; isolation: isolate;
   -webkit-mask-image: -webkit-radial-gradient(white, black); /* keeps the moving orbs inside the rounded corners in Safari */
-  --now-soft: var(--soft); --now-mark: #c5c9ce; --orb: .5; --now-blue: #44a5de; /* Blue/400 in light mode, Blue/500 in dark */ }
+  --now-soft: var(--soft); --now-mark: #c5c9ce; --orb: .7; --now-blue: #44a5de; /* Blue/400 in light mode, Blue/500 in dark */ }
 html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --now-soft: #9aa0ae; --now-mark: #5f646a; --orb: 1; --now-blue: #1f8aca; }
 .t-now > .label { color: var(--now-soft); z-index: 1; }
-/* RealInsight primitives: Brand Blue/500, Lime/300, Teal/500 (#42BDAC). Each orb is a radial gradient with an eased
-   falloff to transparent (no blur filter), so they melt into each other and stay clipped by the tile's corners. */
-.t-now .glow { position: absolute; inset: 0; z-index: -1; opacity: var(--orb); animation: riLit 6s ease-in-out infinite; }
-.t-now .glow i { position: absolute; border-radius: 50%; animation: riBreathe 9s ease-in-out infinite alternate;
-  background: radial-gradient(closest-side, var(--c), color-mix(in srgb, var(--c) 72%, transparent) 30%, color-mix(in srgb, var(--c) 38%, transparent) 55%, color-mix(in srgb, var(--c) 12%, transparent) 78%, transparent); }
-.t-now .glow i:nth-child(1) { --c: #42bdac; width: 130%; height: 95%; left: -55%; bottom: -45%; animation-duration: 8s; }
-.t-now .glow i:nth-child(2) { --c: #ced982; width: 120%; height: 75%; left: -10%; bottom: -42%; animation-duration: 11s; animation-delay: -4s; }
-.t-now .glow i:nth-child(3) { --c: var(--now-blue); width: 130%; height: 100%; right: -60%; bottom: -38%; animation-duration: 9.5s; animation-delay: -2s; }
-.t-now .glow i:nth-child(4) { --c: var(--now-blue); width: 100%; height: 85%; left: -60%; top: 5%; opacity: .45; animation-duration: 13s; animation-delay: -7s; }
-@keyframes riBreathe { 0% { transform: translate(0, 6%) scale(.92); opacity: .7; } 100% { transform: translate(4%, -4%) scale(1.1); opacity: 1; } }
+/* RealInsight primitives: Teal/500, Lime/300, Blue (400 light / 500 dark). One continuous colour field, not separate
+   orbs: a sweeping gradient (teal at left, lime along the bottom, blue at right) shown only near the tile's lower edges
+   through a soft elliptical mask. It drifts sideways and breathes on slow, out-of-step loops. */
+.t-now .glow { position: absolute; inset: -8%; z-index: -1; opacity: var(--orb);
+  background: linear-gradient(95deg, #42bdac 0%, #42bdac 10%, #ced982 38%, #7fc6c0 55%, var(--now-blue) 72%, var(--now-blue) 100%);
+  background-size: 130% 100%; background-position: 30% 0;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 10%, transparent 50%, rgba(0,0,0,.3) 66%, rgba(0,0,0,.78) 84%, #000 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 10%, transparent 50%, rgba(0,0,0,.3) 66%, rgba(0,0,0,.78) 84%, #000 100%);
+  animation: riDrift 14s ease-in-out infinite alternate, riSwell 9s ease-in-out infinite alternate, riLit 6s ease-in-out infinite; }
+@keyframes riDrift { from { background-position: 10% 0; } to { background-position: 90% 0; } }
+@keyframes riSwell { from { transform: scale(1) translateY(2%); } to { transform: scale(1.06) translateY(-1.5%); } }
 @keyframes riLit { 0%, 6% { filter: opacity(.7); } 26%, 74% { filter: opacity(1); } 94%, 100% { filter: opacity(.7); } }
 .t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: var(--now-mark); }
 .t-now .logo .blue { stop-color: var(--now-blue); }
@@ -152,7 +153,7 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
 }
 .t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: var(--now-soft); font: var(--text-small); }
 @container (max-width: 200px) { .t-now .role { display: none; } }
-@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow i, .t-now .logo .pen { animation: none; } .t-now .logo .pen { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .logo .pen { animation: none; } .t-now .logo .pen { stroke-dashoffset: 0; } }
 
 /* Clock: a bare wedge face, no tile. Each hand pours a wedge of colour behind it, then wipes it away on the next lap. */
 /* Clock: a coin. The light clock is on the front, the dark clock on the back, a thick rim between.
