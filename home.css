@@ -124,7 +124,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 .t-clock { grid-area: k; display: grid; place-items: center; container-type: size; perspective: 1400px; }
 .t-clock .ck { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); transform-style: preserve-3d; transform: rotateY(0deg); }
 .t-clock .ck.dark { transform: rotateY(180deg); }
-.t-clock .ck.anim { transition: transform 1.2s cubic-bezier(.65,0,.35,1); }
+.t-clock .ck.anim { transition: transform .9s cubic-bezier(.22,1,.36,1); }
 .t-clock .side { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(2cqmin); }
 .t-clock .back { transform: rotateY(180deg) translateZ(2cqmin); }
 .t-clock svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }

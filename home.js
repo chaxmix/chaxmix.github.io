@@ -36,7 +36,8 @@
       ck.classList.toggle('dark', isDark());
       if (still.matches || !ck.animate) return;
       if (spread) spread.cancel();
-      spread = ck.animate([{ '--gap': '0cqmin' }, { '--gap': '6cqmin', offset: .5 }, { '--gap': '0cqmin' }], { duration: 1200, easing: 'ease-in-out' });
+      // the turn uses the toggle's soft-close ease, so it is edge-on early: spread fastest there
+      spread = ck.animate([{ '--gap': '0cqmin' }, { '--gap': '6cqmin', offset: .14, easing: 'ease-in-out' }, { '--gap': '0cqmin', easing: 'ease-out' }], { duration: 900 });
     }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
