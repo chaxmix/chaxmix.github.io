@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css?v=202612112300">
   <link rel="stylesheet" href="sketch.css?v=202612082110">
   <link rel="stylesheet" href="chat.css?v=202612112300">
-  <link rel="stylesheet" href="home.css?v=202612112345">
+  <link rel="stylesheet" href="home.css?v=202612121450">
   <link rel="stylesheet" href="covers/ds-motion.css?v=202612092340">
   <link rel="icon" href="favicon.svg?v=20261209" type="image/svg+xml">
 </head>
@@ -74,21 +74,15 @@
 
     <div class="t-clock">
       <svg role="img" aria-label="New York time" viewBox="0 0 200 200">
-        <defs>
-          <pattern id="dial-slats" width="3.2" height="200" patternUnits="userSpaceOnUse"><rect width="1.5" height="200" class="slat"/></pattern>
-          <clipPath id="dial-face"><circle cx="100" cy="100" r="95"/></clipPath>
-          <mask id="dial-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><rect x="100" y="91" width="76" height="18" rx="9" fill="#000"/><rect x="182.5" y="94.5" width="11" height="11" rx="5.5" fill="#000"/></mask>
-        </defs>
-        <circle class="rim" cx="100" cy="100" r="100"/>
-        <circle class="face" cx="100" cy="100" r="95"/>
-        <rect class="cut" x="100" y="91" width="76" height="18" rx="9"/><rect class="cut" x="182.5" y="94.5" width="11" height="11" rx="5.5"/>
-        <g clip-path="url(#dial-face)">
-          <g class="dials"></g>
-          <circle class="edge" cx="100" cy="100" r="42"/>
-          <circle class="edge" cx="100" cy="100" r="82"/>
-          <rect width="200" height="200" fill="url(#dial-slats)" mask="url(#dial-cut)" opacity=".9"/>
-        </g>
-        <rect class="cut-line" x="100" y="91" width="76" height="18" rx="9"/><rect class="cut-line" x="182.5" y="94.5" width="11" height="11" rx="5.5"/>
+        <circle class="face" cx="100" cy="100" r="100"/>
+        <path class="w-h" d="M100 100"/>
+        <path class="w-m" d="M100 100"/>
+        <path class="w-s" d="M100 100"/>
+        <g class="hand hand-h"><rect x="96.6" y="44" width="6.8" height="64" rx="3.4"/></g>
+        <g class="hand hand-m"><rect x="97.6" y="22" width="4.8" height="86" rx="2.4"/></g>
+        <g class="hand hand-s sec"><rect x="99" y="14" width="2" height="98" rx="1"/></g>
+        <circle class="pin" cx="100" cy="100" r="5.5"/>
+        <circle class="pin-dot" cx="100" cy="100" r="3.4"/>
       </svg>
     </div>
 
@@ -153,7 +147,7 @@
 <script src="chat.js?v=202612112300"></script>
 <script src="site.js?v=202612112300"></script>
 <script src="sketch.js?v=202612060320"></script>
-<script src="home.js?v=202612112355"></script>
+<script src="home.js?v=202612121450"></script>
 <script src="glass.js?v=202611252315"></script>
 </body>
 </html>

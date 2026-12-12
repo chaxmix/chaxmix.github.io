@@ -20,52 +20,38 @@
     });
   }
 
-  // ---- Dial clock, New York time ----
-  // Inside out: hour tens (blank or 1), hours, a blank colon ring, minute tens, minutes, then AM/PM
-  // in its own small cutout. Each dial carries one run of symbols, spaced so neighbours stay out of
-  // the cutout, and only turns forward (back to 0 = a lap through its empty stretch).
+  // ---- Wedge clock, New York time ----
+  // Each hand pours a wedge of colour from 12 behind it (hours widest, then minutes, then seconds).
+  // On the next lap it wipes the colour away instead, so a wedge never pops back to empty.
   var clock = document.querySelector('.t-clock svg');
   if (clock) {
-    var NS = 'http://www.w3.org/2000/svg', D = '0123456789'.split('');
-    var dials = [
-      { set: [' ', '1'], r: 11, edge: 19, fs: 15, clear: 16 },
-      { set: D, r: 27.5, edge: 36, fs: 15, clear: 16 },
-      { set: '012345'.split(''), r: 50.5, edge: 59, fs: 15, clear: 22 },
-      { set: D, r: 67.5, edge: 76, fs: 15, clear: 22 },
-      { set: ['AM', 'PM'], r: 88, fs: 6, clear: 14 }
-    ];
-    var host = clock.querySelector('.dials');
-    dials.forEach(function (d) {
-      d.step = Math.asin(Math.min(1, d.clear / d.r)) * 180 / Math.PI;
-      d.lap = 0; d.k = -1;
-      if (d.edge) {
-        var c = document.createElementNS(NS, 'circle');
-        c.setAttribute('class', 'edge'); c.setAttribute('cx', 100); c.setAttribute('cy', 100); c.setAttribute('r', d.edge);
-        host.appendChild(c);
-      }
-      d.g = document.createElementNS(NS, 'g'); d.g.setAttribute('class', 'ring');
-      d.set.forEach(function (ch, j) {
-        var t = document.createElementNS(NS, 'text');
-        t.setAttribute('x', 100 + d.r); t.setAttribute('y', 100); t.setAttribute('font-size', d.fs);
-        t.setAttribute('transform', 'rotate(' + j * d.step + ' 100 100)');
-        t.textContent = ch;
-        d.g.appendChild(t);
-      });
-      host.appendChild(d.g);
+    var parts = { h: { r: 86 }, m: { r: 66 }, s: { r: 42 } };
+    Object.keys(parts).forEach(function (k) {
+      parts[k].hand = clock.querySelector('.hand-' + k);
+      parts[k].wedge = clock.querySelector('.w-' + k);
+      parts[k].lap = 0; parts[k].last = null;
     });
-    var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: 'numeric', hour12: false, timeZone: 'America/New_York' });
+    var pt = function (r, a) { var t = a * Math.PI / 180; return (100 + r * Math.sin(t)).toFixed(2) + ' ' + (100 - r * Math.cos(t)).toFixed(2); };
+    var arc = function (r, a0, a1) {
+      var s = a1 - a0;
+      if (s <= 0.01) return 'M100 100';
+      if (s >= 359.99) return 'M100 ' + (100 - r) + ' A' + r + ' ' + r + ' 0 1 1 99.99 ' + (100 - r) + ' Z';
+      return 'M100 100 L' + pt(r, a0) + ' A' + r + ' ' + r + ' 0 ' + (s > 180 ? 1 : 0) + ' 1 ' + pt(r, a1) + ' Z';
+    };
+    var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false, timeZone: 'America/New_York' });
     var say = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
     var tick = function () {
       var now = new Date(), p = {};
       fmt.formatToParts(now).forEach(function (x) { p[x.type] = +x.value; });
-      var H = p.hour % 24, h = H % 12 || 12, mm = ('0' + p.minute).slice(-2);
-      var want = [h >= 10 ? '1' : ' ', String(h % 10), mm[0], mm[1], H < 12 ? 'AM' : 'PM'];
-      dials.forEach(function (d, i) {
-        var k = d.set.indexOf(want[i]);
-        if (k === d.k) return;
-        if (d.k >= 0 && k < d.k) d.lap++;
-        d.k = k;
-        d.g.style.transform = 'rotate(' + -(d.lap * 360 + k * d.step) + 'deg)';
+      var H = p.hour % 24, M = p.minute, S = p.second;
+      var ang = { h: (H % 12) * 30 + M * 0.5, m: M * 6 + S * 0.1, s: S * 6 };
+      Object.keys(parts).forEach(function (k) {
+        var o = parts[k], a = ang[k];
+        // hands only ever turn forward: add a lap when the angle wraps past 12
+        if (o.last !== null && a + o.lap * 360 < o.last - 1) o.lap++;
+        o.last = a + o.lap * 360;
+        o.hand.style.transform = 'rotate(' + o.last + 'deg)';
+        o.wedge.setAttribute('d', o.lap % 2 === 0 ? arc(o.r, 0, a) : arc(o.r, a, 360));
       });
       clock.setAttribute('aria-label', 'New York time, ' + say.format(now));
     };
