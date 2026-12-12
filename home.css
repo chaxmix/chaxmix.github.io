@@ -125,14 +125,22 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 @keyframes riBreathe { 0% { transform: translate(0, 6%) scale(.9); opacity: .32; } 100% { transform: translate(4%, -4%) scale(1.12); opacity: .62; } }
 .t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: #5f646a; }
 .t-now .logo { position: absolute; left: 50%; top: 50%; width: 28cqmin; height: auto; overflow: visible; transform: translate(-50%, -50%); }
-.t-now .logo .fill { fill: url(#riGrad); opacity: 0; transition: opacity .6s ease .9s; }
-.t-now .logo .line { fill: none; stroke: url(#riGrad); stroke-width: .45; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1), opacity .6s ease 1s; }
-.t-now.drawn .logo .fill { opacity: 1; }
-.t-now.drawn .logo .line { stroke-dashoffset: 0; opacity: 0; }
-.t-now.reset .logo .fill, .t-now.reset .logo .line { transition: none; }
+/* A thick pen follows the R's centreline, clipped to the real glyph, so the mark draws itself in
+   stroke by stroke (stem, bowl, leg), holds, then erases from where it started, and loops.
+   The glow brightens while the mark is on screen. */
+.t-now .logo .stroke { fill: none; stroke: url(#riGrad); stroke-width: 6.4; stroke-linecap: butt; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: riPen 6s infinite; }
+@keyframes riPen {
+  0%, 8% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.45,0,.2,1); }
+  22% { stroke-dashoffset: 0; }
+  76% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5,0,.3,1); }
+  90%, 100% { stroke-dashoffset: -1; }
+}
+.t-now .glow { animation: riLit 6s ease-in-out infinite; }
+@keyframes riLit { 0%, 6% { opacity: .55; } 26%, 74% { opacity: 1; } 94%, 100% { opacity: .55; } }
 .t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: #9aa0ae; font: var(--text-small); }
 @container (max-width: 200px) { .t-now .role { display: none; } }
-@media (prefers-reduced-motion: reduce) { .t-now .glow i { animation: none; } .t-now .logo .fill, .t-now .logo .line { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow i, .t-now .logo .stroke { animation: none; } .t-now .logo .stroke { stroke-dashoffset: 0; } }
 
 /* Clock: a bare wedge face, no tile. Each hand pours a wedge of colour behind it, then wipes it away on the next lap. */
 /* Clock: a coin. The light clock is on the front, the dark clock on the back, a thick rim between.
