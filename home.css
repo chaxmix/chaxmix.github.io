@@ -147,168 +147,17 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
 @keyframes riDriftB { from { transform: translate(7%, 3%) scale(1.05); } to { transform: translate(-7%, -3%) scale(.95); } }
 @keyframes riLit { 0%, 6% { filter: opacity(.7); } 26%, 74% { filter: opacity(1); } 94%, 100% { filter: opacity(.7); } }
 .t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: var(--now-mark); }
-.t-now .logo .blue { stop-color: var(--now-blue); }
-.t-now .logo { position: absolute; left: 50%; top: 50%; width: 28cqmin; height: auto; overflow: visible; transform: translate(-50%, -50%); }
-/* One continuous pen path follows the R like a hand would write it: up the stem, over the top, round the bowl,
-   then a short step back up the leg line (filling the stub of the middle bar) and out down the leg, without doubling back. It is drawn three times with the same timing, each copy clipped
-   to one part (bowl, leg, and the rounded bowl closure), so the R draws and erases as one fluid stroke. */
-.t-now .logo .pen { fill: none; stroke: url(#riGrad); stroke-linecap: butt; stroke-linejoin: miter; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; /* gap longer than the path, and resting offsets past both ends, so no hairline is left at either end */ animation: riPen 6s linear infinite; }
-.t-now .logo .pen-a { stroke-width: 5.8; }
-.t-now .logo .pen-b { stroke-width: 5.8; animation: riLeg 6s linear infinite; }
-.t-now .logo .pen-r { stroke-width: 5.8; animation: riBar 6s linear infinite; }
-/* The R is traced like a hand writes it: up the stem, across the top, round the bowl and in along the middle bar
-   to the stem; then from the stem back out along the bar (pen-r, the flat part, cut upright as it moves right) and on
-   down the leg (pen-b, cut straight across the leg). One eased progress drives all three pens (keyframes
-   generated). Erasing follows the same route. */
-@keyframes riLeg {
-  0% { stroke-dashoffset: 1.1; }
-  18.2% { stroke-dashoffset: 1.1; }
-  18.483% { stroke-dashoffset: 0.9991; }
-  18.767% { stroke-dashoffset: 0.8943; }
-  19.05% { stroke-dashoffset: 0.7976; }
-  19.333% { stroke-dashoffset: 0.7085; }
-  19.617% { stroke-dashoffset: 0.6266; }
-  19.9% { stroke-dashoffset: 0.551; }
-  20.183% { stroke-dashoffset: 0.482; }
-  20.467% { stroke-dashoffset: 0.4187; }
-  20.75% { stroke-dashoffset: 0.3611; }
-  21.033% { stroke-dashoffset: 0.3087; }
-  21.317% { stroke-dashoffset: 0.2615; }
-  21.6% { stroke-dashoffset: 0.2189; }
-  21.883% { stroke-dashoffset: 0.1808; }
-  22.167% { stroke-dashoffset: 0.1469; }
-  22.45% { stroke-dashoffset: 0.1169; }
-  22.733% { stroke-dashoffset: 0.0909; }
-  23.017% { stroke-dashoffset: 0.0685; }
-  23.3% { stroke-dashoffset: 0.0495; }
-  23.583% { stroke-dashoffset: 0.0338; }
-  23.867% { stroke-dashoffset: 0.0213; }
-  24.15% { stroke-dashoffset: 0.0118; }
-  24.433% { stroke-dashoffset: 0.0052; }
-  24.717% { stroke-dashoffset: 0.0013; }
-  25% { stroke-dashoffset: 0; }
-  83.2% { stroke-dashoffset: 0; }
-  83.483% { stroke-dashoffset: -0.0009; }
-  83.767% { stroke-dashoffset: -0.1057; }
-  84.05% { stroke-dashoffset: -0.2024; }
-  84.333% { stroke-dashoffset: -0.2915; }
-  84.617% { stroke-dashoffset: -0.3734; }
-  84.9% { stroke-dashoffset: -0.449; }
-  85.183% { stroke-dashoffset: -0.518; }
-  85.467% { stroke-dashoffset: -0.5813; }
-  85.75% { stroke-dashoffset: -0.6389; }
-  86.033% { stroke-dashoffset: -0.6913; }
-  86.317% { stroke-dashoffset: -0.7385; }
-  86.6% { stroke-dashoffset: -0.7811; }
-  86.883% { stroke-dashoffset: -0.8192; }
-  87.167% { stroke-dashoffset: -0.8531; }
-  87.45% { stroke-dashoffset: -0.8831; }
-  87.733% { stroke-dashoffset: -0.9091; }
-  88.017% { stroke-dashoffset: -0.9315; }
-  88.3% { stroke-dashoffset: -0.9505; }
-  88.583% { stroke-dashoffset: -0.9662; }
-  88.867% { stroke-dashoffset: -0.9787; }
-  89.15% { stroke-dashoffset: -0.9882; }
-  89.433% { stroke-dashoffset: -0.9948; }
-  89.717% { stroke-dashoffset: -0.9987; }
-  90% { stroke-dashoffset: -1; }
-  100% { stroke-dashoffset: -1.1; }
-}
-@keyframes riBar {
-  0% { stroke-dashoffset: 1.1; }
-  16.783% { stroke-dashoffset: 1.1; }
-  17.067% { stroke-dashoffset: 0.9094; }
-  17.35% { stroke-dashoffset: 0.7006; }
-  17.633% { stroke-dashoffset: 0.5053; }
-  17.917% { stroke-dashoffset: 0.3237; }
-  18.2% { stroke-dashoffset: 0.1549; }
-  18.483% { stroke-dashoffset: 0; }
-  81.783% { stroke-dashoffset: 0; }
-  82.067% { stroke-dashoffset: -0.0906; }
-  82.35% { stroke-dashoffset: -0.2994; }
-  82.633% { stroke-dashoffset: -0.4947; }
-  82.917% { stroke-dashoffset: -0.6763; }
-  83.2% { stroke-dashoffset: -0.8451; }
-  83.483% { stroke-dashoffset: -1.1; }
-  100% { stroke-dashoffset: -1.1; }
-}
-@keyframes riPen {
-  0% { stroke-dashoffset: 1.1; }
-  8% { stroke-dashoffset: 1.1; }
-  8.283% { stroke-dashoffset: 0.9993; }
-  8.567% { stroke-dashoffset: 0.9973; }
-  8.85% { stroke-dashoffset: 0.9937; }
-  9.133% { stroke-dashoffset: 0.9885; }
-  9.417% { stroke-dashoffset: 0.9817; }
-  9.7% { stroke-dashoffset: 0.973; }
-  9.983% { stroke-dashoffset: 0.9623; }
-  10.267% { stroke-dashoffset: 0.9494; }
-  10.55% { stroke-dashoffset: 0.9344; }
-  10.833% { stroke-dashoffset: 0.9168; }
-  11.117% { stroke-dashoffset: 0.8966; }
-  11.4% { stroke-dashoffset: 0.8737; }
-  11.683% { stroke-dashoffset: 0.8478; }
-  11.967% { stroke-dashoffset: 0.8188; }
-  12.25% { stroke-dashoffset: 0.7865; }
-  12.533% { stroke-dashoffset: 0.751; }
-  12.817% { stroke-dashoffset: 0.7121; }
-  13.1% { stroke-dashoffset: 0.6699; }
-  13.383% { stroke-dashoffset: 0.6246; }
-  13.667% { stroke-dashoffset: 0.5765; }
-  13.95% { stroke-dashoffset: 0.5261; }
-  14.233% { stroke-dashoffset: 0.4737; }
-  14.517% { stroke-dashoffset: 0.4203; }
-  14.8% { stroke-dashoffset: 0.3663; }
-  15.083% { stroke-dashoffset: 0.3126; }
-  15.367% { stroke-dashoffset: 0.2597; }
-  15.65% { stroke-dashoffset: 0.2083; }
-  15.933% { stroke-dashoffset: 0.1587; }
-  16.217% { stroke-dashoffset: 0.1112; }
-  16.5% { stroke-dashoffset: 0.0663; }
-  16.783% { stroke-dashoffset: 0.0237; }
-  17.067% { stroke-dashoffset: 0; }
-  73% { stroke-dashoffset: 0; }
-  73.283% { stroke-dashoffset: -0.0007; }
-  73.567% { stroke-dashoffset: -0.0027; }
-  73.85% { stroke-dashoffset: -0.0063; }
-  74.133% { stroke-dashoffset: -0.0115; }
-  74.417% { stroke-dashoffset: -0.0183; }
-  74.7% { stroke-dashoffset: -0.027; }
-  74.983% { stroke-dashoffset: -0.0377; }
-  75.267% { stroke-dashoffset: -0.0506; }
-  75.55% { stroke-dashoffset: -0.0656; }
-  75.833% { stroke-dashoffset: -0.0832; }
-  76.117% { stroke-dashoffset: -0.1034; }
-  76.4% { stroke-dashoffset: -0.1263; }
-  76.683% { stroke-dashoffset: -0.1522; }
-  76.967% { stroke-dashoffset: -0.1812; }
-  77.25% { stroke-dashoffset: -0.2135; }
-  77.533% { stroke-dashoffset: -0.249; }
-  77.817% { stroke-dashoffset: -0.2879; }
-  78.1% { stroke-dashoffset: -0.3301; }
-  78.383% { stroke-dashoffset: -0.3754; }
-  78.667% { stroke-dashoffset: -0.4235; }
-  78.95% { stroke-dashoffset: -0.4739; }
-  79.233% { stroke-dashoffset: -0.5263; }
-  79.517% { stroke-dashoffset: -0.5797; }
-  79.8% { stroke-dashoffset: -0.6337; }
-  80.083% { stroke-dashoffset: -0.6874; }
-  80.367% { stroke-dashoffset: -0.7403; }
-  80.65% { stroke-dashoffset: -0.7917; }
-  80.933% { stroke-dashoffset: -0.8413; }
-  81.217% { stroke-dashoffset: -0.8888; }
-  81.5% { stroke-dashoffset: -0.9337; }
-  81.783% { stroke-dashoffset: -0.9763; }
-  82.067% { stroke-dashoffset: -1.1; }
-  100% { stroke-dashoffset: -1.1; }
-}
-/* before the leg arrives the bowl closes with a bottom curve mirrored from its top; that closure fades as the pen
-   turns into the leg (18.6-19.8%) and stays off until the loop restarts with nothing drawn */
-.t-now .logo .round { animation: riRound 6s infinite; }
-@keyframes riRound { 0%, 18.6% { opacity: 1; } 19.8%, 99% { opacity: 0; } 100% { opacity: 1; } }
+.t-now .glass, .t-now .glass-rim { position: absolute; left: 50%; top: 50%; width: 28cqmin; aspect-ratio: 18 / 20; transform: translate(-50%, -50%); }
+/* The R is a pane of glass: inside its shape a second, richer run of the shader shows through (the field
+   behind it, bent and brightened), and the svg on top adds the glass itself: a sheen from the top left,
+   a bright rim, and a little shade toward the bottom right. The shaders do all the moving. */
+.t-now .glass { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 8 18 20'%3E%3Cpath d='M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 8 18 20'%3E%3Cpath d='M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; filter: saturate(1.15); }
+.t-now .glass canvas { position: absolute; inset: -20%; width: 140%; height: 140%; }
+.t-now .glass-rim { overflow: visible; pointer-events: none; }
+html[data-theme="dark"] .t-now .glass { filter: saturate(1.1) brightness(.95); }
 .t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: var(--now-soft); font: var(--text-small); }
 @container (max-width: 200px) { .t-now .role { display: none; } }
-@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow::before, .t-now .glow::after, .t-now .logo .pen, .t-now .logo .round { animation: none; } .t-now .logo .round { opacity: 0; } .t-now .logo .pen { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow::before, .t-now .glow::after { animation: none; } }
 
 /* Clock: a bare wedge face, no tile. Each hand pours a wedge of colour behind it, then wipes it away on the next lap. */
 /* Clock: a coin. The light clock is on the front, the dark clock on the back, a thick rim between.

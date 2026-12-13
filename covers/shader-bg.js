@@ -55,7 +55,7 @@
     new MutationObserver(function () { applyColors(); if (!raf) { size(); gl.drawArrays(gl.TRIANGLES, 0, 3); } })
       .observe(cv, { attributes: true, attributeFilter: ['data-colors'] });
 
-    var host = cv.closest('.card') || cv.parentNode;
+    var host = cv.closest('.card') || cv.closest('.tile') || cv.parentNode;
     var mouse = { x: .5, y: .5, z: 0 }, target = { x: .5, y: .5, z: 0 };
     host.addEventListener('pointermove', function (e) {
       var rc = cv.getBoundingClientRect();
