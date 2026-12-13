@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css?v=202612112300">
   <link rel="stylesheet" href="sketch.css?v=202612082110">
   <link rel="stylesheet" href="chat.css?v=202612112300">
-  <link rel="stylesheet" href="home.css?v=202612131903">
+  <link rel="stylesheet" href="home.css?v=202612131906">
   <link rel="stylesheet" href="covers/ds-motion.css?v=202612092340">
   <link rel="icon" href="favicon.svg?v=20261209" type="image/svg+xml">
 </head>
@@ -75,13 +75,16 @@
       <span class="glass-edge" aria-hidden="true"><canvas class="shader-bg" data-colors="#77bbe4,#42bdac,#ced982,#91d4cb"></canvas></span>
       <svg class="glass-rim" viewBox="9 8 18 20" aria-hidden="true">
         <defs>
+          <filter id="riSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".35"/></filter>
           <clipPath id="riG"><path d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z"/></clipPath>
           <linearGradient id="riSpec" gradientUnits="userSpaceOnUse" x1="10" y1="9" x2="26" y2="27"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#fff" stop-opacity=".15"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+          <linearGradient id="riShade" gradientUnits="userSpaceOnUse" x1="10" y1="9" x2="26" y2="27"><stop offset=".35" stop-color="#10283c" stop-opacity="0"/><stop offset="1" stop-color="#10283c" stop-opacity="1"/></linearGradient>
         </defs>
         <g clip-path="url(#riG)">
           <path class="body" d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z"/>
           <path class="line" d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z"/>
-          <path d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z" fill="none" stroke="url(#riSpec)" stroke-width=".45"/>
+          <path class="shade" d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z" fill="none" stroke="url(#riShade)" stroke-width="1.6" filter="url(#riSoft)"/>
+          <path d="M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z" fill="none" stroke="url(#riSpec)" stroke-width="1.1" filter="url(#riSoft)"/>
         </g>
       </svg>
       <span class="role"><span>Product Designer</span><span>RealInsight</span></span>
@@ -180,7 +183,7 @@
 <script src="chat.js?v=202612112300"></script>
 <script src="site.js?v=202612112300"></script>
 <script src="sketch.js?v=202612060320"></script>
-<script src="home.js?v=202612131903"></script>
+<script src="home.js?v=202612131906"></script>
 <script src="glass.js?v=202611252315"></script>
 </body>
 </html>
