@@ -44,12 +44,17 @@
 
 
   // ---- Currently at: shader palette follows the mode (Blue/400 light, Blue/500-600 dark) ----
-  var field = document.querySelector('.t-now .shader-bg');
+  var field = document.querySelector('.t-now .glow .shader-bg');
+  var panes = document.querySelectorAll('.t-now .glass .shader-bg, .t-now .glass-edge .shader-bg');
   if (field) {
     var pal = function () {
-      field.setAttribute('data-colors', root.getAttribute('data-theme') === 'dark'
+      var dark = root.getAttribute('data-theme') === 'dark';
+      var cols = dark
         ? '#1d72a5,#42bdac,#ced982,#1f8aca'   // Blue/600, Teal/500, Lime/300, Blue/500
-        : '#77bbe4,#42bdac,#ced982,#91d4cb'); // Blue/300, Teal/500, Lime/300, Teal/300
+        : '#77bbe4,#42bdac,#ced982,#91d4cb'; // Blue/300, Teal/500, Lime/300, Teal/300
+      field.setAttribute('data-colors', cols);
+      // the glass R is clear: it only shows the same light passing beneath it
+      panes.forEach(function (p) { p.setAttribute('data-colors', cols); });
     };
     pal();
     new MutationObserver(pal).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
