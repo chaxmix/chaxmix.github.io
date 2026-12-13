@@ -154,159 +154,149 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
    to one part (bowl, leg, and the rounded bowl closure), so the R draws and erases as one fluid stroke. */
 .t-now .logo .pen { fill: none; stroke: url(#riGrad); stroke-linecap: butt; stroke-linejoin: miter; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; /* gap longer than the path, and resting offsets past both ends, so no hairline is left at either end */ animation: riPen 6s linear infinite; }
 .t-now .logo .pen-a { stroke-width: 5.8; }
-.t-now .logo .pen-b { stroke-width: 5.8; animation: riLeg 6s linear infinite; }
-.t-now .logo .pen-r { stroke-width: 5.8; animation: riBar 6s linear infinite; }
+.t-now .logo .pen-b { stroke-width: 6.6; animation: riLeg 6s linear infinite; }
 /* The R is traced like a hand writes it: up the stem, across the top, round the bowl and in along the middle bar
-   to the stem; then from the stem back out along the bar and on down into the leg. The bowl pen draws up to the stem;
-   the return runs back out along the bar (pen-r, clipped to the bar) and on down the leg (pen-b, clipped to the leg), keyed to the same eased progress
-   (keyframes generated). Erasing follows the same route from the start. */
+   to the stem; then from the stem one straight stroke, on the leg's own angle, runs down to the leg tip, overlapping the bar and the bowl's
+   bottom. Erasing follows the same route, so while the bowl erases the leg stays joined to the stem, then it erases
+   from the stem down to its tip. One eased progress drives both pens (keyframes generated). */
 @keyframes riLeg {
   0% { stroke-dashoffset: 1.1; }
-  17.917% { stroke-dashoffset: 1.1; }
-  18.2% { stroke-dashoffset: 0.983; }
-  18.483% { stroke-dashoffset: 0.8834; }
-  18.767% { stroke-dashoffset: 0.7907; }
-  19.05% { stroke-dashoffset: 0.7053; }
-  19.333% { stroke-dashoffset: 0.6264; }
-  19.617% { stroke-dashoffset: 0.5541; }
-  19.9% { stroke-dashoffset: 0.4872; }
-  20.183% { stroke-dashoffset: 0.4262; }
-  20.467% { stroke-dashoffset: 0.3702; }
-  20.75% { stroke-dashoffset: 0.3193; }
-  21.033% { stroke-dashoffset: 0.273; }
-  21.317% { stroke-dashoffset: 0.2312; }
-  21.6% { stroke-dashoffset: 0.1936; }
-  21.883% { stroke-dashoffset: 0.1598; }
-  22.167% { stroke-dashoffset: 0.1299; }
-  22.45% { stroke-dashoffset: 0.1034; }
-  22.733% { stroke-dashoffset: 0.0804; }
-  23.017% { stroke-dashoffset: 0.0606; }
-  23.3% { stroke-dashoffset: 0.0438; }
-  23.583% { stroke-dashoffset: 0.0299; }
-  23.867% { stroke-dashoffset: 0.0189; }
-  24.15% { stroke-dashoffset: 0.0105; }
-  24.433% { stroke-dashoffset: 0.0046; }
-  24.717% { stroke-dashoffset: 0.0011; }
+  16.783% { stroke-dashoffset: 1.1; }
+  17.067% { stroke-dashoffset: 0.9569; }
+  17.35% { stroke-dashoffset: 0.8699; }
+  17.633% { stroke-dashoffset: 0.7885; }
+  17.917% { stroke-dashoffset: 0.7127; }
+  18.2% { stroke-dashoffset: 0.6423; }
+  18.483% { stroke-dashoffset: 0.5772; }
+  18.767% { stroke-dashoffset: 0.5167; }
+  19.05% { stroke-dashoffset: 0.4609; }
+  19.333% { stroke-dashoffset: 0.4094; }
+  19.617% { stroke-dashoffset: 0.3621; }
+  19.9% { stroke-dashoffset: 0.3184; }
+  20.183% { stroke-dashoffset: 0.2785; }
+  20.467% { stroke-dashoffset: 0.2419; }
+  20.75% { stroke-dashoffset: 0.2087; }
+  21.033% { stroke-dashoffset: 0.1784; }
+  21.317% { stroke-dashoffset: 0.1511; }
+  21.6% { stroke-dashoffset: 0.1265; }
+  21.883% { stroke-dashoffset: 0.1044; }
+  22.167% { stroke-dashoffset: 0.0849; }
+  22.45% { stroke-dashoffset: 0.0676; }
+  22.733% { stroke-dashoffset: 0.0525; }
+  23.017% { stroke-dashoffset: 0.0396; }
+  23.3% { stroke-dashoffset: 0.0286; }
+  23.583% { stroke-dashoffset: 0.0196; }
+  23.867% { stroke-dashoffset: 0.0123; }
+  24.15% { stroke-dashoffset: 0.0068; }
+  24.433% { stroke-dashoffset: 0.003; }
+  24.717% { stroke-dashoffset: 0.0007; }
   25% { stroke-dashoffset: 0; }
-  82.917% { stroke-dashoffset: 0; }
-  83.2% { stroke-dashoffset: -0.017; }
-  83.483% { stroke-dashoffset: -0.1166; }
-  83.767% { stroke-dashoffset: -0.2093; }
-  84.05% { stroke-dashoffset: -0.2947; }
-  84.333% { stroke-dashoffset: -0.3736; }
-  84.617% { stroke-dashoffset: -0.4459; }
-  84.9% { stroke-dashoffset: -0.5128; }
-  85.183% { stroke-dashoffset: -0.5738; }
-  85.467% { stroke-dashoffset: -0.6298; }
-  85.75% { stroke-dashoffset: -0.6807; }
-  86.033% { stroke-dashoffset: -0.727; }
-  86.317% { stroke-dashoffset: -0.7688; }
-  86.6% { stroke-dashoffset: -0.8064; }
-  86.883% { stroke-dashoffset: -0.8402; }
-  87.167% { stroke-dashoffset: -0.8701; }
-  87.45% { stroke-dashoffset: -0.8966; }
-  87.733% { stroke-dashoffset: -0.9196; }
-  88.017% { stroke-dashoffset: -0.9394; }
-  88.3% { stroke-dashoffset: -0.9562; }
-  88.583% { stroke-dashoffset: -0.9701; }
-  88.867% { stroke-dashoffset: -0.9811; }
-  89.15% { stroke-dashoffset: -0.9895; }
-  89.433% { stroke-dashoffset: -0.9954; }
-  89.717% { stroke-dashoffset: -0.9989; }
+  81.783% { stroke-dashoffset: 0; }
+  82.067% { stroke-dashoffset: -0.0431; }
+  82.35% { stroke-dashoffset: -0.1301; }
+  82.633% { stroke-dashoffset: -0.2115; }
+  82.917% { stroke-dashoffset: -0.2873; }
+  83.2% { stroke-dashoffset: -0.3577; }
+  83.483% { stroke-dashoffset: -0.4228; }
+  83.767% { stroke-dashoffset: -0.4833; }
+  84.05% { stroke-dashoffset: -0.5391; }
+  84.333% { stroke-dashoffset: -0.5906; }
+  84.617% { stroke-dashoffset: -0.6379; }
+  84.9% { stroke-dashoffset: -0.6816; }
+  85.183% { stroke-dashoffset: -0.7215; }
+  85.467% { stroke-dashoffset: -0.7581; }
+  85.75% { stroke-dashoffset: -0.7913; }
+  86.033% { stroke-dashoffset: -0.8216; }
+  86.317% { stroke-dashoffset: -0.8489; }
+  86.6% { stroke-dashoffset: -0.8735; }
+  86.883% { stroke-dashoffset: -0.8956; }
+  87.167% { stroke-dashoffset: -0.9151; }
+  87.45% { stroke-dashoffset: -0.9324; }
+  87.733% { stroke-dashoffset: -0.9475; }
+  88.017% { stroke-dashoffset: -0.9604; }
+  88.3% { stroke-dashoffset: -0.9714; }
+  88.583% { stroke-dashoffset: -0.9804; }
+  88.867% { stroke-dashoffset: -0.9877; }
+  89.15% { stroke-dashoffset: -0.9932; }
+  89.433% { stroke-dashoffset: -0.997; }
+  89.717% { stroke-dashoffset: -0.9993; }
   90% { stroke-dashoffset: -1.1; }
   100% { stroke-dashoffset: -1.1; }
 }
-@keyframes riBar {
-  0% { stroke-dashoffset: 1.1; }
-  17.067% { stroke-dashoffset: 1.1; }
-  17.35% { stroke-dashoffset: 0.9516; }
-  17.633% { stroke-dashoffset: 0.5936; }
-  17.917% { stroke-dashoffset: 0.2606; }
-  18.2% { stroke-dashoffset: 0; }
-  82.067% { stroke-dashoffset: 0; }
-  82.35% { stroke-dashoffset: -0.0484; }
-  82.633% { stroke-dashoffset: -0.4064; }
-  82.917% { stroke-dashoffset: -0.7394; }
-  83.2% { stroke-dashoffset: -1.1; }
-  100% { stroke-dashoffset: -1.1; }
-}
-
 @keyframes riPen {
   0% { stroke-dashoffset: 1.1; }
   8% { stroke-dashoffset: 1.1; }
-  8.283% { stroke-dashoffset: 0.9994; }
-  8.567% { stroke-dashoffset: 0.9974; }
-  8.85% { stroke-dashoffset: 0.994; }
-  9.133% { stroke-dashoffset: 0.9891; }
-  9.417% { stroke-dashoffset: 0.9825; }
-  9.7% { stroke-dashoffset: 0.9742; }
-  9.983% { stroke-dashoffset: 0.964; }
-  10.267% { stroke-dashoffset: 0.9518; }
-  10.55% { stroke-dashoffset: 0.9374; }
-  10.833% { stroke-dashoffset: 0.9207; }
-  11.117% { stroke-dashoffset: 0.9014; }
-  11.4% { stroke-dashoffset: 0.8796; }
-  11.683% { stroke-dashoffset: 0.8549; }
-  11.967% { stroke-dashoffset: 0.8272; }
-  12.25% { stroke-dashoffset: 0.7965; }
-  12.533% { stroke-dashoffset: 0.7626; }
-  12.817% { stroke-dashoffset: 0.7255; }
-  13.1% { stroke-dashoffset: 0.6853; }
-  13.383% { stroke-dashoffset: 0.6421; }
-  13.667% { stroke-dashoffset: 0.5962; }
-  13.95% { stroke-dashoffset: 0.5482; }
-  14.233% { stroke-dashoffset: 0.4983; }
-  14.517% { stroke-dashoffset: 0.4473; }
-  14.8% { stroke-dashoffset: 0.3959; }
-  15.083% { stroke-dashoffset: 0.3447; }
-  15.367% { stroke-dashoffset: 0.2942; }
-  15.65% { stroke-dashoffset: 0.2453; }
-  15.933% { stroke-dashoffset: 0.1979; }
-  16.217% { stroke-dashoffset: 0.1527; }
-  16.5% { stroke-dashoffset: 0.1099; }
-  16.783% { stroke-dashoffset: 0.0692; }
-  17.067% { stroke-dashoffset: 0.0312; }
-  17.35% { stroke-dashoffset: 0; }
+  8.283% { stroke-dashoffset: 0.9993; }
+  8.567% { stroke-dashoffset: 0.9973; }
+  8.85% { stroke-dashoffset: 0.9937; }
+  9.133% { stroke-dashoffset: 0.9885; }
+  9.417% { stroke-dashoffset: 0.9816; }
+  9.7% { stroke-dashoffset: 0.9729; }
+  9.983% { stroke-dashoffset: 0.9622; }
+  10.267% { stroke-dashoffset: 0.9493; }
+  10.55% { stroke-dashoffset: 0.9342; }
+  10.833% { stroke-dashoffset: 0.9166; }
+  11.117% { stroke-dashoffset: 0.8964; }
+  11.4% { stroke-dashoffset: 0.8734; }
+  11.683% { stroke-dashoffset: 0.8474; }
+  11.967% { stroke-dashoffset: 0.8184; }
+  12.25% { stroke-dashoffset: 0.786; }
+  12.533% { stroke-dashoffset: 0.7504; }
+  12.817% { stroke-dashoffset: 0.7115; }
+  13.1% { stroke-dashoffset: 0.6692; }
+  13.383% { stroke-dashoffset: 0.6237; }
+  13.667% { stroke-dashoffset: 0.5755; }
+  13.95% { stroke-dashoffset: 0.525; }
+  14.233% { stroke-dashoffset: 0.4725; }
+  14.517% { stroke-dashoffset: 0.4189; }
+  14.8% { stroke-dashoffset: 0.3648; }
+  15.083% { stroke-dashoffset: 0.311; }
+  15.367% { stroke-dashoffset: 0.258; }
+  15.65% { stroke-dashoffset: 0.2065; }
+  15.933% { stroke-dashoffset: 0.1567; }
+  16.217% { stroke-dashoffset: 0.1092; }
+  16.5% { stroke-dashoffset: 0.0641; }
+  16.783% { stroke-dashoffset: 0.0214; }
+  17.067% { stroke-dashoffset: 0; }
   73% { stroke-dashoffset: 0; }
-  73.283% { stroke-dashoffset: -0.0006; }
-  73.567% { stroke-dashoffset: -0.0026; }
-  73.85% { stroke-dashoffset: -0.006; }
-  74.133% { stroke-dashoffset: -0.0109; }
-  74.417% { stroke-dashoffset: -0.0175; }
-  74.7% { stroke-dashoffset: -0.0258; }
-  74.983% { stroke-dashoffset: -0.036; }
-  75.267% { stroke-dashoffset: -0.0482; }
-  75.55% { stroke-dashoffset: -0.0626; }
-  75.833% { stroke-dashoffset: -0.0793; }
-  76.117% { stroke-dashoffset: -0.0986; }
-  76.4% { stroke-dashoffset: -0.1204; }
-  76.683% { stroke-dashoffset: -0.1451; }
-  76.967% { stroke-dashoffset: -0.1728; }
-  77.25% { stroke-dashoffset: -0.2035; }
-  77.533% { stroke-dashoffset: -0.2374; }
-  77.817% { stroke-dashoffset: -0.2745; }
-  78.1% { stroke-dashoffset: -0.3147; }
-  78.383% { stroke-dashoffset: -0.3579; }
-  78.667% { stroke-dashoffset: -0.4038; }
-  78.95% { stroke-dashoffset: -0.4518; }
-  79.233% { stroke-dashoffset: -0.5017; }
-  79.517% { stroke-dashoffset: -0.5527; }
-  79.8% { stroke-dashoffset: -0.6041; }
-  80.083% { stroke-dashoffset: -0.6553; }
-  80.367% { stroke-dashoffset: -0.7058; }
-  80.65% { stroke-dashoffset: -0.7547; }
-  80.933% { stroke-dashoffset: -0.8021; }
-  81.217% { stroke-dashoffset: -0.8473; }
-  81.5% { stroke-dashoffset: -0.8901; }
-  81.783% { stroke-dashoffset: -0.9308; }
-  82.067% { stroke-dashoffset: -0.9688; }
-  82.35% { stroke-dashoffset: -1.1; }
+  73.283% { stroke-dashoffset: -0.0007; }
+  73.567% { stroke-dashoffset: -0.0027; }
+  73.85% { stroke-dashoffset: -0.0063; }
+  74.133% { stroke-dashoffset: -0.0115; }
+  74.417% { stroke-dashoffset: -0.0184; }
+  74.7% { stroke-dashoffset: -0.0271; }
+  74.983% { stroke-dashoffset: -0.0378; }
+  75.267% { stroke-dashoffset: -0.0507; }
+  75.55% { stroke-dashoffset: -0.0658; }
+  75.833% { stroke-dashoffset: -0.0834; }
+  76.117% { stroke-dashoffset: -0.1036; }
+  76.4% { stroke-dashoffset: -0.1266; }
+  76.683% { stroke-dashoffset: -0.1526; }
+  76.967% { stroke-dashoffset: -0.1816; }
+  77.25% { stroke-dashoffset: -0.214; }
+  77.533% { stroke-dashoffset: -0.2496; }
+  77.817% { stroke-dashoffset: -0.2885; }
+  78.1% { stroke-dashoffset: -0.3308; }
+  78.383% { stroke-dashoffset: -0.3763; }
+  78.667% { stroke-dashoffset: -0.4245; }
+  78.95% { stroke-dashoffset: -0.475; }
+  79.233% { stroke-dashoffset: -0.5275; }
+  79.517% { stroke-dashoffset: -0.5811; }
+  79.8% { stroke-dashoffset: -0.6352; }
+  80.083% { stroke-dashoffset: -0.689; }
+  80.367% { stroke-dashoffset: -0.742; }
+  80.65% { stroke-dashoffset: -0.7935; }
+  80.933% { stroke-dashoffset: -0.8433; }
+  81.217% { stroke-dashoffset: -0.8908; }
+  81.5% { stroke-dashoffset: -0.9359; }
+  81.783% { stroke-dashoffset: -0.9786; }
+  82.067% { stroke-dashoffset: -1.1; }
   100% { stroke-dashoffset: -1.1; }
 }
 /* before the leg arrives the bowl closes with a bottom curve mirrored from its top; that closure fades as the pen
-   turns into the leg (18.2-19.4%) and stays off until the loop restarts with nothing drawn */
+   turns into the leg (18.8-20.0%) and stays off until the loop restarts with nothing drawn */
 .t-now .logo .round { animation: riRound 6s infinite; }
-@keyframes riRound { 0%, 18.2% { opacity: 1; } 19.4%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes riRound { 0%, 18.8% { opacity: 1; } 20.0%, 99% { opacity: 0; } 100% { opacity: 1; } }
 .t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: var(--now-soft); font: var(--text-small); }
 @container (max-width: 200px) { .t-now .role { display: none; } }
 @media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow::before, .t-now .glow::after, .t-now .logo .pen, .t-now .logo .round { animation: none; } .t-now .logo .round { opacity: 0; } .t-now .logo .pen { stroke-dashoffset: 0; } }
