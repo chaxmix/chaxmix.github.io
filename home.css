@@ -154,7 +154,7 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
    to one part (bowl, leg, and the rounded bowl closure), so the R draws and erases as one fluid stroke. */
 .t-now .logo .pen { fill: none; stroke: url(#riGrad); stroke-linecap: butt; stroke-linejoin: miter; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; /* gap longer than the path, and resting offsets past both ends, so no hairline is left at either end */ animation: riPen 6s linear infinite; }
 .t-now .logo .pen-a { stroke-width: 5.8; }
-.t-now .logo .pen-b { stroke-width: 6.6; animation: riLeg 6s linear infinite; }
+.t-now .logo .pen-b { stroke-width: 8; animation: riLeg 6s linear infinite; }
 /* The R is traced like a hand writes it: up the stem, across the top, round the bowl and in along the middle bar
    to the stem; then from the stem one straight stroke, on the leg's own angle, runs down to the leg tip, overlapping the bar and the bowl's
    bottom. Erasing follows the same route, so while the bowl erases the leg stays joined to the stem, then it erases
