@@ -158,7 +158,8 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
 /* The R is traced like a hand writes it: up the stem, across the top, round the bowl and in along the middle bar
    to the stem; then from the stem one straight stroke, on the leg's own angle, runs down to the leg tip, overlapping the bar and the bowl's
    bottom. Erasing follows the same route, so while the bowl erases the leg stays joined to the stem, then it erases
-   from the stem down to its tip. One eased progress drives both pens (keyframes generated). */
+   from the stem down to its tip. One eased progress drives both pens (keyframes generated); the erase keeps its speed to the end
+   (ease .45,0,.6,.75) so the leg tip clears in one go instead of lingering. */
 @keyframes riLeg {
   0% { stroke-dashoffset: 1.1; }
   16.783% { stroke-dashoffset: 1.1; }
@@ -191,35 +192,24 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
   24.433% { stroke-dashoffset: 0.003; }
   24.717% { stroke-dashoffset: 0.0007; }
   25% { stroke-dashoffset: 0; }
-  81.783% { stroke-dashoffset: 0; }
-  82.067% { stroke-dashoffset: -0.0431; }
-  82.35% { stroke-dashoffset: -0.1301; }
-  82.633% { stroke-dashoffset: -0.2115; }
-  82.917% { stroke-dashoffset: -0.2873; }
-  83.2% { stroke-dashoffset: -0.3577; }
-  83.483% { stroke-dashoffset: -0.4228; }
-  83.767% { stroke-dashoffset: -0.4833; }
-  84.05% { stroke-dashoffset: -0.5391; }
-  84.333% { stroke-dashoffset: -0.5906; }
-  84.617% { stroke-dashoffset: -0.6379; }
-  84.9% { stroke-dashoffset: -0.6816; }
-  85.183% { stroke-dashoffset: -0.7215; }
-  85.467% { stroke-dashoffset: -0.7581; }
-  85.75% { stroke-dashoffset: -0.7913; }
-  86.033% { stroke-dashoffset: -0.8216; }
-  86.317% { stroke-dashoffset: -0.8489; }
-  86.6% { stroke-dashoffset: -0.8735; }
-  86.883% { stroke-dashoffset: -0.8956; }
-  87.167% { stroke-dashoffset: -0.9151; }
-  87.45% { stroke-dashoffset: -0.9324; }
-  87.733% { stroke-dashoffset: -0.9475; }
-  88.017% { stroke-dashoffset: -0.9604; }
-  88.3% { stroke-dashoffset: -0.9714; }
-  88.583% { stroke-dashoffset: -0.9804; }
-  88.867% { stroke-dashoffset: -0.9877; }
-  89.15% { stroke-dashoffset: -0.9932; }
-  89.433% { stroke-dashoffset: -0.997; }
-  89.717% { stroke-dashoffset: -0.9993; }
+  84.9% { stroke-dashoffset: 0; }
+  85.183% { stroke-dashoffset: -0.0317; }
+  85.467% { stroke-dashoffset: -0.1088; }
+  85.75% { stroke-dashoffset: -0.1838; }
+  86.033% { stroke-dashoffset: -0.2566; }
+  86.317% { stroke-dashoffset: -0.3268; }
+  86.6% { stroke-dashoffset: -0.3946; }
+  86.883% { stroke-dashoffset: -0.4598; }
+  87.167% { stroke-dashoffset: -0.5225; }
+  87.45% { stroke-dashoffset: -0.5823; }
+  87.733% { stroke-dashoffset: -0.6396; }
+  88.017% { stroke-dashoffset: -0.694; }
+  88.3% { stroke-dashoffset: -0.7457; }
+  88.583% { stroke-dashoffset: -0.7948; }
+  88.867% { stroke-dashoffset: -0.841; }
+  89.15% { stroke-dashoffset: -0.8848; }
+  89.433% { stroke-dashoffset: -0.9258; }
+  89.717% { stroke-dashoffset: -0.9642; }
   90% { stroke-dashoffset: -1.1; }
   100% { stroke-dashoffset: -1.1; }
 }
@@ -259,38 +249,49 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
   16.783% { stroke-dashoffset: 0.0214; }
   17.067% { stroke-dashoffset: 0; }
   73% { stroke-dashoffset: 0; }
-  73.283% { stroke-dashoffset: -0.0007; }
-  73.567% { stroke-dashoffset: -0.0027; }
-  73.85% { stroke-dashoffset: -0.0063; }
-  74.133% { stroke-dashoffset: -0.0115; }
-  74.417% { stroke-dashoffset: -0.0184; }
-  74.7% { stroke-dashoffset: -0.0271; }
-  74.983% { stroke-dashoffset: -0.0378; }
-  75.267% { stroke-dashoffset: -0.0507; }
-  75.55% { stroke-dashoffset: -0.0658; }
-  75.833% { stroke-dashoffset: -0.0834; }
-  76.117% { stroke-dashoffset: -0.1036; }
-  76.4% { stroke-dashoffset: -0.1266; }
-  76.683% { stroke-dashoffset: -0.1526; }
-  76.967% { stroke-dashoffset: -0.1816; }
-  77.25% { stroke-dashoffset: -0.214; }
-  77.533% { stroke-dashoffset: -0.2496; }
-  77.817% { stroke-dashoffset: -0.2885; }
-  78.1% { stroke-dashoffset: -0.3308; }
-  78.383% { stroke-dashoffset: -0.3763; }
-  78.667% { stroke-dashoffset: -0.4245; }
-  78.95% { stroke-dashoffset: -0.475; }
-  79.233% { stroke-dashoffset: -0.5275; }
-  79.517% { stroke-dashoffset: -0.5811; }
-  79.8% { stroke-dashoffset: -0.6352; }
-  80.083% { stroke-dashoffset: -0.689; }
-  80.367% { stroke-dashoffset: -0.742; }
-  80.65% { stroke-dashoffset: -0.7935; }
-  80.933% { stroke-dashoffset: -0.8433; }
-  81.217% { stroke-dashoffset: -0.8908; }
-  81.5% { stroke-dashoffset: -0.9359; }
-  81.783% { stroke-dashoffset: -0.9786; }
-  82.067% { stroke-dashoffset: -1.1; }
+  73.283% { stroke-dashoffset: -0.0005; }
+  73.567% { stroke-dashoffset: -0.002; }
+  73.85% { stroke-dashoffset: -0.0046; }
+  74.133% { stroke-dashoffset: -0.0082; }
+  74.417% { stroke-dashoffset: -0.0129; }
+  74.7% { stroke-dashoffset: -0.0187; }
+  74.983% { stroke-dashoffset: -0.0257; }
+  75.267% { stroke-dashoffset: -0.0339; }
+  75.55% { stroke-dashoffset: -0.0433; }
+  75.833% { stroke-dashoffset: -0.0539; }
+  76.117% { stroke-dashoffset: -0.0658; }
+  76.4% { stroke-dashoffset: -0.079; }
+  76.683% { stroke-dashoffset: -0.0936; }
+  76.967% { stroke-dashoffset: -0.1094; }
+  77.25% { stroke-dashoffset: -0.1266; }
+  77.533% { stroke-dashoffset: -0.1452; }
+  77.817% { stroke-dashoffset: -0.1652; }
+  78.1% { stroke-dashoffset: -0.1864; }
+  78.383% { stroke-dashoffset: -0.2092; }
+  78.667% { stroke-dashoffset: -0.2332; }
+  78.95% { stroke-dashoffset: -0.2587; }
+  79.233% { stroke-dashoffset: -0.2854; }
+  79.517% { stroke-dashoffset: -0.3135; }
+  79.8% { stroke-dashoffset: -0.3428; }
+  80.083% { stroke-dashoffset: -0.3732; }
+  80.367% { stroke-dashoffset: -0.4049; }
+  80.65% { stroke-dashoffset: -0.4375; }
+  80.933% { stroke-dashoffset: -0.4711; }
+  81.217% { stroke-dashoffset: -0.5057; }
+  81.5% { stroke-dashoffset: -0.5409; }
+  81.783% { stroke-dashoffset: -0.5769; }
+  82.067% { stroke-dashoffset: -0.6134; }
+  82.35% { stroke-dashoffset: -0.6502; }
+  82.633% { stroke-dashoffset: -0.6874; }
+  82.917% { stroke-dashoffset: -0.7248; }
+  83.2% { stroke-dashoffset: -0.7621; }
+  83.483% { stroke-dashoffset: -0.7993; }
+  83.767% { stroke-dashoffset: -0.8364; }
+  84.05% { stroke-dashoffset: -0.873; }
+  84.333% { stroke-dashoffset: -0.9091; }
+  84.617% { stroke-dashoffset: -0.9447; }
+  84.9% { stroke-dashoffset: -0.9796; }
+  85.183% { stroke-dashoffset: -1.1; }
   100% { stroke-dashoffset: -1.1; }
 }
 /* before the leg arrives the bowl closes with a bottom curve mirrored from its top; that closure fades as the pen
