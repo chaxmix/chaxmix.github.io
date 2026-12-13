@@ -150,64 +150,153 @@ html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --n
 .t-now .logo .blue { stop-color: var(--now-blue); }
 .t-now .logo { position: absolute; left: 50%; top: 50%; width: 28cqmin; height: auto; overflow: visible; transform: translate(-50%, -50%); }
 /* One continuous pen path follows the R like a hand would write it: up the stem, over the top, round the bowl,
-   back along the middle bar, then out down the leg. It is drawn three times with the same timing, each copy clipped
+   then a short step back up the leg line (filling the stub of the middle bar) and out down the leg, without doubling back. It is drawn three times with the same timing, each copy clipped
    to one part (bowl, leg, and the rounded bowl closure), so the R draws and erases as one fluid stroke. */
-.t-now .logo .pen { fill: none; stroke: url(#riGrad); stroke-linecap: butt; stroke-linejoin: miter; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; /* gap longer than the path, and resting offsets past both ends, so no hairline is left at either end */ animation: riPen 6s infinite; }
+.t-now .logo .pen { fill: none; stroke: url(#riGrad); stroke-linecap: butt; stroke-linejoin: miter; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; /* gap longer than the path, and resting offsets past both ends, so no hairline is left at either end */ animation: riPen 6s linear infinite; }
 .t-now .logo .pen-a { stroke-width: 5.8; }
-.t-now .logo .pen-b { stroke-width: 5; animation: riLeg 6s linear infinite; } /* the leg copy only holds the last stretch of the path, keyed to stay in step with the eased pen */
+.t-now .logo .pen-b { stroke-width: 6.6; animation: riLeg 6s linear infinite; }
+/* The R is traced like a hand writes it: up the stem, across the top, round the bowl and in along the middle bar
+   to the stem; then from the stem one straight stroke, on the leg's own angle, runs down to the leg tip, overlapping the bar and the bowl's
+   bottom. Erasing follows the same route, so while the bowl erases the leg stays joined to the stem, then it erases
+   from the stem down to its tip. One eased progress drives both pens (keyframes generated). */
 @keyframes riLeg {
   0% { stroke-dashoffset: 1.1; }
-  17.35% { stroke-dashoffset: 1.1; }
-  17.775% { stroke-dashoffset: 0.8657; }
-  18.2% { stroke-dashoffset: 0.7415; }
-  18.625% { stroke-dashoffset: 0.6306; }
-  19.05% { stroke-dashoffset: 0.532; }
-  19.475% { stroke-dashoffset: 0.4447; }
-  19.9% { stroke-dashoffset: 0.3675; }
-  20.325% { stroke-dashoffset: 0.2999; }
-  20.75% { stroke-dashoffset: 0.2409; }
-  21.175% { stroke-dashoffset: 0.1898; }
-  21.6% { stroke-dashoffset: 0.146; }
-  22.025% { stroke-dashoffset: 0.1089; }
-  22.45% { stroke-dashoffset: 0.078; }
-  22.875% { stroke-dashoffset: 0.0529; }
-  23.3% { stroke-dashoffset: 0.033; }
-  23.725% { stroke-dashoffset: 0.0182; }
-  24.15% { stroke-dashoffset: 0.0079; }
-  24.575% { stroke-dashoffset: 0.0019; }
+  16.783% { stroke-dashoffset: 1.1; }
+  17.067% { stroke-dashoffset: 0.9569; }
+  17.35% { stroke-dashoffset: 0.8699; }
+  17.633% { stroke-dashoffset: 0.7885; }
+  17.917% { stroke-dashoffset: 0.7127; }
+  18.2% { stroke-dashoffset: 0.6423; }
+  18.483% { stroke-dashoffset: 0.5772; }
+  18.767% { stroke-dashoffset: 0.5167; }
+  19.05% { stroke-dashoffset: 0.4609; }
+  19.333% { stroke-dashoffset: 0.4094; }
+  19.617% { stroke-dashoffset: 0.3621; }
+  19.9% { stroke-dashoffset: 0.3184; }
+  20.183% { stroke-dashoffset: 0.2785; }
+  20.467% { stroke-dashoffset: 0.2419; }
+  20.75% { stroke-dashoffset: 0.2087; }
+  21.033% { stroke-dashoffset: 0.1784; }
+  21.317% { stroke-dashoffset: 0.1511; }
+  21.6% { stroke-dashoffset: 0.1265; }
+  21.883% { stroke-dashoffset: 0.1044; }
+  22.167% { stroke-dashoffset: 0.0849; }
+  22.45% { stroke-dashoffset: 0.0676; }
+  22.733% { stroke-dashoffset: 0.0525; }
+  23.017% { stroke-dashoffset: 0.0396; }
+  23.3% { stroke-dashoffset: 0.0286; }
+  23.583% { stroke-dashoffset: 0.0196; }
+  23.867% { stroke-dashoffset: 0.0123; }
+  24.15% { stroke-dashoffset: 0.0068; }
+  24.433% { stroke-dashoffset: 0.003; }
+  24.717% { stroke-dashoffset: 0.0007; }
   25% { stroke-dashoffset: 0; }
-  82.35% { stroke-dashoffset: 0; }
-  82.775% { stroke-dashoffset: -0.1343; }
-  83.2% { stroke-dashoffset: -0.2585; }
-  83.625% { stroke-dashoffset: -0.3694; }
-  84.05% { stroke-dashoffset: -0.468; }
-  84.475% { stroke-dashoffset: -0.5553; }
-  84.9% { stroke-dashoffset: -0.6325; }
-  85.325% { stroke-dashoffset: -0.7001; }
-  85.75% { stroke-dashoffset: -0.7591; }
-  86.175% { stroke-dashoffset: -0.8102; }
-  86.6% { stroke-dashoffset: -0.854; }
-  87.025% { stroke-dashoffset: -0.8911; }
-  87.45% { stroke-dashoffset: -0.922; }
-  87.875% { stroke-dashoffset: -0.9471; }
-  88.3% { stroke-dashoffset: -0.967; }
-  88.725% { stroke-dashoffset: -0.9818; }
-  89.15% { stroke-dashoffset: -0.9921; }
-  89.575% { stroke-dashoffset: -0.9981; }
+  81.783% { stroke-dashoffset: 0; }
+  82.067% { stroke-dashoffset: -0.0431; }
+  82.35% { stroke-dashoffset: -0.1301; }
+  82.633% { stroke-dashoffset: -0.2115; }
+  82.917% { stroke-dashoffset: -0.2873; }
+  83.2% { stroke-dashoffset: -0.3577; }
+  83.483% { stroke-dashoffset: -0.4228; }
+  83.767% { stroke-dashoffset: -0.4833; }
+  84.05% { stroke-dashoffset: -0.5391; }
+  84.333% { stroke-dashoffset: -0.5906; }
+  84.617% { stroke-dashoffset: -0.6379; }
+  84.9% { stroke-dashoffset: -0.6816; }
+  85.183% { stroke-dashoffset: -0.7215; }
+  85.467% { stroke-dashoffset: -0.7581; }
+  85.75% { stroke-dashoffset: -0.7913; }
+  86.033% { stroke-dashoffset: -0.8216; }
+  86.317% { stroke-dashoffset: -0.8489; }
+  86.6% { stroke-dashoffset: -0.8735; }
+  86.883% { stroke-dashoffset: -0.8956; }
+  87.167% { stroke-dashoffset: -0.9151; }
+  87.45% { stroke-dashoffset: -0.9324; }
+  87.733% { stroke-dashoffset: -0.9475; }
+  88.017% { stroke-dashoffset: -0.9604; }
+  88.3% { stroke-dashoffset: -0.9714; }
+  88.583% { stroke-dashoffset: -0.9804; }
+  88.867% { stroke-dashoffset: -0.9877; }
+  89.15% { stroke-dashoffset: -0.9932; }
+  89.433% { stroke-dashoffset: -0.997; }
+  89.717% { stroke-dashoffset: -0.9993; }
   90% { stroke-dashoffset: -1.1; }
   100% { stroke-dashoffset: -1.1; }
 }
-
 @keyframes riPen {
-  0%, 8% { stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.45,0,.35,1); }
-  25% { stroke-dashoffset: 0; }
-  73% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.35,1); }
-  90%, 100% { stroke-dashoffset: -1.1; }
+  0% { stroke-dashoffset: 1.1; }
+  8% { stroke-dashoffset: 1.1; }
+  8.283% { stroke-dashoffset: 0.9993; }
+  8.567% { stroke-dashoffset: 0.9973; }
+  8.85% { stroke-dashoffset: 0.9937; }
+  9.133% { stroke-dashoffset: 0.9885; }
+  9.417% { stroke-dashoffset: 0.9816; }
+  9.7% { stroke-dashoffset: 0.9729; }
+  9.983% { stroke-dashoffset: 0.9622; }
+  10.267% { stroke-dashoffset: 0.9493; }
+  10.55% { stroke-dashoffset: 0.9342; }
+  10.833% { stroke-dashoffset: 0.9166; }
+  11.117% { stroke-dashoffset: 0.8964; }
+  11.4% { stroke-dashoffset: 0.8734; }
+  11.683% { stroke-dashoffset: 0.8474; }
+  11.967% { stroke-dashoffset: 0.8184; }
+  12.25% { stroke-dashoffset: 0.786; }
+  12.533% { stroke-dashoffset: 0.7504; }
+  12.817% { stroke-dashoffset: 0.7115; }
+  13.1% { stroke-dashoffset: 0.6692; }
+  13.383% { stroke-dashoffset: 0.6237; }
+  13.667% { stroke-dashoffset: 0.5755; }
+  13.95% { stroke-dashoffset: 0.525; }
+  14.233% { stroke-dashoffset: 0.4725; }
+  14.517% { stroke-dashoffset: 0.4189; }
+  14.8% { stroke-dashoffset: 0.3648; }
+  15.083% { stroke-dashoffset: 0.311; }
+  15.367% { stroke-dashoffset: 0.258; }
+  15.65% { stroke-dashoffset: 0.2065; }
+  15.933% { stroke-dashoffset: 0.1567; }
+  16.217% { stroke-dashoffset: 0.1092; }
+  16.5% { stroke-dashoffset: 0.0641; }
+  16.783% { stroke-dashoffset: 0.0214; }
+  17.067% { stroke-dashoffset: 0; }
+  73% { stroke-dashoffset: 0; }
+  73.283% { stroke-dashoffset: -0.0007; }
+  73.567% { stroke-dashoffset: -0.0027; }
+  73.85% { stroke-dashoffset: -0.0063; }
+  74.133% { stroke-dashoffset: -0.0115; }
+  74.417% { stroke-dashoffset: -0.0184; }
+  74.7% { stroke-dashoffset: -0.0271; }
+  74.983% { stroke-dashoffset: -0.0378; }
+  75.267% { stroke-dashoffset: -0.0507; }
+  75.55% { stroke-dashoffset: -0.0658; }
+  75.833% { stroke-dashoffset: -0.0834; }
+  76.117% { stroke-dashoffset: -0.1036; }
+  76.4% { stroke-dashoffset: -0.1266; }
+  76.683% { stroke-dashoffset: -0.1526; }
+  76.967% { stroke-dashoffset: -0.1816; }
+  77.25% { stroke-dashoffset: -0.214; }
+  77.533% { stroke-dashoffset: -0.2496; }
+  77.817% { stroke-dashoffset: -0.2885; }
+  78.1% { stroke-dashoffset: -0.3308; }
+  78.383% { stroke-dashoffset: -0.3763; }
+  78.667% { stroke-dashoffset: -0.4245; }
+  78.95% { stroke-dashoffset: -0.475; }
+  79.233% { stroke-dashoffset: -0.5275; }
+  79.517% { stroke-dashoffset: -0.5811; }
+  79.8% { stroke-dashoffset: -0.6352; }
+  80.083% { stroke-dashoffset: -0.689; }
+  80.367% { stroke-dashoffset: -0.742; }
+  80.65% { stroke-dashoffset: -0.7935; }
+  80.933% { stroke-dashoffset: -0.8433; }
+  81.217% { stroke-dashoffset: -0.8908; }
+  81.5% { stroke-dashoffset: -0.9359; }
+  81.783% { stroke-dashoffset: -0.9786; }
+  82.067% { stroke-dashoffset: -1.1; }
+  100% { stroke-dashoffset: -1.1; }
 }
 /* before the leg arrives the bowl closes with a bottom curve mirrored from its top; that closure fades as the pen
-   turns into the leg (17.3-18.8%) and stays off until the loop restarts with nothing drawn */
+   turns into the leg (18.8-20.0%) and stays off until the loop restarts with nothing drawn */
 .t-now .logo .round { animation: riRound 6s infinite; }
-@keyframes riRound { 0%, 17.3% { opacity: 1; } 18.8%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes riRound { 0%, 18.8% { opacity: 1; } 20.0%, 99% { opacity: 0; } 100% { opacity: 1; } }
 .t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: var(--now-soft); font: var(--text-small); }
 @container (max-width: 200px) { .t-now .role { display: none; } }
 @media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow::before, .t-now .glow::after, .t-now .logo .pen, .t-now .logo .round { animation: none; } .t-now .logo .round { opacity: 0; } .t-now .logo .pen { stroke-dashoffset: 0; } }
