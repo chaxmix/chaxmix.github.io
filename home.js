@@ -51,10 +51,11 @@
       var dark = root.getAttribute('data-theme') === 'dark';
       var cols = dark
         ? '#1d72a5,#42bdac,#ced982,#1f8aca'   // Blue/600, Teal/500, Lime/300, Blue/500
-        : '#77bbe4,#42bdac,#ced982,#91d4cb'; // Blue/300, Teal/500, Lime/300, Teal/300
+        : '#1f8aca,#42bdac,#ced982,#44a5de'; // Blue/500, Teal/500, Lime/300, Blue/400: same pop as dark
       field.setAttribute('data-colors', cols);
-      // the glass R is clear: it only shows the same light passing beneath it
-      panes.forEach(function (p) { p.setAttribute('data-colors', cols); });
+      // dark: the glass R is clear and shows the same light beneath it; light: it is blue glass
+      var glass = dark ? cols : '#1f8aca,#44a5de,#77bbe4,#1d72a5';
+      panes.forEach(function (p) { p.setAttribute('data-colors', glass); });
     };
     pal();
     new MutationObserver(pal).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
