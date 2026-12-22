@@ -158,3 +158,20 @@ if (form) {
     history.replaceState(null, '', location.pathname);
   });
 })();
+
+// 9. Home always opens at the top. Browsers restore the old scroll position on
+//    reload (and a reload after the Work tab keeps #work in the address), which
+//    made the dashboard land part way down. Back/forward still restores, and
+//    the Work tab from another page still lands on the work grid.
+(function () {
+  if (!document.body.classList.contains('home')) return;
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var type = nav ? nav.type : 'navigate';
+  if (type === 'back_forward') return;
+  if (type === 'navigate' && location.hash === '#work') return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  addEventListener('load', function () { window.scrollTo(0, 0); });
+  addEventListener('pagehide', function () { if ('scrollRestoration' in history) history.scrollRestoration = 'auto'; });
+})();
