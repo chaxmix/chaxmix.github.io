@@ -16,6 +16,8 @@ html[data-theme="dark"] .nav-bubble, html[data-theme="dark"] .nav-pill:not(.has-
 html[data-theme="dark"] .live-glass { background: linear-gradient(180deg, rgba(40,41,47,.6), rgba(30,31,36,.4)); }
 body.home, body.home .tile, body.home .nav-pill { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
 
+/* Home always scrolls, so it needs no reserved scrollbar strip: that strip added ~15px to the dashboard's right edge. */
+html:has(body.home) { scrollbar-gutter: auto; }
 .home main.dash-main {
   width: calc(100% - 2 * var(--u)); margin-inline: auto;
 }
