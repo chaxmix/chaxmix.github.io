@@ -16,6 +16,8 @@ html[data-theme="dark"] .nav-bubble, html[data-theme="dark"] .nav-pill:not(.has-
 html[data-theme="dark"] .live-glass { background: linear-gradient(180deg, rgba(40,41,47,.6), rgba(30,31,36,.4)); }
 body.home, body.home .tile, body.home .nav-pill { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
 
+/* Home always scrolls, so it needs no reserved scrollbar strip: that strip added ~15px to the dashboard's right edge. */
+html:has(body.home) { scrollbar-gutter: auto; }
 .home main.dash-main {
   width: calc(100% - 2 * var(--u)); margin-inline: auto;
 }
@@ -26,7 +28,9 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
   /* Always exactly the first screen: tiles shrink with the window (her rule). */
   height: calc(100svh - var(--header));
   min-height: 360px;
-  box-sizing: border-box; padding: 0 0 24px;
+  box-sizing: border-box; padding: 0 0 8px;
+  /* 8px from the window's sides and bottom (her call), wider than the rest of the page */
+  margin-inline: calc(8px - var(--u));
   display: grid; gap: 8px;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: repeat(6, minmax(0, 1fr));
@@ -230,7 +234,7 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 }
 /* Phone */
 @media (max-width: 640px) {
-  .dash { gap: 8px; padding: 4px 0 16px; }
+  .dash { gap: 8px; padding: 4px 0 8px; }
   .tile, .t-open { border-radius: 22px; }
   .tile > .label { left: 14px; top: 12px; font-size: 10px; }
   .t-intro { padding: 18px; gap: 8px; }
