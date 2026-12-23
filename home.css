@@ -59,11 +59,11 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 .t-intro .wm { margin: 0; padding-top: 1.84%; color: var(--fg); } /* the i's dot rises 1.84% above the svg box; this makes the top gap match the sides */
 /* --pile keeps a strip clear at the bottom, so the letters settle below the lede instead of behind it */
 .t-intro > * { --pile: 22cqh; --tags: 36px; }
-/* What she does: a row of tags above the name, same pill as the design system page's tags */
+/* What she does: a row of tags above the name, outlined with no fill */
 .t-intro .tags { position: relative; flex: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .t-intro .tags li {
-  flex: none; height: 24px; box-sizing: border-box; padding: 0 clamp(6px, 2.7cqw - 8.8px, 8.4px); border: 1px solid var(--line); border-radius: 999px;
-  background: var(--surface); color: var(--soft); font: 500 clamp(10.5px, 1.88cqw, 12px)/22px var(--font); white-space: nowrap;
+  flex: none; height: 24px; box-sizing: border-box; padding: 0 clamp(6px, 2.7cqw - 8.8px, 8.4px); border: 1px solid color-mix(in srgb, var(--soft) 35%, transparent); border-radius: 999px;
+  color: var(--soft); font: 500 clamp(10.5px, 1.88cqw, 12px)/22px var(--font); white-space: nowrap;
 }
 @container (max-width: 560px) { .t-intro > * { --tags: 64px; } } /* two rows */
 .t-intro .lede { margin-bottom: var(--pile); }
