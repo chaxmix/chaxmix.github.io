@@ -50,7 +50,7 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 .tile > .label { position: absolute; left: 20px; top: 18px; font-size: 11px; line-height: 16px; }
 
 /* Intro card */
-.t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 28px; }
+.t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 28px; }
 .t-intro .lede { font: var(--text-large); color: var(--soft); }
 /* Intro lockup: UT Gixora outlined to one SVG (no font file ships), lines set flush with dashboard shapes filling the gaps. Scales to the tile width. */
 .t-intro .wm { margin: 0; font-size: 65px; line-height: .99; color: var(--fg); }
