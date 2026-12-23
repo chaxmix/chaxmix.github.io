@@ -60,16 +60,22 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 /* --pile keeps a strip clear at the bottom, so the pills and letters settle below the lede instead of behind it */
 .t-intro > *, .t-intro::after { --pile: 27cqh; }
 @container (max-height: 300px) { .t-intro > * { --pile: 31cqh; } } /* short, wide cards */
-/* What she does: solid pills that fall in with the letters and pile up (letters.js places them) */
+/* What she does: outlined pills that fall in with the letters and pile up (letters.js places them). They are
+   filled with the card's own color so the letters never run through the words */
 .t-intro .tags { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; visibility: hidden; }
 .t-intro .tags.falling { visibility: visible; }
 .t-intro .tags li {
-  --pill: var(--citron); position: absolute; left: 0; top: 0; padding: 0 1em; border-radius: 999px; background: var(--pill); color: #1d1d1f;
+  --pill: var(--citron); --ink: #56610a; position: absolute; left: 0; top: 0; padding: 0 1em; border-radius: 999px;
+  background: var(--tile2); box-shadow: inset 0 0 0 2px var(--pill); color: var(--ink);
   font: 500 clamp(11px, min(2.12cqw + 4.5px, 4.6cqh), 15px)/2.25 var(--font); white-space: nowrap;
 }
-.t-intro .tags li:nth-child(1) { --pill: var(--accent); }
-.t-intro .tags li:nth-child(2), .t-intro .tags li:nth-child(6) { --pill: var(--cobalt); color: #fff; }
-.t-intro .tags li:nth-child(4) { --pill: var(--candy); }
+.t-intro .tags li:nth-child(1) { --pill: var(--accent); --ink: var(--accent-ink); }
+.t-intro .tags li:nth-child(2), .t-intro .tags li:nth-child(6) { --pill: var(--cobalt); --ink: var(--cobalt); }
+.t-intro .tags li:nth-child(4) { --pill: var(--candy); --ink: #8f2268; }
+html[data-theme="dark"] .t-intro .tags li { --ink: var(--citron); }
+html[data-theme="dark"] .t-intro .tags li:nth-child(1) { --ink: #ffa78f; }
+html[data-theme="dark"] .t-intro .tags li:nth-child(2), html[data-theme="dark"] .t-intro .tags li:nth-child(6) { --ink: #b9c5ff; }
+html[data-theme="dark"] .t-intro .tags li:nth-child(4) { --ink: var(--candy); }
 @media (scripting: none) { /* nothing to drop them, so they sit in a row above the name */
   .t-intro .tags { position: relative; flex: none; display: flex; flex-wrap: wrap; gap: 4px; visibility: visible; }
   .t-intro .tags li { position: static; }
@@ -79,7 +85,7 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 .t-intro .wm { margin-top: auto; }
 .t-intro .lede { margin-bottom: auto; }
 .t-intro .wm .wordmark { width: min(100%, calc((100cqh - 72px - var(--pile)) * 5.744)) !important; }
-/* Falling letters (letters.js): grays plus tints of the four palette colors, so the solid pills stand out */
+/* Falling letters (letters.js): grays plus tints of the four palette colors, so the pills stand out */
 :root { --pit-1: #d5d7de; --pit-2: #c3c6cf; --pit-3: #e3e4e9; --pit-accents: #f4a18d, #8b9ae1, #fbcbe9, #e6f197; }
 html[data-theme="dark"] { --pit-1: #33353d; --pit-2: #3e414a; --pit-3: #2a2c33; --pit-accents: #93402a, #2850c0, #9d6c89, #858f3c; }
 .t-intro { touch-action: pan-y; }
@@ -265,7 +271,7 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .t-intro .title { font: var(--text-lead); letter-spacing: -.025em; }
   .t-intro .lede { font: var(--text-small); }
   .t-intro > *, .t-intro::after { --pile: 43cqh; }
-  .t-intro .tags li { padding: 0 .75em; line-height: 2; }
+  .t-intro .tags li { padding: 0 .75em; line-height: 2; box-shadow: inset 0 0 0 1.5px var(--pill); }
   .t-ds .btn-demo b { padding: 10px 18px; font: var(--text-small-medium); }
   .t-ds .swatches { left: 14px; right: 14px; bottom: 12px; gap: 4px; }
   .t-ds .swatches i { height: 6px; }
