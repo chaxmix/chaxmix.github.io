@@ -137,8 +137,8 @@ function TitleLetters(card,opts){
     for(var i=0;i<bits.length;i++){var b=bits[i];if(b.y<-b.r*2)continue;
       var g=G[b.k],s=2*b.r/Math.max(g[1],g[2])*dpr,an=b.sa+(b.a-b.sa)*q,ca=Math.cos(an)*s,sa=Math.sin(an)*s;
       ctx.setTransform(ca,sa,-sa,ca,dpr*(b.sx+(b.x-b.sx)*q),dpr*(b.sy+(b.y-b.sy)*q));
-      ctx.fillStyle=pal[b.ci<5?b.ci:5+(b.ci-5)%(pal.length-5)];ctx.fill(P[b.k]);}
-    drawPills(q);}
+      ctx.globalAlpha=.6+.4*b.air;ctx.fillStyle=pal[b.ci<5?b.ci:5+(b.ci-5)%(pal.length-5)];ctx.fill(P[b.k]);} // settled letters sit quieter behind the pills
+    ctx.globalAlpha=1;drawPills(q);}
   function loop(t){if(!running)return;acc+=Math.min(.05,last?(t-last)/1000:STEP)*rate;last=t;
     var s=0;while(acc>=STEP&&s<5){step(STEP);acc-=STEP;s++;}if(s===5)acc=0;
     if(still>50){draw();running=false;return;}draw(acc/STEP);requestAnimationFrame(loop);}
