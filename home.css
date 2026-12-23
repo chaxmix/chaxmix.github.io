@@ -186,8 +186,6 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 .t-clock .w-m { fill: var(--accent); }
 .t-clock .w-s { fill: var(--clock-sec); }
 .t-clock .hand rect { fill: var(--clock-hand); }
-/* A thin outline in the face color keeps the white hands readable on citron, and the vermilion second hand on the vermilion wedge */
-.t-clock .back .hand rect, .t-clock .hand-s rect { stroke: var(--clock-face); stroke-width: 1.4; paint-order: stroke; }
 .t-clock .hand-s rect, .t-clock .pin { fill: var(--accent); }
 .t-clock .pin-dot { fill: #fff; }
 .t-clock .hand { transform-origin: 100px 100px; transition: transform .7s cubic-bezier(.22,1,.36,1); }
