@@ -50,17 +50,17 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 .tile > .label { position: absolute; left: 20px; top: 18px; font-size: 11px; line-height: 16px; }
 
 /* Intro card */
-.t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 28px; }
+.t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 28px; }
 .t-intro .lede { font: var(--text-large); color: var(--soft); }
 .t-intro .lede a { color: var(--fg); }
 /* Name: "tiffany" in DT Random Display (Duong Tran, free for commercial use), outlined to one SVG so no
    font file ships. Fills the card width, but never taller than the card allows (viewBox ratio 5.744). */
 .t-intro { container-type: size; }
-.t-intro .wm { margin: 0; color: var(--fg); }
+.t-intro .wm { margin: 0; padding-top: 1.84%; color: var(--fg); } /* the i's dot rises 1.84% above the svg box; this makes the top gap match the sides */
 /* --pile keeps a strip clear at the bottom, so the letters settle below the lede instead of behind it */
 .t-intro > * { --pile: 22cqh; }
 .t-intro .lede { margin-bottom: var(--pile); }
-.t-intro .wm .wordmark { width: min(100%, calc((100cqh - 72px - var(--pile)) * 5.744)) !important; }
+.t-intro .wm .wordmark { width: min(100%, calc((100cqh - 80px - var(--pile)) * 5.744)) !important; }
 /* Falling letters (letters.js): grays plus tints of the four palette colors, quiet enough to read text over */
 :root { --pit-1: #d5d7de; --pit-2: #c3c6cf; --pit-3: #e3e4e9; --pit-accents: #f4a18d, #8b9ae1, #fbcbe9, #e6f197; }
 html[data-theme="dark"] { --pit-1: #33353d; --pit-2: #3e414a; --pit-3: #2a2c33; --pit-accents: #93402a, #2850c0, #9d6c89, #858f3c; }
