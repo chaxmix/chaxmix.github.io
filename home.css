@@ -15,6 +15,9 @@ html[data-theme="dark"] {
 }
 html[data-theme="dark"] .nav-bubble, html[data-theme="dark"] .nav-pill:not(.has-bubble) a[aria-current="page"] { background: #2a2b31; box-shadow: none; }
 html[data-theme="dark"] .live-glass { background: linear-gradient(180deg, rgba(40,41,47,.6), rgba(30,31,36,.4)); }
+/* Logo: the t takes the page color, so it reads as cut out of the vermilion */
+html[data-theme="dark"] .logo .t-glyph { fill: var(--bg); }
+body.home .t-glyph { transition: fill .4s ease; }
 body.home, body.home .tile, body.home .nav-pill { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
 
 /* Home always scrolls, so it needs no reserved scrollbar strip: that strip added ~15px to the dashboard's right edge. */
@@ -85,7 +88,6 @@ html[data-theme="dark"] .t-intro .tags li:nth-child(4) { --ink: var(--candy); }
 }
 .t-intro::after { content: ""; flex: 2.5 0 calc(var(--pile) - 12px); }
 /* The eyebrow sits at the top, level with the labels on the other tiles. The free space splits 1 to 2.5 around the name and lede, so they sit a little above center */
-.t-intro .lede em { white-space: nowrap; }
 .t-intro .eyebrow { flex: 1 0 auto; margin: -12px 0 0; font: var(--text-small-medium); color: var(--soft); }
 .t-intro .wm { margin-top: 0; }
 .t-intro .wm .wordmark { width: min(100%, calc((100cqh - 104px - var(--pile)) * 5.744)) !important; }
