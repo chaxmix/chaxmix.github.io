@@ -21,7 +21,7 @@ html:has(body.home) { scrollbar-gutter: auto; }
 .home main.dash-main {
   width: calc(100% - 2 * var(--u)); margin-inline: auto;
 }
-:root { --tile2: #f6f6f9; --track: #f4f4f6; --knob: var(--citron); }
+:root { --tile2: #f6f6f9; --track: #f4f4f6; --knob: var(--accent); }
 html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 
 .dash {
@@ -65,7 +65,7 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
   grid-area: m; position: relative; border: 1px solid var(--line); padding: 0; margin: 0; border-radius: 999px; cursor: pointer;
   background: var(--track); transition: background .4s, border-color .4s;
 }
-/* Thumb: a citron sun in light mode. In dark mode a round shadow slides in
+/* Thumb: a vermilion sun in light mode. In dark mode a round shadow slides in
    from the top right and bites it into a gray crescent moon. */
 .t-mode .knob {
   position: absolute; top: 8px; bottom: 8px; left: 8px; aspect-ratio: 1; color: var(--knob);
