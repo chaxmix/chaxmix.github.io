@@ -37,10 +37,10 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
   grid-template-areas:
     "t t t p p p d d d d m m"
     "t t t p p p d d d d s s"
-    "i i i i i i i i a a a a"
-    "i i i i i i i i k k c c"
-    "i i i i i i i i k k c c"
-    "i i i i i i i i o o o o";
+    "i i i i i i k k a a a a"
+    "i i i i i i k k o o o o"
+    "i i i i i i c c o o o o"
+    "i i i i i i c c o o o o";
 }
 .dash > * { min-width: 0; min-height: 0; }
 .tile {
