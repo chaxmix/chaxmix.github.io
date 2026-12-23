@@ -1,7 +1,8 @@
 // Scroll from page to page. Home, Work, About and Sidequests behave like one tall
 // stack: scrolling past the bottom of one opens the next at its top, and scrolling
 // past the top opens the one before at its bottom. Works with a wheel, a trackpad,
-// touch and the keyboard. Loaded in the <head>, before the page first shows.
+// touch and the keyboard. wheel.js draws the turn from one page to the next.
+// Loaded in the <head>, before the page first shows.
 (function () {
   var ORDER = ['index.html', 'work.html', 'about.html', 'play.html']; // same order as the side nav
   var root = document.documentElement;
@@ -31,14 +32,7 @@
 
   // ---- Arriving ----
   function toBottom() { scrollTo({ top: root.scrollHeight, behavior: 'instant' }); }
-  addEventListener('pagereveal', function (e) {
-    if (!from) return;
-    if (from === 'up') toBottom();
-    if (e.viewTransition && e.viewTransition.types) {
-      e.viewTransition.types.add('page-' + from);
-      root.classList.add('page-slid'); // the slide replaces the usual float-in
-    }
-  });
+  addEventListener('pagereveal', function () { if (from === 'up') toBottom(); }); // before wheel.js copies the page
   document.addEventListener('DOMContentLoaded', function () {
     if (from === 'up') toBottom();
     // Have the neighbors ready, so the switch feels like scrolling
