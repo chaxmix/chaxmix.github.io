@@ -7,6 +7,7 @@
 html[data-theme="dark"] {
   --bg: #0e0f12; --surface: #17181c; --fg: #f5f5f7; --soft: #9aa0ae; --faint: #7d8392; --line: #2a2b31;
   --tile2: #1f2025;
+  --fg-2: #c9ccd4;
   --glass-bg: linear-gradient(180deg, rgba(40,41,47,.75), rgba(30,31,36,.55));
   --glass-border: #2a2b31;
   --glass-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.35);
@@ -56,7 +57,7 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 /* Name: "tiffany" in DT Random Display (Duong Tran, free for commercial use), outlined to one SVG so no
    font file ships. Fills the card width, but never taller than the card allows (viewBox ratio 5.744). */
 .t-intro { container-type: size; }
-.t-intro .wm { margin-block: 0; padding-top: 1.84%; color: var(--fg); } /* the i's dot rises 1.84% above the svg box; this makes the top gap match the sides */
+.t-intro .wm { margin-block: 0; padding-top: 1.84%; color: var(--fg-2); } /* the i's dot rises 1.84% above the svg box; this makes the top gap match the sides */
 /* --pile keeps a strip clear at the bottom, so the pills and letters settle below the lede instead of behind it */
 .t-intro > *, .t-intro::after { --pile: 27cqh; }
 @container (max-height: 300px) { .t-intro > * { --pile: 31cqh; } } /* short, wide cards */
