@@ -55,9 +55,9 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 /* Intro lockup: UT Gixora outlined to one SVG (no font file ships), lines set flush with dashboard shapes filling the gaps. Scales to the tile width. */
 .t-intro .wm { margin: 0; font-size: 65px; line-height: .99; color: var(--fg); }
 .t-intro .wm .wm-p { display: none !important; }
-/* stacked name grows with the card width but never taller than the card allows (viewBox ratio 1.945) */
+/* stacked name grows with the card width but never taller than the card allows (viewBox ratio 2.144) */
 .t-intro { container-type: size; }
-.t-intro .wm .wm-d { width: min(100%, calc((100cqh - 120px) * 1.945)) !important; }
+.t-intro .wm .wm-d { width: min(100%, calc((100cqh - 48px) * 2.144)) !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .t-intro .lede a { color: var(--fg); }
 
