@@ -1,12 +1,13 @@
 /* Home: a dashboard of widgets that fills the first screen, then the work grid.
    Full width with 24px gutters (the nav's edges). Layout is a 12-column,
    6-row grid on wide screens; tiles show craft through visuals, with only a
-   tiny mono label each. */
+   small plain label each. */
 
 /* Dark mode (home only for now): the big switch flips these tokens. */
 html[data-theme="dark"] {
   --bg: #0e0f12; --surface: #17181c; --fg: #f5f5f7; --soft: #9aa0ae; --faint: #7d8392; --line: #2a2b31;
   --tile2: #1f2025;
+  --fg-2: #c9ccd4;
   --glass-bg: linear-gradient(180deg, rgba(40,41,47,.75), rgba(30,31,36,.55));
   --glass-border: #2a2b31;
   --glass-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.35);
@@ -47,7 +48,9 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
   position: relative; overflow: hidden; border-radius: 28px; background: var(--tile2); border: 1px solid var(--line);
   color: var(--fg); text-decoration: none;
 }
-.tile > .label { position: absolute; left: 20px; top: 18px; font-size: 11px; line-height: 16px; }
+/* Widget labels match the intro card's eyebrow: plain sentence case instead of the site's mono .label */
+.dash .label { font: var(--text-small-medium); letter-spacing: 0; text-transform: none; }
+.tile > .label { position: absolute; left: 20px; top: 16px; }
 
 /* Intro card */
 .t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 28px; }
@@ -56,7 +59,7 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 /* Name: "tiffany" in DT Random Display (Duong Tran, free for commercial use), outlined to one SVG so no
    font file ships. Fills the card width, but never taller than the card allows (viewBox ratio 5.744). */
 .t-intro { container-type: size; }
-.t-intro .wm { margin-block: 0; padding-top: 1.84%; color: var(--fg); } /* the i's dot rises 1.84% above the svg box; this makes the top gap match the sides */
+.t-intro .wm { margin-block: 0; padding-top: 1.84%; color: var(--fg-2); } /* the i's dot rises 1.84% above the svg box; this makes the top gap match the sides */
 /* --pile keeps a strip clear at the bottom, so the pills and letters settle below the lede instead of behind it */
 .t-intro > *, .t-intro::after { --pile: 27cqh; }
 @container (max-height: 300px) { .t-intro > * { --pile: 31cqh; } } /* short, wide cards */
@@ -81,16 +84,18 @@ html[data-theme="dark"] .t-intro .tags li:nth-child(4) { --ink: var(--candy); }
   .t-intro .tags li { position: static; }
 }
 .t-intro::after { content: ""; flex: none; height: calc(var(--pile) - 12px); }
-/* The name and lede sit centered above the pile */
+/* The eyebrow sits at the top, level with the labels on the other tiles. The name and lede are centered between it and the pile */
+.t-intro .lede em { white-space: nowrap; }
+.t-intro .eyebrow { margin: -12px 0 0; font: var(--text-small-medium); color: var(--soft); }
 .t-intro .wm { margin-top: auto; }
 .t-intro .lede { margin-bottom: auto; }
-.t-intro .wm .wordmark { width: min(100%, calc((100cqh - 72px - var(--pile)) * 5.744)) !important; }
+.t-intro .wm .wordmark { width: min(100%, calc((100cqh - 104px - var(--pile)) * 5.744)) !important; }
 /* Falling letters (letters.js): grays plus tints of the four palette colors, so the pills stand out */
 :root { --pit-1: #d5d7de; --pit-2: #c3c6cf; --pit-3: #e3e4e9; --pit-accents: #f4a18d, #8b9ae1, #fbcbe9, #e6f197; }
 html[data-theme="dark"] { --pit-1: #33353d; --pit-2: #3e414a; --pit-3: #2a2c33; --pit-accents: #93402a, #2850c0, #9d6c89, #858f3c; }
 .t-intro { touch-action: pan-y; }
 .t-intro .letters { position: absolute; inset: 0; width: 100%; height: 100%; }
-.t-intro .wm, .t-intro .lede { position: relative; }
+.t-intro .eyebrow, .t-intro .wm, .t-intro .lede { position: relative; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Mode switch: a bare oversized pill toggle, no tile around it */
@@ -228,7 +233,6 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 /* Open slots: placeholders until she decides what goes there */
 .t-open { grid-area: o; border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
 .t-open.s { grid-area: s; }
-.t-open .label { font-size: 11px; }
 
 /* Work grid under the dashboard: full width */
 .home #work { scroll-margin-top: var(--header); padding-top: 48px; }
@@ -259,16 +263,18 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .t-weather > .label { display: none; }
   .t-weather .wx { width: 40px; height: 40px; align-self: flex-start; }
   .t-weather .temp { font: var(--text-lead); }
-  .t-now > .label { left: 14px; top: 14px; font-size: 10px; letter-spacing: .04em; }
+  .t-now > .label { left: 14px; top: 14px; font: 500 12px/16px var(--font); }
   .t-now .corner { display: none; }
 }
 /* Phone */
 @media (max-width: 640px) {
-  .dash { gap: 8px; padding: 4px 0 8px; grid-template-rows: repeat(2, minmax(0, 1.5fr)) repeat(4, minmax(0, 1fr)); }
+  .dash { gap: 8px; padding: 4px 0 8px; grid-template-rows: repeat(2, minmax(0, 2fr)) repeat(4, minmax(0, 1fr)); }
   .tile, .t-open { border-radius: 22px; }
-  .tile > .label { left: 14px; top: 12px; font-size: 10px; }
+  .tile > .label { left: 14px; top: 12px; font: 500 12px/16px var(--font); }
   .t-intro { padding: 18px; gap: 8px; }
   .t-intro .title { font: var(--text-lead); letter-spacing: -.025em; }
+  .t-intro .eyebrow { font: 500 12px/16px var(--font); margin: -6px 0 -4px; }
+  .t-intro .wm .wordmark { width: min(100%, calc((100cqh - 92px - var(--pile)) * 5.744)) !important; }
   .t-intro .lede { font: var(--text-small); }
   .t-intro > *, .t-intro::after { --pile: 43cqh; }
   .t-intro .tags li { padding: 0 .75em; line-height: 2; box-shadow: inset 0 0 0 1.5px var(--pill); }
@@ -282,6 +288,7 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .t-now > .label { display: none; }
   .t-now .corner { display: none; }
   .t-contact { padding: 0 10px; gap: 6px; }
+  .t-contact > .label { top: 50%; }
   .t-contact a { width: 36px; height: 36px; border-radius: 12px; }
   .t-contact svg { width: 16px; height: 16px; }
 }
