@@ -21,6 +21,21 @@
   }
 
 
+  // ---- Name toggle = mode switch (the pill inside the wordmark; a hidden button carries focus + state) ----
+  var wmb = document.querySelector('.wm-mode');
+  if (wmb) {
+    var wsync = function () { wmb.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false'); };
+    var flip = function () {
+      var dark = root.getAttribute('data-theme') !== 'dark';
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      wsync();
+    };
+    wsync();
+    wmb.addEventListener('click', flip);
+    document.querySelectorAll('.wm-tg').forEach(function (g) { g.addEventListener('click', flip); });
+  }
+
   // ---- Clock flip on mode switch ----
   // The clock is a coin: light face on the front, dark face on the back. Switching modes flips it a half turn
   // while its layers spread apart, then they settle flat again.

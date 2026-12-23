@@ -205,6 +205,18 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 .t-open { grid-area: o; border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
 .t-open.s { grid-area: s; }
 .t-open.p { grid-area: p; }
+.t-open.m { grid-area: m; }
+/* The toggle pill in the name is the light/dark switch. Thumb sits left in light mode; in dark it slides right
+   and a round shadow bites it into a crescent moon (same motion as the old big switch). */
+.t-intro { position: relative; }
+.wm-tg { cursor: pointer; }
+.wm-tg .wm-knob { transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.wm-tg .wm-bite { transform: translate(var(--b), calc(-1 * var(--b))); transition: transform .7s cubic-bezier(.22, 1, .36, 1) .05s; }
+html[data-theme="dark"] .wm-tg .wm-knob { transform: translateX(var(--dx)); }
+html[data-theme="dark"] .wm-tg .wm-bite { transform: none; }
+.wm-mode { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+.t-intro:has(.wm-mode:focus-visible) .wm-tg rect { stroke: var(--fg); stroke-width: 40px; }
+@media (prefers-reduced-motion: reduce) { .wm-tg .wm-knob, .wm-tg .wm-bite { transition: none; } }
 .t-open .label { font-size: 11px; }
 
 /* Work grid under the dashboard: full width */
