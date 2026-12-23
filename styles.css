@@ -355,7 +355,7 @@ figure { margin: 0; }
 .process li { border-top: 2px solid var(--accent); padding-top: 12px; display: grid; gap: 4px; counter-increment: step; }
 .process li::before { content: "Phase " counter(step); font: var(--text-label); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
 blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent); font: var(--text-heading); letter-spacing: -0.02em; max-width: 40ch; }
-.next-cs { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 24px; }
+.next-cs { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 .portrait { aspect-ratio: 4 / 5; max-width: 100%; border-radius: var(--radius-card); background: linear-gradient(160deg, #e7e9ff, #ffe3ef); display: grid; place-items: center; font: var(--text-label); color: var(--soft); }
 .list-rows { display: grid; border-top: 1px solid var(--line); }
@@ -375,6 +375,7 @@ blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent)
 .form-note { color: var(--soft); font: var(--text-small); }
 .channels { display: grid; border-top: 1px solid var(--line); }
 .channels div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.channels div:last-child { border-bottom: 0; }
 .channels a { color: var(--accent-text); text-decoration: none; overflow-wrap: anywhere; }
 .lock-panel { display: grid; gap: 18px; max-width: 560px; padding-block: 40px; }
 .lock-panel a { color: var(--accent-text); }
@@ -383,10 +384,6 @@ blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent)
 @media (max-width: 760px) { .play-grid { grid-template-columns: 1fr 1fr; } }
 .play-grid .tile { aspect-ratio: 1; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; font: var(--text-label); color: var(--faint); }
 
-/* Footer: one quiet line. The design system link sits here until it gets a better home. */
-.site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: var(--u) calc(2 * var(--u)); color: var(--soft); font: var(--text-small); line-height: var(--u); border-top: 1px solid var(--line); }
-.site-footer a { color: var(--soft); text-decoration: none; transition: color .2s; }
-.site-footer a:hover, .site-footer a[aria-current="page"] { color: var(--accent-text); }
 
 /* ---------- Motion ---------- */
 @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }

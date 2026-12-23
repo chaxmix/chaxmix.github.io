@@ -120,6 +120,7 @@ html[data-navcompact] .stage .nav-pill a { padding: 0 18px; width: auto !importa
 /* Cleanup list */
 .todo { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); counter-reset: todo; }
 .todo li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; padding-block: 16px; border-bottom: 1px solid var(--line); counter-increment: todo; }
+.todo li:last-child { border-bottom: 0; }
 .todo li::before { content: counter(todo, decimal-leading-zero); font: var(--text-label); line-height: var(--u); color: var(--faint); }
 .todo b { font-weight: 500; }
 .todo p { grid-column: 2; font: var(--text-small); color: var(--soft); }
