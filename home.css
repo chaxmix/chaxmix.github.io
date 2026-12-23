@@ -54,6 +54,7 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 .t-intro .lede { font: var(--text-large); color: var(--soft); }
 /* Name wordmark in UT Gixora, outlined to an SVG so no font file ships. Sized in em like type: 65px, -0.03em tracking. */
 .t-intro .wm { margin: 0; font-size: 65px; line-height: .99; color: var(--fg); }
+.t-intro .wm .wordmark { display: block; text-align: justify; text-align-last: justify; word-spacing: -.03em; }
 .t-intro .wm .wordmark svg { display: inline-block; vertical-align: top; overflow: visible; fill: currentColor; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .t-intro .lede a { color: var(--fg); }
