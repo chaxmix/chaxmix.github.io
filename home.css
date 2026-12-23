@@ -52,6 +52,10 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 /* Intro card */
 .t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 28px; }
 .t-intro .lede { font: var(--text-large); color: var(--soft); }
+/* Name wordmark: "tiffany" in UT Gixora, outlined to an SVG so no font file ships. Fills the tile width. */
+.t-intro .wm { margin: 0; line-height: 0; color: var(--fg); }
+.t-intro .wm .wordmark { display: block; width: 100%; height: auto; max-height: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .t-intro .lede a { color: var(--fg); }
 
 /* Mode switch: a bare oversized pill toggle, no tile around it */
