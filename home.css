@@ -58,6 +58,22 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
    font file ships. Fills the card width, but never taller than the card allows (viewBox ratio 5.744). */
 .t-intro { container-type: size; }
 .t-intro .wm { margin: 0; color: var(--fg-2); }
+/* Blueprint hover on the name, same move as the logo: the print fades, the
+   frame and guides (x-height, baseline, descender) draw out past the ink,
+   and the letter outlines trace in. */
+.wm-print { transition: opacity .45s cubic-bezier(.22,1,.36,1); }
+.wm-build line { stroke: var(--faint); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0;
+  transform: scale(.6, 1); transform-box: view-box; transform-origin: 50% 50%;
+  transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .35s; }
+.wm-build .wm-edge { transform: scale(1, .6); }
+.wm-build .wm-dash { stroke-dasharray: 4 4; }
+.wm-ghost { fill: none; stroke: var(--soft); stroke-width: 1.25; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1.01; stroke-dashoffset: 1; opacity: 0;
+  transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1), opacity .2s; }
+.t-intro:hover .wm-print { opacity: 0; }
+.t-intro:hover .wm-build line { opacity: 1; transform: none; }
+.t-intro:hover .wm-ghost { opacity: 1; stroke-dashoffset: 0; transition-delay: .1s, 0s; }
+@media (prefers-reduced-motion: reduce) { .wm-print, .wm-build line, .wm-ghost { transition: none; } }
 .t-intro .wm .wordmark { width: min(100%, calc((100cqh - 96px) * 5.744)) !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
