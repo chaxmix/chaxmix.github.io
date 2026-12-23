@@ -1,9 +1,14 @@
 // Side nav for the main pages (html[data-nav="side"]). Styles in nav.css, desktop only.
-// Loaded right after the header, so the nav is there before the page first shows.
-(function () {
+// Loaded in the <head> and called right after the header, so the page never shows
+// without its nav, and moving between pages looks like the nav never left.
+window.pageHeader = function () {
   var root = document.documentElement;
   var head = document.querySelector('.site-header');
   if (!head) return;
+
+  // The Ask button gets its icon and label right away. chat.js adds the rest later
+  var ask = head.querySelector('.chat-btn');
+  if (ask && !ask.firstChild) ask.innerHTML = '<span class="chat-orb">' + '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5C15.15 8.85 15.15 8.85 22.5 12C15.15 15.15 15.15 15.15 12 22.5C8.85 15.15 8.85 15.15 1.5 12C8.85 8.85 8.85 8.85 12 1.5Z"/></svg>' + '</span><span class="chat-ready" aria-hidden="true"><i class="live"></i>Answer ready</span><span class="sn-ask" aria-hidden="true">Ask Tiffany</span>';
 
   if (root.dataset.nav !== 'side') return;
 
@@ -62,8 +67,8 @@
   }
   open(root.classList.contains('nav-open'));
   unfold(store('side-work') !== '0');
-  toggle.addEventListener('click', function () { open(!root.classList.contains('nav-open'), true); });
-  chev.addEventListener('click', function () { unfold(!work.classList.contains('open'), true); });
+  toggle.addEventListener('click', function () { root.classList.add('nav-live'); open(!root.classList.contains('nav-open'), true); });
+  chev.addEventListener('click', function () { root.classList.add('nav-live'); unfold(!work.classList.contains('open'), true); });
 
   // Where you are
   function mark(name) {
@@ -81,4 +86,4 @@
 
   // Going to Work unfolds the case studies there
   nav.querySelector('.sn-work .sn-row a').addEventListener('click', function () { store('side-work', '1'); });
-})();
+};

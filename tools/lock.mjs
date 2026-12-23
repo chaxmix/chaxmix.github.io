@@ -78,7 +78,10 @@ function lockPage(payload, title, crumb) {
   <link rel="stylesheet" href="../styles.css?v=202612231930">
   <link rel="stylesheet" href="../sketch.css?v=202612231720">
   <link rel="icon" href="../favicon.svg?v=20261223" type="image/svg+xml">
-  <link rel="stylesheet" href="../nav.css?v=202612231900">
+  <link rel="stylesheet" href="../chat.css?v=202612112300">
+  <link rel="stylesheet" href="../nav.css?v=202612232000">
+  <script src="../nav.js?v=202612232000"></script>
+  <link rel="expect" href="#header-ready" blocking="render">
 </head>
 <body>
 <header class="site-header">
@@ -86,6 +89,7 @@ function lockPage(payload, title, crumb) {
   <nav class="cs-crumb" aria-label="Breadcrumb"><ol><li><a href="../work.html">Work</a></li><li aria-current="page">${crumb}</li></ol></nav>
   <div class="nav-widget" aria-label="Your local time"><time class="nw-time" data-clock></time></div>
 </header>
+<script id="header-ready">window.pageHeader && pageHeader()</script>
 <main class="wrap">
   <section class="lock-panel" aria-labelledby="lock-title">
     <span class="label">Protected case study</span>

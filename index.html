@@ -16,7 +16,9 @@
   <link rel="stylesheet" href="chat.css?v=202612112300">
   <link rel="stylesheet" href="home.css?v=202612231900">
   <link rel="icon" href="favicon.svg?v=20261223" type="image/svg+xml">
-  <link rel="stylesheet" href="nav.css?v=202612231900">
+  <link rel="stylesheet" href="nav.css?v=202612232000">
+  <script src="nav.js?v=202612232000"></script>
+  <link rel="expect" href="#header-ready" blocking="render">
 </head>
 <body class="home">
 
@@ -31,7 +33,7 @@
   </nav>
   <button type="button" class="chat-btn" aria-label="Ask Tiffany"></button>
 </header>
-<script src="nav.js?v=202612231900"></script>
+<script id="header-ready">window.pageHeader && pageHeader()</script>
 
 <main class="dash-main">
   <section class="dash" aria-label="Intro">
@@ -137,8 +139,8 @@
 </main>
 
 <script src="covers/shader-bg.js?v=202612131910"></script>
-<script src="chat.js?v=202612231640"></script>
-<script src="site.js?v=202612231900"></script>
+<script src="chat.js?v=202612232000"></script>
+<script src="site.js?v=202612232000"></script>
 <script src="sketch.js?v=202612231900"></script>
 <script src="letters.js?v=202612241420"></script>
 <script src="home.js?v=202612231720"></script>

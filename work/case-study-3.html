@@ -12,7 +12,10 @@
   <link rel="stylesheet" href="../styles.css?v=202612231930">
   <link rel="stylesheet" href="../sketch.css?v=202612231720">
   <link rel="icon" href="../favicon.svg?v=20261223" type="image/svg+xml">
-  <link rel="stylesheet" href="../nav.css?v=202612231900">
+  <link rel="stylesheet" href="../chat.css?v=202612112300">
+  <link rel="stylesheet" href="../nav.css?v=202612232000">
+  <script src="../nav.js?v=202612232000"></script>
+  <link rel="expect" href="#header-ready" blocking="render">
 </head>
 <body>
 
@@ -21,11 +24,12 @@
   <nav class="cs-crumb" aria-label="Breadcrumb"><ol><li><a href="../work.html">Work</a></li><li aria-current="page">Case study 3</li></ol></nav>
   <button type="button" class="chat-btn" aria-label="Ask Tiffany"></button>
 </header>
+<script id="header-ready">window.pageHeader && pageHeader()</script>
 
 <!-- Empty for now -->
 <main class="wrap"></main>
 
-<script src="../site.js?v=202612231900"></script>
+<script src="../site.js?v=202612232000"></script>
 <script src="../sketch.js?v=202612231900"></script>
 <script src="../weather.js?v=202611252315"></script>
 <script src="../glass.js?v=202611252315"></script>

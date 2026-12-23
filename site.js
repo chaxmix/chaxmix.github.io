@@ -127,7 +127,7 @@ if (form) {
 //    private build scripts pick it up without their own tags.
 (function () {
   var base = (document.querySelector('script[src*="site.js"]').getAttribute('src') || '').replace(/site\.js.*$/, '');
-  var V = '202612231640';
+  var V = '202612232000';
   if (!document.querySelector('link[href*="chat.css"]')) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'chat.css?v=' + V; document.head.appendChild(l);
   }
@@ -142,7 +142,7 @@ if (form) {
   var root = document.documentElement, pill = document.querySelector('.site-header .nav-pill');
   if (root.dataset.nav || !pill || !/\/work\//.test(location.pathname)) return;
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612231900';
+  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612232000';
   document.head.appendChild(css);
   var crumb = document.createElement('nav');
   crumb.className = 'cs-crumb';

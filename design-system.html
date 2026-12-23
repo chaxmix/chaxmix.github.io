@@ -14,7 +14,9 @@
   <link rel="stylesheet" href="toc.css?v=202612231720">
   <link rel="stylesheet" href="ds.css?v=202612231720">
   <link rel="icon" href="favicon.svg?v=20261223" type="image/svg+xml">
-  <link rel="stylesheet" href="nav.css?v=202612231900">
+  <link rel="stylesheet" href="nav.css?v=202612232000">
+  <script src="nav.js?v=202612232000"></script>
+  <link rel="expect" href="#header-ready" blocking="render">
 </head>
 <body>
 
@@ -23,6 +25,7 @@
   <nav class="cs-crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Design system</li></ol></nav>
   <button type="button" class="chat-btn" aria-label="Ask Tiffany"></button>
 </header>
+<script id="header-ready">window.pageHeader && pageHeader()</script>
 
 <div class="ri-layout">
 <aside class="ri-toc" aria-label="On this page">
@@ -280,7 +283,7 @@ document.querySelectorAll('[data-shape]').forEach(function (b) {
   });
 });
 </script>
-<script src="site.js?v=202612231900"></script>
+<script src="site.js?v=202612232000"></script>
 <script src="toc.js?v=202612080300"></script>
 <script src="sketch.js?v=202612231900"></script>
 <script src="weather.js?v=202611252315"></script>

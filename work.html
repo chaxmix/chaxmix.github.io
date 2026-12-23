@@ -16,7 +16,9 @@
   <link rel="stylesheet" href="home.css?v=202612231900">
   <link rel="stylesheet" href="covers/ds-motion.css?v=202612231800">
   <link rel="icon" href="favicon.svg?v=20261223" type="image/svg+xml">
-  <link rel="stylesheet" href="nav.css?v=202612231900">
+  <link rel="stylesheet" href="nav.css?v=202612232000">
+  <script src="nav.js?v=202612232000"></script>
+  <link rel="expect" href="#header-ready" blocking="render">
 </head>
 <body class="work">
 
@@ -29,7 +31,7 @@
   </nav>
   <button type="button" class="chat-btn" aria-label="Ask Tiffany"></button>
 </header>
-<script src="nav.js?v=202612231900"></script>
+<script id="header-ready">window.pageHeader && pageHeader()</script>
 
 <main class="dash-main">
   <!-- CASE STUDIES
@@ -62,8 +64,8 @@
 
 <script src="covers/shader-bg.js?v=202612131910"></script>
 <script src="covers/ds-motion.js?v=202612092335"></script>
-<script src="chat.js?v=202612231640"></script>
-<script src="site.js?v=202612231900"></script>
+<script src="chat.js?v=202612232000"></script>
+<script src="site.js?v=202612232000"></script>
 <script src="sketch.js?v=202612231900"></script>
 <script src="glass.js?v=202611252315"></script>
 </body>
