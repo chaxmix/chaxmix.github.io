@@ -1,0 +1,98 @@
+// Side nav for the main pages (html[data-nav="side"]). Styles in nav.css, desktop only.
+// Loaded right after the header, so the nav is there before the page first shows.
+(function () {
+  var root = document.documentElement;
+  var head = document.querySelector('.site-header');
+  if (!head) return;
+
+  if (root.dataset.nav !== 'side') return;
+
+  // Two-tone icons: a pale base shape with one solid detail
+  var I={home:'<path opacity=".4" d="M3.5 11.2a3 3 0 0 1 1.06-2.29l5.5-4.67a3 3 0 0 1 3.88 0l5.5 4.67a3 3 0 0 1 1.06 2.29V17.5a3.5 3.5 0 0 1-3.5 3.5H7a3.5 3.5 0 0 1-3.5-3.5z"/><path d="M9 15.5a3 3 0 0 1 6 0V21H9z"/>',
+    work:'<path opacity=".4" d="M8.2 7V6.2A3.2 3.2 0 0 1 11.4 3h1.2a3.2 3.2 0 0 1 3.2 3.2V7h1.7A3.5 3.5 0 0 1 21 10.5V13H3v-2.5A3.5 3.5 0 0 1 6.5 7zm1.9 0h3.8v-.8a1.3 1.3 0 0 0-1.3-1.3h-1.2a1.3 1.3 0 0 0-1.3 1.3z"/><path d="M3 14.5h6.8v.4a2.2 2.2 0 0 0 4.4 0v-.4H21v2.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"/>',
+    about:'<circle opacity=".4" cx="12" cy="12" r="9.5"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2" d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><path stroke-width="2.6" d="M9 9.5h.01M15 9.5h.01"/></g>',
+    side:'<path opacity=".4" d="M6 4h12.3c1.3 0 2 1.5 1.2 2.5L17.3 9.3l2.2 2.8c.8 1 .1 2.5-1.2 2.5H6z"/><path d="M4 4a1.2 1.2 0 0 1 2.4 0v16.8a1.2 1.2 0 0 1-2.4 0z"/>'};
+  var PAGES = [['home', 'Home', 'index.html'], ['work', 'Work', 'index.html#work'], ['about', 'About', 'about.html'], ['side', 'Sidequests', 'play.html']];
+  // Short names, in the order of the cards on the home page. true = password protected
+  var WORK = [
+    ['RealInsight system', 'work/realinsight-design-system.html'],
+    ['Medication tracker', 'work/case-study.html'],
+    ['Internal tools', 'work/nda-case-study.html', true],
+    ['Analytics', 'work/case-study.html']
+  ];
+  var LOCK = '<svg class="lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" role="img" aria-label="Password protected"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  function arrow(size, d) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  var nav = document.createElement('nav');
+  nav.className = 'sn';
+  nav.setAttribute('aria-label', 'Main');
+  nav.innerHTML = '<ul>' + PAGES.map(function (p) {
+    var isWork = p[0] === 'work';
+    return '<li class="sn-' + p[0] + '"><div class="sn-row"><a href="' + p[2] + '" data-tip="' + p[1] + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I[p[0]] + '</svg><span class="sn-name">' + p[1] + '</span></a>' +
+      (isWork ? '<button type="button" class="sn-chev" aria-controls="sn-sub" aria-label="Case studies">' + arrow(18, 'M6 9.5l6 6 6-6') + '</button>' : '') + '</div>' +
+      (isWork ? '<div class="sn-sub" id="sn-sub"><ul>' + WORK.map(function (w) {
+        return '<li><a href="' + w[1] + '"><span>' + w[0] + '</span>' + (w[2] ? LOCK : arrow(16, 'M9.5 6l6 6-6 6')) + '</a></li>';
+      }).join('') + '</ul></div>' : '') + '</li>';
+  }).join('') + '</ul>';
+  head.insertBefore(nav, head.querySelector('.chat-btn'));
+
+  var toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'sn-toggle';
+  toggle.dataset.tip = 'Expand';
+  toggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M9.5 4.5v15"/></svg><span aria-hidden="true">Collapse</span>';
+  head.appendChild(toggle);
+
+  // Open or closed, and whether Work is unfolded, carry over from page to page.
+  // The page's first script already set .nav-open, so nothing moves on load.
+  var work = nav.querySelector('.sn-work'), chev = nav.querySelector('.sn-chev');
+  function open(v, keep) {
+    root.classList.toggle('nav-open', v);
+    toggle.setAttribute('aria-expanded', v);
+    toggle.setAttribute('aria-label', v ? 'Collapse navigation' : 'Expand navigation');
+    if (keep) store('side-open', v ? '1' : '0');
+  }
+  function unfold(v, keep) {
+    work.classList.toggle('open', v);
+    chev.setAttribute('aria-expanded', v);
+    if (keep) store('side-work', v ? '1' : '0');
+  }
+  open(root.classList.contains('nav-open'));
+  unfold(store('side-work') !== '0');
+  toggle.addEventListener('click', function () { open(!root.classList.contains('nav-open'), true); });
+  chev.addEventListener('click', function () { unfold(!work.classList.contains('open'), true); });
+
+  // Where you are
+  function mark(name) {
+    PAGES.forEach(function (p) {
+      var row = nav.querySelector('.sn-' + p[0] + ' .sn-row'), a = row.querySelector('a');
+      row.classList.toggle('on', p[0] === name);
+      if (p[0] === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  var file = location.pathname.split('/').pop();
+  if (/^about/.test(file)) mark('about');
+  else if (/^play/.test(file)) mark('side');
+
+  // On the home page: Home is the dashboard, Work takes over once the case studies are in view
+  document.addEventListener('DOMContentLoaded', function () {
+    var grid = document.getElementById('work');
+    if (!grid || !document.body.classList.contains('home')) return;
+    function where() { mark(grid.getBoundingClientRect().top < innerHeight * .5 ? 'work' : 'home'); }
+    where();
+    addEventListener('scroll', where, { passive: true });
+    addEventListener('resize', where);
+    function go(top, hash) {
+      scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', hash || location.pathname);
+    }
+    nav.querySelector('.sn-home a').addEventListener('click', function (e) { e.preventDefault(); go(0); });
+    nav.querySelector('.sn-work .sn-row a').addEventListener('click', function (e) {
+      e.preventDefault(); open(true, true); unfold(true, true);
+      go(grid.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(grid).scrollMarginTop), '#work');
+    });
+  });
+})();

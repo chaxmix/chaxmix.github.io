@@ -123,3 +123,5 @@ html[data-navcompact] .stage .nav-pill a { padding: 0 18px; width: auto !importa
 .todo li::before { content: counter(todo, decimal-leading-zero); font: var(--text-label); line-height: var(--u); color: var(--faint); }
 .todo b { font-weight: 500; }
 .todo p { grid-column: 2; font: var(--text-small); color: var(--soft); }
+/* Phones: this page runs wider than the case studies, so its header lines up with it and the breadcrumb fits */
+@media (max-width: 480px) { html[data-toc] body:has(.ds) .site-header { width: calc(100% - 2 * var(--u)); } }
