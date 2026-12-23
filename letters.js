@@ -16,7 +16,7 @@ var FALL=450,     // px/s a mid-sized letter levels off at
     MAX=720,      // fastest a letter can be thrown, px/s
     RATE=.66,     // overall speed
     PILL=.12,     // how easily a pill is pushed compared with a letter: lower is heavier
-    LEAN=.65,     // steepest a pill stays tipped, in radians, so its words are never sideways
+    LEAN=.65,     // steepest a pill stays tipped, in radians, so its words are never sideways. Less on short cards
     STEP=1/60;
 
 function TitleLetters(card,opts){
@@ -32,7 +32,7 @@ function TitleLetters(card,opts){
   function size(){var b=card.getBoundingClientRect();W=card.clientWidth||b.width;H=card.clientHeight||b.height;dpr=Math.min(2,devicePixelRatio||1);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);r=Math.max(6,Math.min(10.5,H*.026));}
   function make(){bits=[];var room=W*H*.125,taken=tags.reduce(function(a,t){return a+t.offsetWidth*t.offsetHeight;},0);
-    var n=Math.min(opts.max||190,Math.round(Math.max(room*.45,room-taken*.6)/(Math.PI*r*r))); // the pills take up some of the pile
+    var n=Math.min(opts.max||190,Math.round(Math.max(room*.35,room-taken*.6)/(Math.PI*r*r))); // the pills take up some of the pile
     for(var i=0;i<n;i++){var z=Math.pow(Math.random(),1.3),s=.62+z*.75; // z: 0 small and pale, 1 big
       bits.push({x:W*(.04+Math.random()*.92),y:-r*2-Math.random()*H*1.3,vx:0,vy:200,r:r*s,s:.8+z*.45,k:KEYS[(Math.random()*KEYS.length)|0],
         a:(Math.random()-.5)*1.2,va:0,w:Math.random()*6.283,ws:.7+Math.random()*.9,ci:Math.random()<(opts.color||.13)?5+((Math.random()*12)|0):Math.min(4,(z*5)|0),rest:0,air:1,inside:false});}
@@ -41,7 +41,7 @@ function TitleLetters(card,opts){
   /* ---- Pills: each tag is a capsule (a spine of half-length L with radius r) that can tip and roll into place ---- */
   var list=card.querySelector('.tags'),tags=list?[].slice.call(list.children):[];
   if(list)list.classList.add('falling');
-  function fit(p){p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;p.r=p.h/2;p.L=Math.max(0,p.w/2-p.r);p.im=PILL;p.ii=3*PILL/(p.w*p.w/4+p.r*p.r);} // inverse mass and inertia
+  function fit(p){p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;p.r=p.h/2;p.L=Math.max(0,p.w/2-p.r);p.im=PILL;p.ii=3*PILL/(p.w*p.w/4+p.r*p.r);p.max=Math.min(LEAN,Math.asin(Math.min(1,H*.14/(2*p.L+1))));} // inverse mass and inertia
   function dropPills(){var u=Math.random(),o=tags.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;});pills=[];
     o.forEach(function(k,i){var p={el:tags[k],vx:0,vy:200,a:(Math.random()-.5)*.5,va:0,rest:0,air:1,inside:false,lean:Math.random()<.5?-1:1};fit(p);
       p.x=p.sx=p.w/2+(u+i*.618)%1*Math.max(0,W-p.w);p.y=p.sy=-p.h-p.L*.3-i*H*.2;p.sa=p.a;pills.push(p);});}
@@ -74,9 +74,9 @@ function TitleLetters(card,opts){
           p.vx+=ax;p.vy+=ay;p.va+=(ox*ay-oy*ax)*3/(p.w*p.w/4)*.35;
           throwUp(p,(dx>0?1:-1)*ps*cap*.05*w,ps*cap*TOSS*w*(.18+.4*p.rest));}}
       p.va=Math.max(-5,Math.min(5,p.va));p.sx=p.x;p.sy=p.y;p.sa=p.a;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;
-      var x=Math.abs(p.a)-LEAN;if(x>0)p.a-=(p.a>0?1:-1)*x*.15;});}
+      var x=Math.abs(p.a)-p.max;if(x>0)p.a-=(p.a>0?1:-1)*x*.15;});}
   function pillsSettle(dt){var most=0;pills.forEach(function(p){if(p.y>=p.r)p.inside=true;
-      var mx=p.x-p.sx,my=p.y-p.sy,ma=p.a-p.sa,mv=Math.hypot(mx,my),tip=Math.abs(ma)*(p.L+p.r),ov=Math.hypot(p.vx,p.vy),nv=mv/dt,f=nv>ov&&nv>0?ov/nv:1,on=p.lo||p.hi,set=p.lo&&p.hi&&Math.abs(p.a)<LEAN+.08;
+      var mx=p.x-p.sx,my=p.y-p.sy,ma=p.a-p.sa,mv=Math.hypot(mx,my),tip=Math.abs(ma)*(p.L+p.r),ov=Math.hypot(p.vx,p.vy),nv=mv/dt,f=nv>ov&&nv>0?ov/nv:1,on=p.lo||p.hi,set=p.lo&&p.hi&&Math.abs(p.a)<p.max+.08;
       if(!p.held){var k=on?.8:1;p.vx=mx/dt*f*k;p.vy=my/dt*f*k;p.va=ma/dt*(on?.86:1);}
       if(set&&!p.held&&p.inside&&mv<.45&&tip<.45){p.x=p.sx;p.y=p.sy;p.a=p.sa;p.vx=p.vy=p.va=0;mv=tip=0;}
       p.rest+=((set&&!p.held?1:0)-p.rest)*(set?.15:.08);p.air+=((on?0:1)-p.air)*.08;most=Math.max(most,mv,tip);});return most;}
@@ -137,8 +137,8 @@ function TitleLetters(card,opts){
     for(var i=0;i<bits.length;i++){var b=bits[i];if(b.y<-b.r*2)continue;
       var g=G[b.k],s=2*b.r/Math.max(g[1],g[2])*dpr,an=b.sa+(b.a-b.sa)*q,ca=Math.cos(an)*s,sa=Math.sin(an)*s;
       ctx.setTransform(ca,sa,-sa,ca,dpr*(b.sx+(b.x-b.sx)*q),dpr*(b.sy+(b.y-b.sy)*q));
-      ctx.globalAlpha=.6+.4*b.air;ctx.fillStyle=pal[b.ci<5?b.ci:5+(b.ci-5)%(pal.length-5)];ctx.fill(P[b.k]);} // settled letters sit quieter behind the text
-    ctx.globalAlpha=1;drawPills(q);}
+      ctx.fillStyle=pal[b.ci<5?b.ci:5+(b.ci-5)%(pal.length-5)];ctx.fill(P[b.k]);}
+    drawPills(q);}
   function loop(t){if(!running)return;acc+=Math.min(.05,last?(t-last)/1000:STEP)*rate;last=t;
     var s=0;while(acc>=STEP&&s<5){step(STEP);acc-=STEP;s++;}if(s===5)acc=0;
     if(still>50){draw();running=false;return;}draw(acc/STEP);requestAnimationFrame(loop);}
