@@ -162,7 +162,7 @@
     var d = new Date(document.lastModified); if (isNaN(d)) d = new Date();
     var rev = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
     document.querySelectorAll('[data-rev]').forEach(function (e) { e.textContent = rev; });
-    var SHEETS = ['index.html', 'about.html', 'play.html', 'contact.html', 'realinsight-design-system.html', 'case-study.html', 'nda-case-study.html'];
+    var SHEETS = ['index.html', 'about.html', 'play.html', 'contact.html', 'realinsight-design-system.html', 'case-study-2.html', 'case-study-3.html', 'case-study-4.html', 'nda-case-study.html'];
     var file = location.pathname.split('/').pop() || 'index.html', i = SHEETS.indexOf(file);
     var no = document.body.getAttribute('data-sheet') || String(i < 0 ? 1 : i + 1).padStart(2, '0');
     document.querySelectorAll('[data-sheet-no]').forEach(function (e) { e.textContent = no; });

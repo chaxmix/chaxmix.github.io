@@ -281,6 +281,5 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 }
 @media (max-width: 640px) { @supports (corner-shape: squircle) { .tile, .t-open { border-radius: 34px; } } }
 
-/* Empty case study slot: same size as a cover, dashed like the open dashboard tile */
-.slot { height: calc(15 * var(--u)); border: 1.5px dashed var(--line); border-radius: var(--radius-card); }
-@supports (corner-shape: squircle) { .slot { corner-shape: squircle; border-radius: 44px; } }
+/* Case study without a cover yet: dashed like the open dashboard tile */
+.cover.slot { background: none; border: 1.5px dashed var(--line); }

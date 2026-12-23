@@ -15,7 +15,10 @@
   var PAGES = [['home', 'Home', 'index.html'], ['work', 'Work', 'index.html#work'], ['about', 'About', 'about.html'], ['side', 'Sidequests', 'play.html']];
   // Short names, in the order of the cards on the home page. Add true as a third value for password protected work
   var WORK = [
-    ['RealInsight system', 'work/realinsight-design-system.html']
+    ['RealInsight system', 'work/realinsight-design-system.html'],
+    ['Case study 2', 'work/case-study-2.html'],
+    ['Case study 3', 'work/case-study-3.html'],
+    ['Case study 4', 'work/case-study-4.html']
   ];
   var LOCK = '<svg class="lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" role="img" aria-label="Password protected"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   function arrow(size, d) {
