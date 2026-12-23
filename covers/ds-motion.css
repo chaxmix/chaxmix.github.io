@@ -2,6 +2,7 @@
    3D scene: tokens up close, the camera pulls back as they form a component,
    the page assembles around it, then it resolves into the logo. */
 .dsm { perspective: 900px; overflow: hidden; }
+.cover.dsm { background: #070b10; } /* same dark as the gradient, so no light base color shows along the rounded corners */
 .cover > canvas.shader-bg:not(.blob):not(.badge) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .cover.dsm > .cam:not(.blob):not(.badge) { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
 .dsm .o { position: absolute; left: 0; top: 0; transform-style: preserve-3d; opacity: 0; }
