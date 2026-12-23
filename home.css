@@ -66,6 +66,12 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
   color: var(--soft); font: 500 clamp(10.5px, 1.88cqw, 12px)/22px var(--font); white-space: nowrap;
 }
 @container (max-width: 560px) { .t-intro > * { --tags: 64px; } } /* two rows */
+/* Line under the tags. Left out on phones, where the name needs the height */
+@media (min-width: 641px) {
+  .t-intro .tags { padding-bottom: 16px; border-bottom: 1px solid color-mix(in srgb, var(--soft) 22%, transparent); }
+  .t-intro > * { --tags: 53px; }
+  @container (max-width: 560px) { .t-intro > * { --tags: 81px; } }
+}
 .t-intro::after { content: ""; flex: none; height: calc(var(--pile) - 12px); }
 /* The name and lede sit centered between the tags and the pile */
 .t-intro .wm { margin-top: auto; }
