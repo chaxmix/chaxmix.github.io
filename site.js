@@ -126,7 +126,7 @@ if (form) {
 //    private build scripts pick it up without their own tags.
 (function () {
   var base = (document.querySelector('script[src*="site.js"]').getAttribute('src') || '').replace(/site\.js.*$/, '');
-  var V = '202612112300';
+  var V = '202612230455';
   if (!document.querySelector('link[href*="chat.css"]')) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'chat.css?v=' + V; document.head.appendChild(l);
   }
