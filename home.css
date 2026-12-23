@@ -210,16 +210,12 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
    and a round shadow bites it into a crescent moon (same motion as the old big switch). */
 .t-intro { position: relative; }
 .wm-tg { cursor: pointer; }
-
+.wm-tg .wm-knob { transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
 .wm-tg .wm-bite { transform: translate(var(--b), calc(-1 * var(--b))); transition: transform .7s cubic-bezier(.22, 1, .36, 1) .05s; }
 html[data-theme="dark"] .wm-tg .wm-knob { transform: translateX(var(--dx)); }
 html[data-theme="dark"] .wm-tg .wm-bite { transform: none; }
-.wm-tg .wm-knob { transition: transform .7s cubic-bezier(.22, 1, .36, 1), fill .4s; }
-.wm-tg > rect, .wm-tg .wm-knob { transition-property: transform, fill, stroke; transition-duration: .7s, .4s, .4s; transition-timing-function: cubic-bezier(.22, 1, .36, 1), ease, ease; stroke: transparent; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-html[data-theme="dark"] .wm-tg > rect { fill: var(--track); stroke: var(--line); }
-html[data-theme="dark"] .wm-tg .wm-knob { fill: var(--knob); }
 .wm-mode { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
-.t-intro:has(.wm-mode:focus-visible) .wm-tg > rect { stroke: var(--fg); stroke-width: 40px; }
+.t-intro:has(.wm-mode:focus-visible) .wm-tg rect { stroke: var(--fg); stroke-width: 40px; }
 @media (prefers-reduced-motion: reduce) { .wm-tg .wm-knob, .wm-tg .wm-bite { transition: none; } }
 .t-open .label { font-size: 11px; }
 
