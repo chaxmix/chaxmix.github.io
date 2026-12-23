@@ -13,12 +13,9 @@
     about:'<circle opacity=".4" cx="12" cy="12" r="9.5"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2" d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><path stroke-width="2.6" d="M9 9.5h.01M15 9.5h.01"/></g>',
     side:'<path opacity=".4" d="M6 4h12.3c1.3 0 2 1.5 1.2 2.5L17.3 9.3l2.2 2.8c.8 1 .1 2.5-1.2 2.5H6z"/><path d="M4 4a1.2 1.2 0 0 1 2.4 0v16.8a1.2 1.2 0 0 1-2.4 0z"/>'};
   var PAGES = [['home', 'Home', 'index.html'], ['work', 'Work', 'index.html#work'], ['about', 'About', 'about.html'], ['side', 'Sidequests', 'play.html']];
-  // Short names, in the order of the cards on the home page. true = password protected
+  // Short names, in the order of the cards on the home page. Add true as a third value for password protected work
   var WORK = [
-    ['RealInsight system', 'work/realinsight-design-system.html'],
-    ['Medication tracker', 'work/case-study.html'],
-    ['Internal tools', 'work/nda-case-study.html', true],
-    ['Analytics', 'work/case-study.html']
+    ['RealInsight system', 'work/realinsight-design-system.html']
   ];
   var LOCK = '<svg class="lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" role="img" aria-label="Password protected"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   function arrow(size, d) {

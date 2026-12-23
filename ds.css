@@ -23,7 +23,7 @@
 .tag::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: currentColor; transform: rotate(45deg); }
 .tag.t-token { color: var(--fg); }
 .tag.t-shared { color: var(--ok); }
-.tag.t-oneoff { color: var(--accent-ink); border-color: var(--accent-tint); background: var(--accent-tint); }
+.tag.t-oneoff { color: var(--accent-text); border-color: var(--accent-tint); background: var(--accent-tint); }
 .tag.t-unused { color: var(--faint); }
 .tag-legend { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .tag-legend div { display: flex; align-items: center; gap: 12px; font: var(--text-small); color: var(--soft); }
@@ -75,7 +75,7 @@
 /* Corners */
 .seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); align-self: flex-start; }
 .seg button { font: var(--text-small-medium); height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--soft); }
-.seg button[aria-pressed="true"] { background: var(--bg); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--accent-text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 .corners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--u); }
 .corners figure { display: grid; gap: 12px; }
 .corners .box { height: 144px; background: var(--accent-tint); border: 1.5px solid var(--accent); }
@@ -125,3 +125,5 @@ html[data-navcompact] .stage .nav-pill a { padding: 0 18px; width: auto !importa
 .todo p { grid-column: 2; font: var(--text-small); color: var(--soft); }
 /* Phones: this page runs wider than the case studies, so its header lines up with it and the breadcrumb fits */
 @media (max-width: 480px) { html[data-toc] body:has(.ds) .site-header { width: calc(100% - 2 * var(--u)); } }
+html[data-theme="dark"] .sw { border-color: rgba(255,255,255,.1); }
+html[data-theme="dark"] .stage .nav-pill a[aria-current="page"] { background: #2a2b31; box-shadow: none; }

@@ -142,7 +142,7 @@ if (form) {
   var root = document.documentElement, pill = document.querySelector('.site-header .nav-pill');
   if (root.dataset.nav || !pill || !/\/work\//.test(location.pathname)) return;
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612231640';
+  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612231720';
   document.head.appendChild(css);
   var crumb = document.createElement('nav');
   crumb.className = 'cs-crumb';
@@ -151,6 +151,8 @@ if (form) {
   pill.replaceWith(crumb);
   document.querySelector('.site-header .logo').setAttribute('href', '../index.html');
   root.dataset.nav = 'crumb';
+  var mode; try { mode = localStorage.getItem('color-mode'); } catch (e) {}
+  if (mode !== 'light') root.dataset.theme = 'dark';
 })();
 
 // 8. The Work tab and the logo. Work lands on the work grid below the home

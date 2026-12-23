@@ -67,17 +67,18 @@ const CRUMBS = { 'nda-case-study': 'Internal tools' };
 function lockPage(payload, title, crumb) {
   // Shown to visitors before they enter the password. Only the page title is visible.
   return `<!doctype html>
-<html lang="en" data-nav="crumb">
+<html lang="en" data-theme="dark" data-nav="crumb">
 <head>
   <meta charset="utf-8">
+  <script>try{if(localStorage.getItem('color-mode')==='light')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>${title}</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&family=Google+Sans+Code:wght@500;600&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=202612241430">
-  <link rel="stylesheet" href="../sketch.css?v=202612082110">
+  <link rel="stylesheet" href="../styles.css?v=202612231720">
+  <link rel="stylesheet" href="../sketch.css?v=202612231720">
   <link rel="icon" href="../favicon.svg?v=20261223" type="image/svg+xml">
-  <link rel="stylesheet" href="../nav.css?v=202612231640">
+  <link rel="stylesheet" href="../nav.css?v=202612231720">
 </head>
 <body>
 <header class="site-header">

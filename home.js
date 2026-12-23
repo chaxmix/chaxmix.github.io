@@ -15,7 +15,7 @@
     mode.addEventListener('click', function () {
       var dark = root.getAttribute('data-theme') !== 'dark';
       if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      try { localStorage.setItem('color-mode', dark ? 'dark' : 'light'); } catch (e) {}
       sync();
     });
   }

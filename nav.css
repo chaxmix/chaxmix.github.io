@@ -99,10 +99,10 @@
 /* ---------- Breadcrumb ---------- */
 .cs-crumb { font: var(--text-small-medium); color: var(--soft); white-space: nowrap; min-width: 0; }
 .cs-crumb ol { list-style: none; margin: 0; padding: 0; display: flex; }
-.cs-crumb li + li::before { content: "/"; margin: 0 6px; color: #b4b7c2; }
+.cs-crumb li + li::before { content: "/"; margin: 0 6px; color: var(--faint-2, #b4b7c2); }
 .cs-crumb li:last-child { color: var(--fg); overflow: hidden; text-overflow: ellipsis; }
 .cs-crumb a { color: inherit; text-decoration: none; transition: color .2s; }
-.cs-crumb a:hover { color: var(--accent-ink); }
+.cs-crumb a:hover { color: var(--accent-text); }
 .cs-crumb a:focus-visible { outline-offset: 3px; border-radius: 4px; }
 /* Over the page: a white capsule, so it stays readable while the page scrolls under it */
 html[data-nav="crumb"] .nav-fill { display: none; }

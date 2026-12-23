@@ -1,17 +1,19 @@
 /* Story-led case study (v2): board styles, hero animation, responsive overrides */
-.v2{color:#1d1d1f;font-family:'Google Sans Flex',system-ui,sans-serif}
+.v2{--v-ink:#2D3134;--v-cap:#8a8e9c;--v-rule:#d0d2da;--v-cell:#e6e8ee;--v-shot:#EEEFF2;--v-chip:#fff;--v-edge:rgba(11,11,11,.08);--v-panel:#F4F5F7;
+  --b-brand:#1F8ACA;--b-on:#fff;--b-neutral:#2D3134;--b-neutral-on:#F9F9F9;--b-tonal:rgba(31,138,202,.15);--b-raised:#fff;--b-line:rgba(11,11,11,.12);
+  color:var(--fg);font-family:'Google Sans Flex',system-ui,sans-serif}
 .v2 h2{margin:0;font:var(--text-small-medium);letter-spacing:0;color:var(--soft)}
-.v2 .ri-lead{margin:-12px 0 0;max-width:820px;font:var(--text-lead);letter-spacing:-.025em;color:#1d1d1f;text-wrap:balance}
+.v2 .ri-lead{margin:-12px 0 0;max-width:820px;font:var(--text-lead);letter-spacing:-.025em;color:var(--fg);text-wrap:balance}
 @media (max-width:760px){.v2 .ri-lead{font:var(--text-heading);letter-spacing:-.02em}}
 .v2 h3{margin:0;font:var(--text-heading);letter-spacing:-.02em}
 .v2 p{margin:0;font:var(--text-body);color:var(--fg)}
 .v2 .lede{font:var(--text-large);color:var(--soft)}
-.v2 .mono{font:500 11px/1.4 'Google Sans Code',monospace;letter-spacing:.06em;text-transform:uppercase;color:#8a8e9c}
-.v2 .cap{font:var(--text-small);color:#8a8e9c}
-.v2 .panel{background:#F4F5F7;border-radius:16px;padding:32px}
+.v2 .mono{font:500 11px/1.4 'Google Sans Code',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--v-cap)}
+.v2 .cap{font:var(--text-small);color:var(--v-cap)}
+.v2 .panel{background:var(--v-panel);border-radius:16px;padding:32px}
 .v2 .ds{font-family:'DM Sans',sans-serif}
 .v2 .btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 16px;border-radius:10px;font:500 14px/1 'DM Sans',sans-serif;white-space:nowrap}
-.v2 .shot{border:1.5px dashed #c9ccd6;border-radius:16px;display:grid;place-items:center;color:#8a8e9c;font-size:13px;text-align:center;padding:24px}
+.v2 .shot{border:1.5px dashed var(--toc-line, #c9ccd6);border-radius:16px;display:grid;place-items:center;color:var(--v-cap);font-size:13px;text-align:center;padding:24px}
 /* Intro animation: many buttons into one */
 
 .hx{position:relative;height:460px;width:768px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 15% 10%,#d9ecf8 0%,#eef3f8 45%,#f6f1ee 100%);font-family:'Google Sans Flex',system-ui,sans-serif;color:#2D3134}
@@ -270,7 +272,7 @@ main.ri.v2 > section > div { min-width: 0; }
 /* toc2: vermilion selected text, small squircle marker, no rail, indented subsections */
 .ri-toc ol { border-left: 0; }
 .ri-toc ol > li > a { position: relative; margin-left: 0; padding: 7px 0 7px 18px; border-left: 0; }
-.ri-toc ol > li > a.is-on { color: #C73A17; font-weight: 600; }
+.ri-toc ol > li > a.is-on { color: var(--accent-text); font-weight: 600; }
 /* one diamond marker that flows between sections (JS in realinsight-cs.js sets --y) */
 .ri-toc ol { position: relative; }
 .ri-toc-mark { position: absolute; left: 2px; top: -4px; width: 8px; height: 8px; pointer-events: none; transform: translateY(var(--y, 0px)); opacity: 0; transition: transform .55s cubic-bezier(.3,1.25,.5,1), opacity .2s ease; }
@@ -298,19 +300,19 @@ main.ri.v2 > section > div { min-width: 0; }
 .ri-toc-sub a { transition: color .3s ease, font-weight .3s ease; }
 /* the selected subsection darkens once its branch has finished drawing (down) or retracting (up); is-lit is set in JS */
 .ri-toc-sub a.is-on { color: var(--soft); }
-.ri-toc-sub a.is-on:hover { color: #1d1d1f; }
+.ri-toc-sub a.is-on:hover { color: var(--fg); }
 .ri-toc-sub a.is-lit { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .ri-toc-mark { transition: opacity .2s; } .ri-toc-mark.go b, .ri-toc-mark.go i { animation: none; } }
 .v2 h3[id] { scroll-margin-top: 112px; }
 /* /toc2 */
 /* toc tree */
 .ri-toc-tree { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ri-toc-tree path { fill: none; stroke: #C9CCD3; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset .5s cubic-bezier(.4,0,.2,1); }
+.ri-toc-tree path { fill: none; stroke: var(--toc-line, #C9CCD3); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset .5s cubic-bezier(.4,0,.2,1); }
 @media (prefers-reduced-motion: reduce) { .ri-toc-tree path { transition: none; } }
 
 /* separators between sections, same line as the overview facts row (her call 2026-12-08) */
 main.ri.v2 { gap: 48px; }
-main.ri.v2 > section + section { border-top: 1px solid #ececf1; padding-top: 48px; }
+main.ri.v2 > section + section { border-top: 1px solid var(--line); padding-top: 48px; }
 @media (max-width: 760px) { main.ri.v2 { gap: 36px; } main.ri.v2 > section + section { padding-top: 36px; } }
 
 /* case study cover above the title (her call 2026-12-08), same live cover as the home card */
@@ -319,3 +321,30 @@ main.ri.v2 .ri-cover { height: auto; aspect-ratio: 5 / 2; width: 100%; margin-bo
 main.ri.v2 .ri-cover > .cam { scale: .8; } /* the scene is drawn for the 360px home card; shrink it to fit the banner */
 /* banner breaks out past the text column on wide screens, staying clear of the side nav */
 main.ri.v2 .ri-cover { --bo: clamp(0px, calc((100vw - 1280px) / 2), 80px); width: calc(100% + 2 * var(--bo)); margin-left: calc(-1 * var(--bo)); max-width: none; }
+
+/* Dark mode. The page goes dark; product screenshots and the canvas inside the Figma window keep their real colors.
+   Button samples switch to RealInsight's own dark tokens, the same ones as the Light and dark example. */
+html[data-theme="dark"] {
+  & .v2 {
+    --v-ink: #e6e8ec; --v-cap: #8d93a1; --v-rule: #34363e; --v-cell: #2a2c33; --v-shot: #1b1c21; --v-chip: #24262c; --v-edge: rgba(255,255,255,.1); --v-panel: #17181c;
+    --b-brand: #44A5DE; --b-on: #0B0B0B; --b-neutral: #F6F7F8; --b-neutral-on: #0B0B0B; --b-tonal: rgba(68,165,222,.16); --b-raised: #212427; --b-line: rgba(249,249,249,.14);
+  }
+  & .v2 .ds .btn { border-color: transparent; }
+  & .v2 .bm-sw svg path[stroke] { stroke: rgba(255,255,255,.16); }
+  & .v2 .bm-sw::after { background: #f5f5f7; color: #1d1d1f; }
+  & .v2 .bm > .bm-fit > svg path { stroke: #5d616d; }
+  & .v2 .bm > .bm-fit > svg path.bm-lit { stroke: #c9ccd4; }
+
+  & .hx { background: radial-gradient(120% 90% at 15% 10%, #17303f 0%, #171c23 45%, #1d1917 100%); color: #e6e8ec; }
+  & .hx .w { background: #212226; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.4); }
+  & .hx :is(.bar, .tabs, .pl, .pr, .sec + .sec) { border-color: #34363c; }
+  & .hx :is(.bar, .pl, .rp) { color: #a3a8b2; }
+  & .hx .dots i { background: #44464d; }
+  & .hx :is(.file, .tabs, .ttl, .lb, .fld, .dd, li.on, .kv b) { color: #eceef1; }
+  & .hx .tabs .off { color: #8d93a1; }
+  & .hx .tabs i { background: #eceef1; }
+  & .hx .rp { background: #212226; }
+  & .hx li.on { background: #24404f; }
+  & .hx :is(.fld, .dd) { background: #2e3036; }
+  & .hx .stk i { box-shadow: 0 0 0 1.5px #2e3036, inset 0 0 0 1px rgba(255,255,255,.14); }
+}
