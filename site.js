@@ -16,7 +16,7 @@
 // pill shrinks to fit, with a little bounce. Hovering the pill opens it again.
 (function () {
   var root = document.documentElement;
-  var pill = document.querySelector('.nav-pill');
+  var pill = document.querySelector('.site-header .nav-pill');
   if (!pill) return;
   var ICONS = {
     'index.html': '<rect x="4" y="4.5" width="16" height="11.5" rx="2"/><path d="M2 19.5h20"/>',
@@ -37,6 +37,7 @@
   }
   measure();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener('resize', measure); // the pill is hidden, and can't be measured, while the side nav shows
   root.setAttribute('data-navcompact', '');
   function onScroll() { root.classList.toggle('nav-compact', window.scrollY > 48); }
   onScroll();
@@ -48,7 +49,7 @@
 //    browsers with cross-document view transitions slide it from the old tab
 //    to the new one. Without that support the page just switches as normal.
 (function () {
-  var pill = document.querySelector('.nav-pill');
+  var pill = document.querySelector('.site-header .nav-pill');
   if (!pill) return;
   var bubble = document.createElement('span');
   bubble.className = 'nav-bubble';
@@ -126,7 +127,7 @@ if (form) {
 //    private build scripts pick it up without their own tags.
 (function () {
   var base = (document.querySelector('script[src*="site.js"]').getAttribute('src') || '').replace(/site\.js.*$/, '');
-  var V = '202612230455';
+  var V = '202612231640';
   if (!document.querySelector('link[href*="chat.css"]')) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'chat.css?v=' + V; document.head.appendChild(l);
   }
@@ -135,10 +136,27 @@ if (form) {
   }
 })();
 
+// 7b. Case studies packed by tools/lock.mjs before the breadcrumb existed still
+//     carry the old header once unlocked. Give them the logo and breadcrumb too.
+(function () {
+  var root = document.documentElement, pill = document.querySelector('.site-header .nav-pill');
+  if (root.dataset.nav || !pill || !/\/work\//.test(location.pathname)) return;
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612231640';
+  document.head.appendChild(css);
+  var crumb = document.createElement('nav');
+  crumb.className = 'cs-crumb';
+  crumb.setAttribute('aria-label', 'Breadcrumb');
+  crumb.innerHTML = '<ol><li><a href="../index.html#work">Work</a></li><li aria-current="page">Internal tools</li></ol>';
+  pill.replaceWith(crumb);
+  document.querySelector('.site-header .logo').setAttribute('href', '../index.html');
+  root.dataset.nav = 'crumb';
+})();
+
 // 8. The Work tab and the logo. Work lands on the work grid below the home
 //    dashboard (#work); the logo goes to the very top of home.
 (function () {
-  var work = document.querySelector('.nav-pill a[href$="index.html"]');
+  var work = document.querySelector('.site-header .nav-pill a[href$="index.html"]');
   if (!work) return;
   work.addEventListener('click', function (e) {
     var grid = document.getElementById('work');
