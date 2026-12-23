@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&family=Google+Sans+Code:wght@500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=202612230425">
+  <link rel="stylesheet" href="styles.css?v=202612230530">
   <link rel="stylesheet" href="sketch.css?v=202612082110">
   <link rel="stylesheet" href="toc.css?v=202612082125">
   <link rel="stylesheet" href="ds.css?v=202612082125">
@@ -31,7 +31,7 @@
 <aside class="ri-toc" aria-label="On this page">
   <ol>
     <li><a href="#overview" data-toc="overview">Overview</a></li>
-    <li><a href="#color" data-toc="color">Color</a><div class="ri-toc-sub"><a href="#c-brand" data-toc-sub="c-brand">Brand</a><a href="#c-neutral" data-toc-sub="c-neutral">Neutrals</a><a href="#c-support" data-toc-sub="c-support">Support</a></div></li>
+    <li><a href="#color" data-toc="color">Color</a><div class="ri-toc-sub"><a href="#c-brand" data-toc-sub="c-brand">Brand</a><a href="#c-palette" data-toc-sub="c-palette">Palette</a><a href="#c-neutral" data-toc-sub="c-neutral">Neutrals</a><a href="#c-support" data-toc-sub="c-support">Support</a></div></li>
     <li><a href="#type" data-toc="type">Typography</a><div class="ri-toc-sub"><a href="#t-families" data-toc-sub="t-families">Families</a><a href="#t-scale" data-toc-sub="t-scale">Scale</a></div></li>
     <li><a href="#spacing" data-toc="spacing">Spacing</a></li>
     <li><a href="#corners" data-toc="corners">Corners</a></li>
@@ -65,7 +65,7 @@
   <!-- ======================= COLOR ======================= -->
   <section id="color">
     <h2 class="ds-eyebrow">Color</h2>
-    <p class="ds-lead">Neutral grays with one vermilion accent.</p>
+    <p class="ds-lead">Vermilion leads, three playful colors fill the widgets, and grays do the rest.</p>
     <p>Vermilion comes from the logo. It is used sparingly for the logo, the cursor, selected states and links, so it reads as a signature. Text colors list their contrast on white.</p>
 
     <h3 id="c-brand">Brand</h3>
@@ -75,6 +75,14 @@
       <div class="row"><span class="sw" style="background:var(--accent-tint)"></span><div class="name"><b>Vermilion tint</b><span class="tok">--accent-tint · #FFE9E2</span></div><span class="use">Soft wash behind vermilion. Only used on this page right now.</span><span class="tag t-token">Token</span></div>
       <div class="row"><span class="sw" style="background:#B33212"></span><div class="name"><b>Vermilion pressed</b><span class="tok">#B33212</span></div><span class="use">Primary button hover. Hardcoded in .btn.primary:hover.</span><span class="tag t-oneoff">One-off</span></div>
       <div class="row"><span class="sw txt" style="color:#BD3614;background:rgba(242,84,45,.14)">Aa</span><div class="name"><b>Text selection</b><span class="tok">#BD3614 on accent 14%</span></div><span class="use">::selection everywhere. A third vermilion that sits between accent and ink. <span class="aa">4.8:1</span></span><span class="tag t-oneoff">One-off</span></div>
+    </div>
+
+    <h3 id="c-palette">Palette</h3>
+    <p>Buttons, links and selected states stay vermilion. These three are for widgets and illustrations.</p>
+    <div class="rows">
+      <div class="row"><span class="sw" style="background:var(--cobalt)"></span><div class="name"><b>Cobalt</b><span class="tok">--cobalt · #2F4FD0</span></div><span class="use">The deep color. Hour wedge on the clock. Dark enough for text on white. <span class="aa">6.7:1</span></span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:var(--candy)"></span><div class="name"><b>Candy pink</b><span class="tok">--candy · #FFA8DC</span></div><span class="use">Soft fills. Light and cool enough to sit next to vermilion. As a tint in the falling letters. Never text.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw" style="background:var(--citron)"></span><div class="name"><b>Citron</b><span class="tok">--citron · #D9EE4E</span></div><span class="use">Bright highlights, like the seconds on the clock. Never text.</span><span class="tag t-token">Token</span></div>
     </div>
 
     <h3 id="c-neutral">Neutrals</h3>
@@ -178,6 +186,7 @@
       <div class="row wide"><div class="name"><b>Bounce</b><span class="tok">cubic-bezier(.3, 1.6, .45, 1) · .7s</span></div><span class="use">Nav pill collapsing into icons.</span><span class="tag t-oneoff">One-off</span></div>
       <div class="row wide"><div class="name"><b>Spring</b><span class="tok">cubic-bezier(.3, 1.35, .5, 1) · .18–.55s</span></div><span class="use">Cursor morph and the side nav diamond (1.25 there).</span><span class="tag t-oneoff">One-off</span></div>
       <div class="row wide"><div class="name"><b>Standard</b><span class="tok">cubic-bezier(.4, 0, .2, 1) · .3s</span></div><span class="use">Link underline, logo stroke trace, side nav fold.</span><span class="tag t-oneoff">One-off</span></div>
+      <div class="row wide"><div class="name"><b>Falling letters</b><span class="tok">letters.js</span></div><span class="use">Title card letters that drop, pile up and get tossed by the pointer or a phone tilt. One gravity for everything.</span><span class="tag t-oneoff">One-off</span></div>
       <div class="row wide"><div class="name"><b>Reduced motion</b><span class="tok">prefers-reduced-motion</span></div><span class="use">Turns off every animation and transition site-wide.</span><span class="tag t-shared">Shared</span></div>
     </div>
     <p class="note">The same four curves are retyped in each rule. They are tagged one-off until they become variables.</p>

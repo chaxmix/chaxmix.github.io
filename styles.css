@@ -16,6 +16,9 @@
   --accent: #f2542d;        /* brand vermilion: fills, rules, focus rings, logo */
   --accent-ink: #c73a17;    /* vermilion for text and white-text fills: 5:1 on white */
   --accent-tint: #ffe9e2;   /* soft vermilion wash */
+  --cobalt: #2f4fd0;        /* second color, deep fills. 6.7:1 on white, so it can also be text */
+  --candy: #ffa8dc;         /* candy pink: soft fills. Never text */
+  --citron: #d9ee4e;        /* highlights. Never text */
   --cover-accent: #3b5bff;  /* placeholder product UI inside covers, not brand */
   --ok: #2fb37a;
 
