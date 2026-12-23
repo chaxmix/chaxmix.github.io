@@ -52,12 +52,12 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 /* Intro card */
 .t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 28px; }
 .t-intro .lede { font: var(--text-large); color: var(--soft); }
-/* Intro lockup: UT Gixora outlined to one SVG (no font file ships), lines set flush with dashboard shapes filling the gaps. Scales to the tile width. */
+/* Intro name: "tiffany" in DT Random Display (Duong Tran, free for commercial use), outlined to one SVG so no font file ships. Scales to the tile width. */
 .t-intro .wm { margin: 0; font-size: 65px; line-height: .99; color: var(--fg); }
 .t-intro .wm .wm-p { display: none !important; }
-/* stacked name grows with the card width but never taller than the card allows (viewBox ratio 2.926) */
+/* name grows with the card width but never taller than the card allows (viewBox ratio 5.744) */
 .t-intro { container-type: size; }
-.t-intro .wm .wm-d { width: min(100%, calc((100cqh - 96px) * 2.926)) !important; }
+.t-intro .wm .wm-d { width: min(100%, calc((100cqh - 96px) * 5.744)) !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .t-intro .lede a { color: var(--fg); }
 
@@ -247,7 +247,7 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .tile > .label { left: 14px; top: 12px; font-size: 10px; }
   .t-intro { padding: 18px; gap: 8px; }
   .t-intro .title { font: var(--text-lead); letter-spacing: -.025em; }
-  .t-intro .wm .wm-d { width: min(100%, calc((100cqh - 72px) * 2.926)) !important; }
+  .t-intro .wm .wm-d { width: min(100%, calc((100cqh - 72px) * 5.744)) !important; }
   .t-intro .lede { font: var(--text-small); }
   .t-ask { padding: 0 10px 0 14px; gap: 6px; }
   .t-ask form { height: 44px; padding: 0 4px; gap: 8px; }
