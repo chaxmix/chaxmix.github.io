@@ -4,7 +4,8 @@ Personal product design portfolio. Plain HTML and CSS, no build step, hosted on 
 
 ## Pages
 
-- `index.html` — minimal hero and selected work grid
+- `index.html` — home: the dashboard of tiles
+- `work.html` — the case study cards
 - `work/case-study-2.html` to `case-study-4.html` — empty case study pages
 - `about.html` — bio, experience, skills
 - `play.html` — "Sidequests" in the nav: drawings, side projects and other work outside of work

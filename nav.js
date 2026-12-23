@@ -12,8 +12,8 @@
     work:'<path opacity=".4" d="M8.2 7V6.2A3.2 3.2 0 0 1 11.4 3h1.2a3.2 3.2 0 0 1 3.2 3.2V7h1.7A3.5 3.5 0 0 1 21 10.5V13H3v-2.5A3.5 3.5 0 0 1 6.5 7zm1.9 0h3.8v-.8a1.3 1.3 0 0 0-1.3-1.3h-1.2a1.3 1.3 0 0 0-1.3 1.3z"/><path d="M3 14.5h6.8v.4a2.2 2.2 0 0 0 4.4 0v-.4H21v2.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"/>',
     about:'<circle opacity=".4" cx="12" cy="12" r="9.5"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2" d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><path stroke-width="2.6" d="M9 9.5h.01M15 9.5h.01"/></g>',
     side:'<path opacity=".4" d="M6 4h12.3c1.3 0 2 1.5 1.2 2.5L17.3 9.3l2.2 2.8c.8 1 .1 2.5-1.2 2.5H6z"/><path d="M4 4a1.2 1.2 0 0 1 2.4 0v16.8a1.2 1.2 0 0 1-2.4 0z"/>'};
-  var PAGES = [['home', 'Home', 'index.html'], ['work', 'Work', 'index.html#work'], ['about', 'About', 'about.html'], ['side', 'Sidequests', 'play.html']];
-  // Short names, in the order of the cards on the home page. Add true as a third value for password protected work
+  var PAGES = [['home', 'Home', 'index.html'], ['work', 'Work', 'work.html'], ['about', 'About', 'about.html'], ['side', 'Sidequests', 'play.html']];
+  // Short names, in the order of the cards on the Work page. Add true as a third value for password protected work
   var WORK = [
     ['RealInsight system', 'work/realinsight-design-system.html'],
     ['Case study 2', 'work/case-study-2.html'],
@@ -76,23 +76,9 @@
   var file = location.pathname.split('/').pop();
   if (/^about/.test(file)) mark('about');
   else if (/^play/.test(file)) mark('side');
+  else if (/^work/.test(file)) mark('work');
+  else if (!file || /^index/.test(file)) mark('home');
 
-  // On the home page: Home is the dashboard, Work takes over once the case studies are in view
-  document.addEventListener('DOMContentLoaded', function () {
-    var grid = document.getElementById('work');
-    if (!grid || !document.body.classList.contains('home')) return;
-    function where() { mark(grid.getBoundingClientRect().top < innerHeight * .5 ? 'work' : 'home'); }
-    where();
-    addEventListener('scroll', where, { passive: true });
-    addEventListener('resize', where);
-    function go(top, hash) {
-      scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      history.replaceState(null, '', hash || location.pathname);
-    }
-    nav.querySelector('.sn-home a').addEventListener('click', function (e) { e.preventDefault(); go(0); });
-    nav.querySelector('.sn-work .sn-row a').addEventListener('click', function (e) {
-      e.preventDefault(); open(true, true); unfold(true, true);
-      go(grid.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(grid).scrollMarginTop), '#work');
-    });
-  });
+  // Going to Work unfolds the case studies there
+  nav.querySelector('.sn-work .sn-row a').addEventListener('click', function () { store('side-work', '1'); });
 })();
