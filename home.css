@@ -280,7 +280,3 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .t-contact svg { width: 16px; height: 16px; }
 }
 @media (max-width: 640px) { @supports (corner-shape: squircle) { .tile, .t-open { border-radius: 34px; } } }
-
-/* Empty case study slot: same size as a cover, dashed like the open dashboard tile */
-.slot { height: calc(15 * var(--u)); border: 1.5px dashed var(--line); border-radius: var(--radius-card); }
-@supports (corner-shape: squircle) { .slot { corner-shape: squircle; border-radius: 44px; } }
