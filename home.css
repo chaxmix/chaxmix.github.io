@@ -242,7 +242,6 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .tile > .label { left: 14px; top: 12px; font-size: 10px; }
   .t-intro { padding: 18px; gap: 8px; }
   .t-intro .title { font: var(--text-lead); letter-spacing: -.025em; }
-  .t-intro .wm .wordmark { width: 82% !important; }
   .t-intro .lede { font: var(--text-small); }
   .t-ask { padding: 0 10px 0 14px; gap: 6px; }
   .t-ask form { height: 44px; padding: 0 4px; gap: 8px; }
