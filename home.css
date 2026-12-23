@@ -37,10 +37,10 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
   grid-template-areas:
     "i i i i i i d d d d m m"
     "i i i i i i d d d d s s"
-    "i i i i i i k k a a a a"
-    "t t t p p p k k o o o o"
-    "t t t p p p c c o o o o"
-    "t t t p p p c c o o o o";
+    "i i i i i i w w a a a a"
+    "t t t k k k w w o o o o"
+    "t t t k k k c c o o o o"
+    "t t t k k k c c o o o o";
 }
 .dash > * { min-width: 0; min-height: 0; }
 .tile {
@@ -52,14 +52,13 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
 /* Intro card */
 .t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 28px; }
 .t-intro .lede { font: var(--text-large); color: var(--soft); }
-/* Intro name: "tiffany" in DT Random Display (Duong Tran, free for commercial use), outlined to one SVG so no font file ships. Scales to the tile width. */
-.t-intro .wm { margin: 0; font-size: 65px; line-height: .99; color: var(--fg); }
-.t-intro .wm .wm-p { display: none !important; }
-/* name grows with the card width but never taller than the card allows (viewBox ratio 5.744) */
-.t-intro { container-type: size; }
-.t-intro .wm .wm-d { width: min(100%, calc((100cqh - 96px) * 5.744)) !important; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .t-intro .lede a { color: var(--fg); }
+/* Name: "tiffany" in DT Random Display (Duong Tran, free for commercial use), outlined to one SVG so no
+   font file ships. Fills the card width, but never taller than the card allows (viewBox ratio 5.744). */
+.t-intro { container-type: size; }
+.t-intro .wm { margin: 0; color: var(--fg); }
+.t-intro .wm .wordmark { width: min(100%, calc((100cqh - 96px) * 5.744)) !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Mode switch: a bare oversized pill toggle, no tile around it */
 .t-mode {
@@ -204,7 +203,6 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 /* Open slots: placeholders until she decides what goes there */
 .t-open { grid-area: o; border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
 .t-open.s { grid-area: s; }
-.t-open.p { grid-area: p; }
 .t-open .label { font-size: 11px; }
 
 /* Work grid under the dashboard: full width */
@@ -226,8 +224,8 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
       "a a a a"
       "d d m m"
       "d d k k"
-      "c c k k"
-      "c c t t";
+      "c w k k"
+      "c t t t";
   }
   .t-open { display: none; }
   .t-contact { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; }
@@ -247,7 +245,6 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .tile > .label { left: 14px; top: 12px; font-size: 10px; }
   .t-intro { padding: 18px; gap: 8px; }
   .t-intro .title { font: var(--text-lead); letter-spacing: -.025em; }
-  .t-intro .wm .wm-d { width: min(100%, calc((100cqh - 72px) * 5.744)) !important; }
   .t-intro .lede { font: var(--text-small); }
   .t-ask { padding: 0 10px 0 14px; gap: 6px; }
   .t-ask form { height: 44px; padding: 0 4px; gap: 8px; }
