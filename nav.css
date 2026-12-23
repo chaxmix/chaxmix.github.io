@@ -21,7 +21,9 @@
     main.dash-main { padding-top: 8px; }
 
     /* No container: the nav sits straight on the page background */
-    .dash { margin-left: calc(-1 * var(--u)); }
+    .dash, .home .work-grid { margin-left: calc(-1 * var(--u)); }
+    /* Work lands 8px from the top, where the dashboard sits on Home. The height leaves room to scroll that far. */
+    .home #work { scroll-margin-top: -40px; min-height: calc(100svh + 40px); box-sizing: border-box; }
     .site-header {
       position: fixed; inset: 0 auto 0 0; width: var(--side); height: auto; margin: 0; padding: 20px 12px 12px;
       box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 0; z-index: 10;
