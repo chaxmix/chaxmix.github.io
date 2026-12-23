@@ -35,12 +35,12 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: repeat(6, minmax(0, 1fr));
   grid-template-areas:
-    "i i i i i i d d d d m m"
-    "i i i i i i d d d d s s"
-    "i i i i i i k k a a a a"
-    "t t t p p p k k o o o o"
-    "t t t p p p c c o o o o"
-    "t t t p p p c c o o o o";
+    "t t t p p p d d d d m m"
+    "t t t p p p d d d d s s"
+    "t t t p p p k k a a a a"
+    "i i i i i i k k o o o o"
+    "i i i i i i c c o o o o"
+    "i i i i i i c c o o o o";
 }
 .dash > * { min-width: 0; min-height: 0; }
 .tile {
