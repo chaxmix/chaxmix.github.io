@@ -38,9 +38,9 @@ html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
     "i i i i i i d d d d m m"
     "i i i i i i d d d d s s"
     "i i i i i i w w o o o o"
-    "t t t k k k w w o o o o"
-    "t t t k k k c c o o o o"
-    "t t t k k k c c o o o o";
+    "i i i i i i w w o o o o"
+    "t t t t k k c c o o o o"
+    "t t t t k k c c o o o o";
 }
 .dash > * { min-width: 0; min-height: 0; }
 .tile {
@@ -124,11 +124,11 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 .t-contact a { width: 56px; height: 56px; border-radius: 20px; background: var(--surface); display: grid; place-items: center; color: var(--fg); font: 600 17px/1 var(--font); text-decoration: none; transition: transform .2s; }
 .t-contact a:hover { transform: translateY(-2px); }
 .t-contact svg { width: 20px; height: 20px; }
-/* Short contact tile: the three links sit in a row instead of a column */
+/* The contact tile is wide on desktop, so the three links sit in a row; smaller buttons when it's short */
 @container (max-height: 250px) and (min-width: 150px) {
   .t-contact a { width: 44px; height: 44px; border-radius: 14px; }
 }
-@media (min-width: 900px) and (max-height: 820px) {
+@media (min-width: 900px) {
   .t-contact { flex-direction: row; align-items: flex-end; justify-content: center; gap: 8px; padding: 0 12px 18px; }
 }
 
