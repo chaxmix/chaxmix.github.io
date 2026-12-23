@@ -9,6 +9,7 @@ Personal product design portfolio. Plain HTML and CSS, no build step, hosted on 
 - `work/case-study-2.html` to `case-study-4.html` — empty case study pages
 - `about.html` — bio, experience, skills
 - `play.html` — "Sidequests" in the nav: drawings, side projects and other work outside of work
+- `pages.js` — scrolling past the edge of one page opens the next (order at the top of the file)
 - `contact.html` — contact details and form (not connected yet), linked from the footer
 
 ## Editing
