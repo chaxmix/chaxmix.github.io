@@ -9,6 +9,7 @@
   --bg: #fbfbfd;
   --surface: #ffffff;
   --fg: #1d1d1f;
+  --fg-2: #474c59;          /* a step between fg and soft: display text that should sit back a little (the home name). 8.6:1 on white */
   --faint: #8a8e9c;
   --soft: #6b7386;          /* secondary text: eyebrows, captions, nav tabs, hero subtext. 4.8:1 on white (merged with the old --muted, 2026-12-08) */
   --line: #ececf1;
