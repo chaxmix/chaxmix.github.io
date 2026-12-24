@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="sketch.css?v=202612232015">
   <link rel="stylesheet" href="toc.css?v=202612231720">
   <link rel="stylesheet" href="ds.css?v=202612240025">
+  <link rel="stylesheet" href="ruler.css?v=202612240045">
   <link rel="icon" href="favicon.svg?v=20261223" type="image/svg+xml">
   <link rel="stylesheet" href="nav.css?v=202612232000">
   <script src="nav.js?v=202612232000"></script>
@@ -57,7 +58,7 @@
     <div class="ds-count">
       <div><strong>16</strong><span>Color tokens</span></div>
       <div><strong>2</strong><span>Font families</span></div>
-      <div><strong>12</strong><span>Shared components</span></div>
+      <div><strong>13</strong><span>Shared components</span></div>
       <div><strong>7</strong><span>Items to clean up</span></div>
     </div>
   </section>
@@ -237,6 +238,8 @@
     <div class="comp"><div class="stage"><span class="chat-btn" style="justify-self:center;pointer-events:none" aria-hidden="true"><span class="chat-orb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5C15.15 8.85 15.15 8.85 22.5 12C15.15 15.15 15.15 15.15 12 22.5C8.85 15.15 8.85 15.15 1.5 12C8.85 8.85 8.85 8.85 12 1.5Z"/></svg></span></span></div><div class="info"><h4>Ask button</h4><p>The Ask spark on every page. It sits at the bottom of the left column on wide screens, and in a glass circle at the top right on smaller ones. It opens the Ask Tiffany side panel, which grows straight out of the button and shrinks back into it. Highlighting text anywhere shows an Ask Tiffany chip, and the home page has an Ask tile. All three open the same panel. Replaced the time and weather text, which now live as home page widgets.</p><span class="src">.chat-btn · .chat-panel · .ask-chip · chat.js · chat.css</span><span class="tag t-shared">Shared</span></div></div>
     <div class="comp"><div class="stage"><div class="ri-toc demo" aria-hidden="true"><ol><li><a>Overview</a></li><li><a class="is-on">Foundations</a></li><li><a>Components</a></li><li><a>Result</a></li><span class="ri-toc-mark on" style="--y:48px"><b><i></i></b></span></ol></div></div><div class="info"><h4>Side nav</h4><p>Pinned on the left of long pages at 1100px and wider. A diamond travels to the section in view, and subsections open with branch lines. Pulled out of the case study into its own files so other pages can use it. The case study still has its own copy until it is switched over.</p><span class="src">.ri-toc · toc.css · toc.js</span><span class="tag t-shared">Shared</span></div></div>
 
+    <div class="comp"><div class="stage"><div class="rul demo" aria-hidden="true"><i class="sec" style="top:0px;width:24.1px"></i><i style="top:9px;width:10.8px"></i><i style="top:18px;width:11.6px;background:color-mix(in srgb, var(--fg) 4%, var(--tick))"></i><i style="top:27px;width:13.9px;background:color-mix(in srgb, var(--fg) 12%, var(--tick))"></i><i style="top:36px;width:18.6px;background:color-mix(in srgb, var(--fg) 28%, var(--tick))"></i><i class="sec" style="top:45px;width:39.2px;background:color-mix(in srgb, var(--fg) 52%, var(--tick))"></i><i style="top:54px;width:32.6px;background:color-mix(in srgb, var(--fg) 75%, var(--tick))"></i><i style="top:63px;width:35.5px;background:color-mix(in srgb, var(--fg) 85%, var(--tick))"></i><i style="top:72px;width:32.6px;background:color-mix(in srgb, var(--fg) 75%, var(--tick))"></i><i style="top:81px;width:25.7px;background:color-mix(in srgb, var(--fg) 52%, var(--tick))"></i><i style="top:90px;width:18.6px;background:color-mix(in srgb, var(--fg) 28%, var(--tick))"></i><i class="sec" style="top:99px;width:27.4px;background:color-mix(in srgb, var(--fg) 12%, var(--tick))"></i><i style="top:108px;width:11.6px;background:color-mix(in srgb, var(--fg) 4%, var(--tick))"></i><i style="top:117px;width:10.8px"></i><i style="top:126px;width:10.6px"></i><i style="top:135px;width:10.5px"></i><i class="sec" style="top:144px;width:24.0px"></i></div></div><div class="info"><h4>Page ruler</h4><p>Ticks down the right edge of long pages, at 1100px and wider. A long tick marks where a section starts, and the ticks swell around your position. Hovering names the section and a click jumps to it.</p><span class="src">.rul · ruler.css · ruler.js</span><span class="tag t-shared">Shared</span></div></div>
+
     <h3 id="k-actions">Actions</h3>
     <div class="comp"><div class="stage"><div class="btn-row"><a class="btn primary" href="#k-actions">Primary</a><a class="btn" href="#k-actions">Secondary</a></div></div><div class="info"><h4>Button</h4><p>Capsule button in two styles. Primary is vermilion ink with white text (5.2:1). There is no small size, icon slot or disabled state yet.</p><span class="src">.btn · .btn.primary · .btn-row</span><span class="tag t-shared">Shared</span></div></div>
     <div class="comp"><div class="stage"><p style="color:var(--soft)">Currently: product design <a class="link-hover" data-text="@RealInsight" href="#k-actions">@RealInsight</a></p></div><div class="info"><h4>Inline link</h4><p>On hover the underline draws in from the left and the text turns vermilion in step with it.</p><span class="src">.link-hover</span><span class="note">Used once, in the hero. Contact links use plain vermilion ink instead.</span><span class="tag t-oneoff">One-off</span></div></div>
@@ -285,5 +288,6 @@ document.querySelectorAll('[data-shape]').forEach(function (b) {
 <script src="sketch.js?v=202612231900"></script>
 <script src="weather.js?v=202611252315"></script>
 <script src="glass.js?v=202611252315"></script>
+<script src="ruler.js?v=202612240045"></script>
 </body>
 </html>
