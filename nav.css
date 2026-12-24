@@ -114,11 +114,11 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   background: var(--surface); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(20, 24, 40, .10);
 }
 
-/* With a contents list, from 1101px: logo and breadcrumb straight on the page, the list centered below
+/* With a contents list, from 1101px: logo and breadcrumb straight on the page, the list right below
    them, Ask Tiffany at the bottom. All of it sits in the left margin; the page itself stays centered. */
 @media (min-width: 1101px) {
   html[data-nav="crumb"][data-toc] {
-    --toc-top: max(96px, calc(50vh - 16px * var(--toc-n, 8)));
+    --toc-top: 95px; /* the first name sits level with Home in the main side nav */
 
     .site-header {
       position: fixed; inset: 0 auto 0 0; width: 240px; height: auto; margin: 0; padding: 20px 12px 12px; box-sizing: border-box;
@@ -131,8 +131,10 @@ html[data-nav="crumb"] .site-header .cs-crumb {
     &.chat-open body { padding-right: 0; } /* the chat floats over the page, as it does beside the side nav */
     .ri-layout { padding-top: 24px; }
     main > section, main h3[id] { scroll-margin-top: 32px; }
-    /* Placed by its folded height, so opening a section only grows it downward */
+    /* Starts at a fixed spot, so opening a section only grows it downward */
     .ri-layout > .ri-toc { position: fixed; left: 24px; top: var(--toc-top); width: 184px; margin: 0; padding: 0; display: block; max-height: calc(100vh - var(--toc-top) - 76px); }
+    /* Short windows: tighter rows, so the longest open section still fits */
+    @media (max-height: 680px) { .ri-toc ol > li > a { padding-block: 4px; } }
   }
 }
 
