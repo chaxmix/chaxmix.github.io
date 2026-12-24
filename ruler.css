@@ -1,0 +1,15 @@
+/* Page ruler: ticks down the right edge of long pages that show where you are.
+   ruler.js builds it from the contents list. Hidden where the contents list is. */
+.rul { --tick: #d5d7de; --tick-2: #9a9eab; position: fixed; right: 24px; top: 50%; transform: translateY(-50%); width: 72px; z-index: 5; }
+html[data-theme="dark"] .rul { --tick: #3a3c45; --tick-2: #757a88; }
+@media (max-width: 1100px) { .rul:not(.demo) { display: none; } }
+@media print { .rul { display: none; } }
+/* One link per section, as tall as its stretch of the ruler */
+.rul a { position: absolute; right: 0; width: 100%; display: block; text-decoration: none; }
+.rul a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.rul i { position: absolute; right: 0; height: 1.5px; margin-top: -.75px; border-radius: 2px; background: var(--tick); pointer-events: none; }
+.rul i.sec { background: var(--tick-2); }
+.rul .name { position: absolute; right: 64px; margin-top: -10px; font: var(--text-small-medium); color: var(--fg); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .18s ease; }
+.rul .name.on { opacity: 1; }
+/* Specimen on the design system page */
+.rul.demo { position: relative; right: auto; top: auto; transform: none; height: 144px; }

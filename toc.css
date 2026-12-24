@@ -12,10 +12,10 @@
 .ri-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); display: grid; }
 .ri-toc a { color: var(--soft); text-decoration: none; }
 .ri-toc ol > li > a { display: flex; gap: 10px; align-items: baseline; margin-left: -1px; padding: 7px 0 7px 14px; font: var(--text-small-medium); border-left: 2px solid transparent; transition: color .2s, border-color .2s; }
-.ri-toc ol > li > a span { font: var(--text-label); color: #b4b7c2; transition: color .2s; }
+.ri-toc ol > li > a span { font: var(--text-label); color: var(--faint-2, #b4b7c2); transition: color .2s; }
 .ri-toc ol > li > a:hover { color: var(--fg); }
 .ri-toc ol > li > a.is-on { color: var(--fg); font-weight: 600; border-left-color: var(--accent); }
-.ri-toc ol > li > a.is-on span { color: var(--accent-ink, #C73A17); }
+.ri-toc ol > li > a.is-on span { color: var(--accent-text); }
 .ri-toc-sub { display: none; gap: 6px; padding: 4px 0 10px 40px; }
 .ri-toc li.is-open .ri-toc-sub { display: grid; animation: ri-toc-in .3s ease; }
 @keyframes ri-toc-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -32,7 +32,7 @@
 /* toc2: vermilion selected text, small squircle marker, no rail, indented subsections */
 .ri-toc ol { border-left: 0; }
 .ri-toc ol > li > a { position: relative; margin-left: 0; padding: 7px 0 7px 18px; border-left: 0; }
-.ri-toc ol > li > a.is-on { color: #C73A17; font-weight: 600; }
+.ri-toc ol > li > a.is-on { color: var(--accent-text); font-weight: 600; }
 /* one diamond marker that flows between sections (JS in realinsight-cs.js sets --y) */
 .ri-toc ol { position: relative; }
 .ri-toc-mark { position: absolute; left: 2px; top: -4px; width: 8px; height: 8px; pointer-events: none; transform: translateY(var(--y, 0px)); opacity: 0; transition: transform .55s cubic-bezier(.3,1.25,.5,1), opacity .2s ease; }
@@ -60,12 +60,12 @@
 .ri-toc-sub a { transition: color .3s ease, font-weight .3s ease; }
 /* the selected subsection darkens once its branch has finished drawing (down) or retracting (up); is-lit is set in JS */
 .ri-toc-sub a.is-on { color: var(--soft); }
-.ri-toc-sub a.is-on:hover { color: #1d1d1f; }
+.ri-toc-sub a.is-on:hover { color: var(--fg); }
 .ri-toc-sub a.is-lit { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .ri-toc-mark { transition: opacity .2s; } .ri-toc-mark.go b, .ri-toc-mark.go i { animation: none; } }
 /* /toc2 */
 /* toc tree */
 .ri-toc-tree { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ri-toc-tree path { fill: none; stroke: #C9CCD3; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset .5s cubic-bezier(.4,0,.2,1); }
+.ri-toc-tree path { fill: none; stroke: var(--toc-line, #C9CCD3); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset .5s cubic-bezier(.4,0,.2,1); }
 @media (prefers-reduced-motion: reduce) { .ri-toc-tree path { transition: none; } }
 

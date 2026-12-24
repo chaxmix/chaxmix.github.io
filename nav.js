@@ -1,9 +1,14 @@
 // Side nav for the main pages (html[data-nav="side"]). Styles in nav.css, desktop only.
-// Loaded right after the header, so the nav is there before the page first shows.
-(function () {
+// Loaded in the <head> and called right after the header, so the page never shows
+// without its nav, and moving between pages looks like the nav never left.
+window.pageHeader = function () {
   var root = document.documentElement;
   var head = document.querySelector('.site-header');
   if (!head) return;
+
+  // The Ask button gets its icon and label right away. chat.js adds the rest later
+  var ask = head.querySelector('.chat-btn');
+  if (ask && !ask.firstChild) ask.innerHTML = '<span class="chat-orb">' + '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5C15.15 8.85 15.15 8.85 22.5 12C15.15 15.15 15.15 15.15 12 22.5C8.85 15.15 8.85 15.15 1.5 12C8.85 8.85 8.85 8.85 12 1.5Z"/></svg>' + '</span><span class="chat-ready" aria-hidden="true"><i class="live"></i>Answer ready</span><span class="sn-ask" aria-hidden="true">Ask Tiffany</span>';
 
   if (root.dataset.nav !== 'side') return;
 
@@ -12,13 +17,13 @@
     work:'<path opacity=".4" d="M8.2 7V6.2A3.2 3.2 0 0 1 11.4 3h1.2a3.2 3.2 0 0 1 3.2 3.2V7h1.7A3.5 3.5 0 0 1 21 10.5V13H3v-2.5A3.5 3.5 0 0 1 6.5 7zm1.9 0h3.8v-.8a1.3 1.3 0 0 0-1.3-1.3h-1.2a1.3 1.3 0 0 0-1.3 1.3z"/><path d="M3 14.5h6.8v.4a2.2 2.2 0 0 0 4.4 0v-.4H21v2.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"/>',
     about:'<circle opacity=".4" cx="12" cy="12" r="9.5"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2" d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><path stroke-width="2.6" d="M9 9.5h.01M15 9.5h.01"/></g>',
     side:'<path opacity=".4" d="M6 4h12.3c1.3 0 2 1.5 1.2 2.5L17.3 9.3l2.2 2.8c.8 1 .1 2.5-1.2 2.5H6z"/><path d="M4 4a1.2 1.2 0 0 1 2.4 0v16.8a1.2 1.2 0 0 1-2.4 0z"/>'};
-  var PAGES = [['home', 'Home', 'index.html'], ['work', 'Work', 'index.html#work'], ['about', 'About', 'about.html'], ['side', 'Sidequests', 'play.html']];
-  // Short names, in the order of the cards on the home page. true = password protected
+  var PAGES = [['home', 'Home', 'index.html'], ['work', 'Work', 'work.html'], ['about', 'About', 'about.html'], ['side', 'Sidequests', 'play.html']];
+  // Short names, in the order of the cards on the Work page. Add true as a third value for password protected work
   var WORK = [
     ['RealInsight system', 'work/realinsight-design-system.html'],
-    ['Medication tracker', 'work/case-study.html'],
-    ['Internal tools', 'work/nda-case-study.html', true],
-    ['Analytics', 'work/case-study.html']
+    ['Case study 2', 'work/case-study-2.html'],
+    ['Case study 3', 'work/case-study-3.html'],
+    ['Case study 4', 'work/case-study-4.html']
   ];
   var LOCK = '<svg class="lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" role="img" aria-label="Password protected"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   function arrow(size, d) {
@@ -62,8 +67,8 @@
   }
   open(root.classList.contains('nav-open'));
   unfold(store('side-work') !== '0');
-  toggle.addEventListener('click', function () { open(!root.classList.contains('nav-open'), true); });
-  chev.addEventListener('click', function () { unfold(!work.classList.contains('open'), true); });
+  toggle.addEventListener('click', function () { root.classList.add('nav-live'); open(!root.classList.contains('nav-open'), true); });
+  chev.addEventListener('click', function () { root.classList.add('nav-live'); unfold(!work.classList.contains('open'), true); });
 
   // Where you are
   function mark(name) {
@@ -76,23 +81,9 @@
   var file = location.pathname.split('/').pop();
   if (/^about/.test(file)) mark('about');
   else if (/^play/.test(file)) mark('side');
+  else if (/^work/.test(file)) mark('work');
+  else if (!file || /^index/.test(file)) mark('home');
 
-  // On the home page: Home is the dashboard, Work takes over once the case studies are in view
-  document.addEventListener('DOMContentLoaded', function () {
-    var grid = document.getElementById('work');
-    if (!grid || !document.body.classList.contains('home')) return;
-    function where() { mark(grid.getBoundingClientRect().top < innerHeight * .5 ? 'work' : 'home'); }
-    where();
-    addEventListener('scroll', where, { passive: true });
-    addEventListener('resize', where);
-    function go(top, hash) {
-      scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      history.replaceState(null, '', hash || location.pathname);
-    }
-    nav.querySelector('.sn-home a').addEventListener('click', function (e) { e.preventDefault(); go(0); });
-    nav.querySelector('.sn-work .sn-row a').addEventListener('click', function (e) {
-      e.preventDefault(); open(true, true); unfold(true, true);
-      go(grid.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(grid).scrollMarginTop), '#work');
-    });
-  });
-})();
+  // Going to Work unfolds the case studies there
+  nav.querySelector('.sn-work .sn-row a').addEventListener('click', function () { store('side-work', '1'); });
+};

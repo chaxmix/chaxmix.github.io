@@ -26,7 +26,7 @@
   btn.setAttribute('aria-label', 'Ask Tiffany');
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'tc-chat');
-  btn.innerHTML = '<span class="chat-orb">' + SPARK + '</span><span class="chat-ready" aria-hidden="true"><i class="live"></i>Answer ready</span><span class="sn-ask" aria-hidden="true">Ask Tiffany</span>';
+  if (!btn.querySelector('.chat-orb')) btn.innerHTML = '<span class="chat-orb">' + SPARK + '</span><span class="chat-ready" aria-hidden="true"><i class="live"></i>Answer ready</span><span class="sn-ask" aria-hidden="true">Ask Tiffany</span>';
 
   // ---- Panel ----
   var panel = document.createElement('div');

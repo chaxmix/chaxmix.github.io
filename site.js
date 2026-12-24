@@ -19,7 +19,7 @@
   var pill = document.querySelector('.site-header .nav-pill');
   if (!pill) return;
   var ICONS = {
-    'index.html': '<rect x="4" y="4.5" width="16" height="11.5" rx="2"/><path d="M2 19.5h20"/>',
+    'work.html': '<rect x="4" y="4.5" width="16" height="11.5" rx="2"/><path d="M2 19.5h20"/>',
     'about.html': '<circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.2c.8 1.1 1.9 1.7 3.2 1.7s2.4-.6 3.2-1.7"/><path d="M9.3 9.8h.01M14.7 9.8h.01" stroke-width="2.4"/>',
     'play.html': '<path d="M19.5 4.5c-3.5 1.2-7.4 4.6-9.6 7.6l2 2c3-2.2 6.4-6.1 7.6-9.6z"/><path d="M9.9 12.1c-2.2-.1-3.7 1.3-3.9 3.4-.1 1.4-.8 2.4-2 3 2.7 1.3 6.4.7 7.8-1.4.8-1.2.5-2.6-.6-3.6"/>'
   };
@@ -127,7 +127,7 @@ if (form) {
 //    private build scripts pick it up without their own tags.
 (function () {
   var base = (document.querySelector('script[src*="site.js"]').getAttribute('src') || '').replace(/site\.js.*$/, '');
-  var V = '202612231640';
+  var V = '202612232000';
   if (!document.querySelector('link[href*="chat.css"]')) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'chat.css?v=' + V; document.head.appendChild(l);
   }
@@ -142,53 +142,36 @@ if (form) {
   var root = document.documentElement, pill = document.querySelector('.site-header .nav-pill');
   if (root.dataset.nav || !pill || !/\/work\//.test(location.pathname)) return;
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612231640';
+  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612232000';
   document.head.appendChild(css);
   var crumb = document.createElement('nav');
   crumb.className = 'cs-crumb';
   crumb.setAttribute('aria-label', 'Breadcrumb');
-  crumb.innerHTML = '<ol><li><a href="../index.html#work">Work</a></li><li aria-current="page">Internal tools</li></ol>';
+  crumb.innerHTML = '<ol><li><a href="../work.html">Work</a></li><li aria-current="page">Internal tools</li></ol>';
   pill.replaceWith(crumb);
   document.querySelector('.site-header .logo').setAttribute('href', '../index.html');
   root.dataset.nav = 'crumb';
+  var mode; try { mode = localStorage.getItem('color-mode'); } catch (e) {}
+  if (mode !== 'light') root.dataset.theme = 'dark';
 })();
 
-// 8. The Work tab and the logo. Work lands on the work grid below the home
-//    dashboard (#work); the logo goes to the very top of home.
+// 8. The logo, clicked on home, goes back to the top instead of reloading.
 (function () {
-  var work = document.querySelector('.site-header .nav-pill a[href$="index.html"]');
-  if (!work) return;
-  work.addEventListener('click', function (e) {
-    var grid = document.getElementById('work');
-    if (grid && document.body.classList.contains('home')) {
-      e.preventDefault();
-      grid.scrollIntoView({ behavior: 'smooth' });
-      history.replaceState(null, '', '#work');
-    } else {
-      e.preventDefault();
-      location.href = work.getAttribute('href') + '#work';
-    }
-  });
   var logo = document.querySelector('.site-header .logo');
   if (logo && document.body.classList.contains('home')) logo.addEventListener('click', function (e) {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    history.replaceState(null, '', location.pathname);
   });
 })();
 
 // 9. Home always opens at the top. Browsers restore the old scroll position on
-//    reload (and a reload after the Work tab keeps #work in the address), which
-//    made the dashboard land part way down. Back/forward still restores, and
-//    the Work tab from another page still lands on the work grid.
+//    reload, which made the dashboard land part way down. Back/forward still restores.
 (function () {
   if (!document.body.classList.contains('home')) return;
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   var type = nav ? nav.type : 'navigate';
   if (type === 'back_forward') return;
-  if (type === 'navigate' && location.hash === '#work') return;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   window.scrollTo(0, 0);
   addEventListener('load', function () { window.scrollTo(0, 0); });
   addEventListener('pagehide', function () { if ('scrollRestoration' in history) history.scrollRestoration = 'auto'; });

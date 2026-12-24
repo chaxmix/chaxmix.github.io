@@ -35,7 +35,7 @@
   function hex(s) { s = s.trim().replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(s.substr(i, 2), 16) / 255; }); }
 
   canvases.forEach(function (cv) {
-    var gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    var gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true }); // wheel.js copies the last frame
     if (!gl) return;
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
     var pr = gl.createProgram();

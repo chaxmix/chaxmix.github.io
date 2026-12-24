@@ -1,32 +1,19 @@
-/* Home: a dashboard of widgets that fills the first screen, then the work grid.
+/* Home: a dashboard of widgets that fills the screen. Work: the case study grid, on the same edges.
    Full width with 24px gutters (the nav's edges). Layout is a 12-column,
    6-row grid on wide screens; tiles show craft through visuals, with only a
    small plain label each. */
 
-/* Dark mode (home only for now): the big switch flips these tokens. */
-html[data-theme="dark"] {
-  --bg: #0e0f12; --surface: #17181c; --fg: #f5f5f7; --soft: #9aa0ae; --faint: #7d8392; --line: #2a2b31;
-  --tile2: #1f2025;
-  --fg-2: #c9ccd4;
-  --glass-bg: linear-gradient(180deg, rgba(40,41,47,.75), rgba(30,31,36,.55));
-  --glass-border: #2a2b31;
-  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.35);
-  color-scheme: dark;
-}
-html[data-theme="dark"] .nav-bubble, html[data-theme="dark"] .nav-pill:not(.has-bubble) a[aria-current="page"] { background: #2a2b31; box-shadow: none; }
-html[data-theme="dark"] .live-glass { background: linear-gradient(180deg, rgba(40,41,47,.6), rgba(30,31,36,.4)); }
-/* Logo: the t takes the page color, so it reads as cut out of the vermilion */
-html[data-theme="dark"] .logo .t-glyph { fill: var(--bg); }
 body.home .t-glyph { transition: fill .4s ease; }
 body.home, body.home .tile, body.home .nav-pill { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
 
-/* Home always scrolls, so it needs no reserved scrollbar strip: that strip added ~15px to the dashboard's right edge. */
-html:has(body.home) { scrollbar-gutter: auto; }
-.home main.dash-main {
+/* No reserved scrollbar strip here: that strip added ~15px to the dashboard's right edge. */
+html:has(.dash-main) { scrollbar-gutter: auto; }
+main.dash-main {
   width: calc(100% - 2 * var(--u)); margin-inline: auto;
 }
+.home main.dash-main { padding-bottom: 0; }
 :root { --tile2: #f6f6f9; --track: #f4f4f6; --knob: var(--accent); }
-html[data-theme="dark"] { --track: #141417; --knob: #c4c4c9; }
+html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; --knob: #c4c4c9; }
 
 .dash {
   /* Always exactly the first screen: tiles shrink with the window (her rule). */
@@ -235,9 +222,9 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 .t-open { grid-area: o; border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
 .t-open.s { grid-area: s; }
 
-/* Work grid under the dashboard: full width */
-.home #work { scroll-margin-top: var(--header); padding-top: 48px; }
-.home .work-grid { gap: 32px 8px; }
+/* Work page */
+.dash-main .work-grid { gap: 32px 8px; margin-inline: calc(8px - var(--u)); } /* same outer edges as the dashboard */
+.dash-main .card-meta { padding-inline: 16px; } /* titles line up with the labels inside the tiles, not the cover's edge */
 
 @supports (corner-shape: squircle) {
   .tile, .t-open { corner-shape: squircle; border-radius: 44px; }
@@ -294,3 +281,6 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .t-contact svg { width: 16px; height: 16px; }
 }
 @media (max-width: 640px) { @supports (corner-shape: squircle) { .tile, .t-open { border-radius: 34px; } } }
+
+/* Case study without a cover yet: dashed like the open dashboard tile */
+.cover.slot { background: none; border: 1.5px dashed var(--line); }

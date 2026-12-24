@@ -15,6 +15,7 @@
   --line: #ececf1;
   --accent: #f2542d;        /* brand vermilion: fills, rules, focus rings, logo */
   --accent-ink: #c73a17;    /* vermilion for text and white-text fills: 5:1 on white */
+  --accent-text: #c73a17;   /* vermilion as text only: turns lighter in dark mode, accent-ink stays for fills */
   --accent-tint: #ffe9e2;   /* soft vermilion wash */
   --cobalt: #2f4fd0;        /* second color, deep fills. 6.7:1 on white, so it can also be text */
   --candy: #ffa8dc;         /* candy pink: soft fills. Never text */
@@ -143,12 +144,12 @@ p { margin: 0; }
   text-decoration: none; color: var(--soft); transition: color .2s, background .2s;
 }
 .nav-pill a:hover { color: var(--fg); }
-.nav-pill a[aria-current="page"] { color: #C73A17; }
+.nav-pill a[aria-current="page"] { color: var(--accent-text); }
 /* Fallback when the bubble script didn't run */
 .nav-pill:not(.has-bubble) a[aria-current="page"] { background: rgba(255,255,255,.92); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 .nav-pill a { position: relative; z-index: 1; }
 .nav-bubble { position: absolute; z-index: 0; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 1px 2px rgba(0,0,0,.06); pointer-events: none; view-transition-name: nav-bubble; }
-.nav-pill a[href$="index.html"] { view-transition-name: nav-work; }
+.nav-pill a[href$="work.html"] { view-transition-name: nav-work; }
 .nav-pill a[href$="about.html"] { view-transition-name: nav-about; }
 .nav-pill a[href$="play.html"] { view-transition-name: nav-play; }
 .clock { justify-self: end; font: var(--text-label); color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -253,7 +254,7 @@ main { padding-block: 0 calc(4 * var(--u)); }
 /* Inline link with an underline that draws in on hover (hero "@RealInsight") */
 .link-hover { position: relative; display: inline-block; white-space: nowrap; color: var(--fg); text-decoration: none; background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0% 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s cubic-bezier(.4,0,.2,1); }
 /* Vermilion copy of the text, revealed left to right in step with the underline */
-.link-hover::after { content: attr(data-text); content: attr(data-text) / ""; position: absolute; inset: 0; color: var(--accent-ink); clip-path: inset(0 100% 0 0); transition: clip-path .3s cubic-bezier(.4,0,.2,1); pointer-events: none; }
+.link-hover::after { content: attr(data-text); content: attr(data-text) / ""; position: absolute; inset: 0; color: var(--accent-text); clip-path: inset(0 100% 0 0); transition: clip-path .3s cubic-bezier(.4,0,.2,1); pointer-events: none; }
 .link-hover:hover, .link-hover:focus-visible { background-size: 100% 1.5px; }
 .link-hover:hover::after, .link-hover:focus-visible::after { clip-path: inset(0 0 0 0); }
 
@@ -263,7 +264,7 @@ main { padding-block: 0 calc(4 * var(--u)); }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--u) calc(2 * var(--u)); } /* column gap 2u keeps both columns on dots */
 @media (max-width: 760px) { .work-grid { grid-template-columns: 1fr; } }
 
-.card { display: grid; gap: 0; text-decoration: none; }
+.card { display: grid; align-content: start; gap: 0; text-decoration: none; }
 .cover {
   position: relative; height: calc(15 * var(--u)); max-width: 100%; border-radius: var(--radius-card); overflow: hidden;
   display: grid; place-items: center; background: var(--c-bg, #e3e8ff);
@@ -344,7 +345,7 @@ main { padding-block: 0 calc(4 * var(--u)); }
 .outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) { .outcomes { grid-template-columns: 1fr; } }
 .outcomes div { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: grid; gap: 4px; }
-.outcomes strong { font: var(--text-lead); letter-spacing: -0.025em; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.outcomes strong { font: var(--text-lead); letter-spacing: -0.025em; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 figure { margin: 0; }
 .figure { display: grid; gap: 10px; }
 .figure .frame { aspect-ratio: 16 / 10; max-width: 100%; border-radius: 22px; border: 1px dashed #d6d9e2; background: var(--surface); display: grid; place-items: center; color: var(--faint); font: var(--text-label); }
@@ -354,7 +355,7 @@ figure { margin: 0; }
 .process li { border-top: 2px solid var(--accent); padding-top: 12px; display: grid; gap: 4px; counter-increment: step; }
 .process li::before { content: "Phase " counter(step); font: var(--text-label); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
 blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent); font: var(--text-heading); letter-spacing: -0.02em; max-width: 40ch; }
-.next-cs { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 24px; }
+.next-cs { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 .portrait { aspect-ratio: 4 / 5; max-width: 100%; border-radius: var(--radius-card); background: linear-gradient(160deg, #e7e9ff, #ffe3ef); display: grid; place-items: center; font: var(--text-label); color: var(--soft); }
 .list-rows { display: grid; border-top: 1px solid var(--line); }
@@ -374,18 +375,15 @@ blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent)
 .form-note { color: var(--soft); font: var(--text-small); }
 .channels { display: grid; border-top: 1px solid var(--line); }
 .channels div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 14px; border-bottom: 1px solid var(--line); }
-.channels a { color: var(--accent-ink); text-decoration: none; overflow-wrap: anywhere; }
+.channels div:last-child { border-bottom: 0; }
+.channels a { color: var(--accent-text); text-decoration: none; overflow-wrap: anywhere; }
 .lock-panel { display: grid; gap: 18px; max-width: 560px; padding-block: 40px; }
-.lock-panel a { color: var(--accent-ink); }
+.lock-panel a { color: var(--accent-text); }
 
 .play-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 760px) { .play-grid { grid-template-columns: 1fr 1fr; } }
 .play-grid .tile { aspect-ratio: 1; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; font: var(--text-label); color: var(--faint); }
 
-/* Footer: one quiet line. The design system link sits here until it gets a better home. */
-.site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: var(--u) calc(2 * var(--u)); color: var(--soft); font: var(--text-small); line-height: var(--u); border-top: 1px solid var(--line); }
-.site-footer a { color: var(--soft); text-decoration: none; transition: color .2s; }
-.site-footer a:hover, .site-footer a[aria-current="page"] { color: var(--accent-ink); }
 
 /* ---------- Motion ---------- */
 @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
@@ -418,6 +416,17 @@ blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent)
 ::view-transition-new(root) { animation: vt-in .3s ease both; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
+/* Between Home, Work, About and Sidequests the content turns on a wheel (wheel.js).
+   Only the slices of the two pages show; the full pages stay hidden behind them */
+html.page-scroll { overscroll-behavior-y: contain; }
+html:active-view-transition-type(wheel) {
+  &::view-transition { background: var(--bg); }
+  &::view-transition-group(root) { animation-duration: 2.5s; } /* keeps the transition open; wheel.js ends it */
+  &::view-transition-old(root), &::view-transition-new(root) { animation: none; opacity: 0; }
+  &::view-transition-old(*.slice), &::view-transition-new(*.slice) { animation: none; mix-blend-mode: normal; }
+  &::view-transition-new(*.slice) { opacity: 0; } /* until the wheel starts */
+  &::view-transition-group(page-cursor), &::view-transition-new(page-cursor) { animation: none; }
+}
 /* Page content floats up from the bottom on load. Sections with their own
    scroll-reveal cards are left to those. */
 @keyframes float-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -425,6 +434,8 @@ main > *:not(:has(.reveal)) { animation: float-in .7s cubic-bezier(.2,.8,.2,1) b
 main > *:nth-child(2) { animation-delay: .08s; }
 main > *:nth-child(3) { animation-delay: .16s; }
 main > *:nth-child(n+4) { animation-delay: .24s; }
+html.page-slid main > * { animation: none; }
+html.page-slid .reveal { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
@@ -453,3 +464,24 @@ html .phone { border-radius: 52px; }html .phone .screen { border-radius: 40px; }
 
 /* Text selection: vermilion text on a translucent vermilion tint (4.8:1 on white). */
 ::selection { color: #BD3614; background: rgba(242, 84, 45, .14); }
+
+/* ---------- Dark mode ----------
+   The default on every page (data-theme="dark" on <html>). The big switch on the home page flips it,
+   and the choice carries across pages (localStorage "color-mode", read by each page's first script). */
+html[data-theme="dark"] {
+  --bg: #0e0f12; --surface: #17181c; --fg: #f5f5f7; --soft: #9aa0ae; --faint: #7d8392; --line: #2a2b31;
+  --accent-tint: #3a1d15; --accent-text: #ff7a55; --toc-line: #4a4c55; --faint-2: #5d616d;
+  --fg-2: #c9ccd4;
+  --glass-bg: linear-gradient(180deg, rgba(40,41,47,.75), rgba(30,31,36,.55));
+  --glass-border: #2a2b31;
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+html[data-theme="dark"] .nav-bubble, html[data-theme="dark"] .nav-pill:not(.has-bubble) a[aria-current="page"] { background: #2a2b31; box-shadow: none; }
+html[data-theme="dark"] .live-glass { background: linear-gradient(180deg, rgba(40,41,47,.6), rgba(30,31,36,.4)); }
+/* Logo: the t takes the page color, so it reads as cut out of the vermilion */
+html[data-theme="dark"] .logo .t-glyph { fill: var(--bg); }
+html[data-theme="dark"] .btn:not(.primary) { background: rgba(255,255,255,.06); border-color: #34363e; }
+html[data-theme="dark"] .field :is(input, textarea, select) { border-color: #34363e; }
+html[data-theme="dark"] .portrait { background: linear-gradient(160deg, #23263c, #3a2430); }
+html[data-theme="dark"] ::selection { color: #ffb39b; background: rgba(242, 84, 45, .28); }
