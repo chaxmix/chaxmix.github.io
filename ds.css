@@ -128,3 +128,9 @@ html[data-navcompact] .stage .nav-pill a { padding: 0 18px; width: auto !importa
 @media (max-width: 480px) { html[data-toc] body:has(.ds) .site-header { width: calc(100% - 2 * var(--u)); } }
 html[data-theme="dark"] .sw { border-color: rgba(255,255,255,.1); }
 html[data-theme="dark"] .stage .nav-pill a[aria-current="page"] { background: #2a2b31; box-shadow: none; }
+.sw-control { background: #e3e4ea; }
+html[data-theme="dark"] .sw-control { background: #34363e; }
+.sw.sw-select { color: #bd3614; background: rgba(242,84,45,.14); }
+html[data-theme="dark"] .sw.sw-select { color: #ffb39b; background: rgba(242,84,45,.28); }
+/* Values that differ by mode: only the one in use shows */
+html[data-theme="dark"] .ds .lt, html:not([data-theme="dark"]) .ds .dk { display: none; }
