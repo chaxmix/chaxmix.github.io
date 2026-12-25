@@ -1,14 +1,14 @@
 /* Hovering the name in the title card turns the letters into windows onto deep space.
    The stars sit at real distances behind the letters and the cursor is where you're
    standing, so moving across the name shifts near and far stars by different amounts.
-   The letters themselves never move. Dark mode adds a thin outline. Mouse only. No libraries. */
+   They also drift slowly toward you. The letters themselves never move. Dark mode adds a thin outline. Mouse only. No libraries. */
 (function () {
   var svg = document.querySelector('.t-intro .wordmark');
   if (!svg || !window.Path2D || !window.DOMMatrix) return;
 
   /* ---- Knobs ---- */
-  var MODE = 'look',    // 'look': stars hold still when the cursor does. 'fly': they also drift toward you
-      DEPTH = .6,       // how far everything shifts with the cursor
+  var MODE = 'fly',     // 'fly': stars drift toward you while you hover. 'look': they hold still when the cursor does
+      DEPTH = .35,      // how far everything shifts with the cursor, and how fast it drifts
       SPACE = '#0e0f12', // the dark mode page background (--bg), in both modes
       COUNT = 2000,
       FAR = 14;         // the most distant stars, as a multiple of your distance to the name
@@ -25,14 +25,14 @@
   function between(a, b) { return a + (b - a) * rnd(); }
 
   // x and y are where a star shows from the middle, in px on a 545px wide name. z is its
-  // distance, z0 the distance x and y were set at, m how bright it is.
+  // distance, z0 the distance x and y were set at, m how bright it is, age the seconds since it appeared.
   var stars = [];
-  function scatter() {
-    for (var i = 0; i < COUNT; i++) {
-      var s = { x: between(-420, 420), y: between(-150, 150), z: .2 + (FAR - .2) * Math.pow(rnd(), .8), m: Math.pow(rnd(), 5) };
-      s.z0 = s.z; stars.push(s);
-    }
+  function place(s, age) {
+    s.x = between(-420, 420); s.y = between(-150, 150); s.m = Math.pow(rnd(), 5);
+    s.z = s.z0 = .2 + (FAR - .2) * Math.pow(rnd(), .8); s.age = age;
+    return s;
   }
+  function scatter() { for (var i = 0; i < COUNT; i++) stars.push(place({}, 9)); }
 
   var on = false, shown = 0, toX = 0, toY = 0, eyeX = 0, eyeY = 0, raf = 0, last = 0, k, dpr, W, H, letters, outline;
   function fit() {
@@ -57,7 +57,7 @@
       var x = W / 2 + s.x * grow + eyeX * (1 - near), y = H / 2 + s.y * grow + eyeY * (1 - near);
       if (x < 0 || x > W || y < 0 || y > H) return;
       var light = Math.min(1, .22 + near * 1.1 + s.m * .6);
-      if (MODE === 'fly') light *= Math.min(1, (FAR - s.z) / 1.5) * Math.min(1, s.z / .15); // fade in far away, out up close
+      if (MODE === 'fly') light *= Math.min(1, s.age / 1.5) * Math.min(1, s.z / .15); // new stars fade in, close ones fade out
       c.globalAlpha = light;
       c.beginPath(); c.arc(x, y, (.24 + s.m * .5 + near * .7) * k, 0, 6.3); c.fill();
     });
@@ -65,10 +65,11 @@
     if (outline) { c.strokeStyle = outline; c.lineWidth = 1.25; c.stroke(letters); }
   }
 
-  function fly(dt) {
+  function fly(dt) { // a star that passes you or leaves the view starts again somewhere else, so the sky never thins out
     stars.forEach(function (s) {
-      s.z -= dt * (.12 + DEPTH * .45);
-      if (s.z < .02) { s.z = s.z0 = FAR; s.x = between(-420, 420); s.y = between(-150, 150); }
+      s.z -= dt * (.12 + DEPTH * .45); s.age += dt;
+      var grow = (1 + s.z0) / (1 + s.z);
+      if (s.z < .02 || Math.abs(s.x * grow) > 420 || Math.abs(s.y * grow) > 150) place(s, 0);
     });
   }
 
