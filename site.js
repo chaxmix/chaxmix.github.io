@@ -142,7 +142,7 @@ if (form) {
   var root = document.documentElement, pill = document.querySelector('.site-header .nav-pill');
   if (root.dataset.nav || !pill || !/\/work\//.test(location.pathname)) return;
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612251635';
+  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612251640';
   document.head.appendChild(css);
   var crumb = document.createElement('nav');
   crumb.className = 'cs-crumb';
