@@ -70,7 +70,7 @@
     Object.keys(parts).forEach(function (k) {
       parts[k].hand = clock.querySelectorAll('.hand-' + k);
       parts[k].wedge = clock.querySelectorAll('.w-' + k);
-      parts[k].lap = 0; parts[k].last = null;
+      parts[k].lap = 0; parts[k].to = null;
     });
     var pt = function (r, a) { var t = a * Math.PI / 180; return (100 + r * Math.sin(t)).toFixed(2) + ' ' + (100 - r * Math.cos(t)).toFixed(2); };
     var arc = function (r, a0, a1) {
@@ -81,6 +81,18 @@
     };
     var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false, timeZone: 'America/New_York' });
     var say = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+    // The hand and its wedge are drawn from the same angle in the same frame, so they move as one piece.
+    var EASE = 350, calm = window.matchMedia('(prefers-reduced-motion: reduce)'), start = 0, raf = 0;
+    var step = function (now) {
+      var t = Math.min(1, Math.max(0, (now - start) / EASE)), e = 1 - Math.pow(1 - t, 4);
+      Object.keys(parts).forEach(function (k) {
+        var o = parts[k]; o.at = o.from + (o.to - o.from) * e;
+        var a = o.at % 360, d = Math.floor(o.at / 360) % 2 === 0 ? arc(o.r, 0, a) : arc(o.r, a, 360);
+        o.hand.forEach(function (el) { el.style.transform = 'rotate(' + o.at + 'deg)'; });
+        o.wedge.forEach(function (el) { el.setAttribute('d', d); });
+      });
+      raf = t < 1 && !calm.matches ? requestAnimationFrame(step) : 0;
+    };
     var tick = function () {
       var now = new Date(), p = {};
       fmt.formatToParts(now).forEach(function (x) { p[x.type] = +x.value; });
@@ -89,16 +101,16 @@
       Object.keys(parts).forEach(function (k) {
         var o = parts[k], a = ang[k];
         // hands only ever turn forward: add a lap when the angle wraps past 12
-        if (o.last !== null && a + o.lap * 360 < o.last - 1) o.lap++;
-        o.last = a + o.lap * 360;
-        var d = o.lap % 2 === 0 ? arc(o.r, 0, a) : arc(o.r, a, 360);
-        o.hand.forEach(function (el) { el.style.transform = 'rotate(' + o.last + 'deg)'; });
-        o.wedge.forEach(function (el) { el.setAttribute('d', d); });
+        if (o.to !== null && a + o.lap * 360 < o.to - 1) o.lap++;
+        o.from = o.at; o.to = a + o.lap * 360;
+        if (o.from === undefined || calm.matches) o.from = o.to;
       });
+      start = performance.now();
+      if (!raf) step(start);
       clock.setAttribute('aria-label', 'New York time, ' + say.format(now));
     };
-    tick();
-    setInterval(tick, 1000);
+    // tick on the second itself, so the clock never drifts or skips one
+    (function next() { tick(); setTimeout(next, 1010 - Date.now() % 1000); })();
   }
 
   // ---- Weather in New York (Open-Meteo: free, no key, no cookies; cached 30 min) ----
