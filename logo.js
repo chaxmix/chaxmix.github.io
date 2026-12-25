@@ -11,6 +11,7 @@
   var HELLO = 1500; // ms until the hand goes down again
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var sheet;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   function spring(k, c) { return { x: 0, v: 0, to: 0, step: function (dt) { this.v += ((this.to - this.x) * k - this.v * c) * dt; this.x += this.v * dt; } }; }
 
@@ -98,6 +99,15 @@
       if (on && !calm.matches) run();
     });
     if (logo.matches(':hover')) show();
+
+    // Someone's first visit: say hello once without a hover, so they know it's there
+    if (logo.closest('.site-header') && !calm.matches && !store('said-hello')) setTimeout(function hello() {
+      if (document.hidden) { document.addEventListener('visibilitychange', function () { setTimeout(hello, 600); }, { once: true }); return; }
+      store('said-hello', '1');
+      if (store('said-hello') !== '1') return; // can't remember it, so it would greet on every page
+      show();
+      setTimeout(hide, HELLO + 700);
+    }, document.querySelector('.t-intro') ? 4500 : 1800); // on the homepage, after most of the letters have landed
   }
 
   var im = new Image();

@@ -1,7 +1,7 @@
 // Side nav for the main pages (html[data-nav="side"]). Styles in nav.css, desktop only.
 // Loaded in the <head> and called right after the header, so the page never shows
 // without its nav, and moving between pages looks like the nav never left.
-var LOGO_JS = document.currentScript.src.replace(/nav\.js.*/, 'logo.js?v=202612251630');
+var LOGO_JS = document.currentScript.src.replace(/nav\.js.*/, 'logo.js?v=202612251640');
 // The logo's hover loads after everything else
 addEventListener('load', function () { document.head.appendChild(document.createElement('script')).src = LOGO_JS; });
 window.pageHeader = function () {
