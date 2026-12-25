@@ -79,7 +79,7 @@ function lockPage(payload, title, crumb) {
   <link rel="stylesheet" href="../sketch.css?v=202612232015">
   <link rel="icon" href="../favicon.svg?v=20261223" type="image/svg+xml">
   <link rel="stylesheet" href="../chat.css?v=202612112300">
-  <link rel="stylesheet" href="../nav.css?v=202612251410">
+  <link rel="stylesheet" href="../nav.css?v=202612251415">
   <script src="../nav.js?v=202612251405"></script>
   <link rel="expect" href="#header-ready" blocking="render">
 </head>
