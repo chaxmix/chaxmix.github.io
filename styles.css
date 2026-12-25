@@ -497,6 +497,6 @@ html[data-theme="dark"] ::selection { color: #ffb39b; background: rgba(242, 84, 
 html.on-face .sk-cur { opacity: 0; } /* the drawn cursor would cover the face; the eyes follow it instead */
 .logo.has-face .seal-print { opacity: 1; }
 .logo.has-face .seal-build { display: none; }
-.logo.has-face .t-glyph { transform-origin: 50px 50px; transition: transform .3s cubic-bezier(.34, 1.4, .64, 1), opacity .15s; }
-.logo.face-on .t-glyph { transform: scale(.4); opacity: 0; transition: transform .2s ease-in, opacity .15s; }
+.logo.has-face .t-glyph { transform-origin: 50px 50px; transition: transform .32s .1s cubic-bezier(.34, 1.4, .64, 1); }
+.logo.face-on .t-glyph { transform: scale(0); transition: transform .14s ease-in; }
 @media (prefers-reduced-motion: reduce) { .logo.has-face :is(.seal, .logo-face, .t-glyph) { transition: none; } }

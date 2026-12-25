@@ -1,5 +1,5 @@
-// Logo hover: the "t" makes way for Tiffany's Memoji, who pops up out of the square,
-// flashes a peace sign, then looks toward the cursor. Styles are at the end of styles.css.
+// Logo hover: the "t" shrinks into the middle of the square and Tiffany's Memoji grows out of
+// the same spot, turning to face you. Then it flashes a peace sign and looks toward the cursor. Styles are at the end of styles.css.
 // memoji.webp holds the frames, 12 to a row: 0 to 17 turn from left to right (7 faces forward),
 // 20 to 23 go from a smile to a grin. The hand sits below them.
 (function () {
@@ -40,9 +40,12 @@
       clip.rect(-PAD, -PAD, box, PAD + 26);
       g.save();
       g.clip(clip);
-      var w = SIZE * W / H, y = 43 - SIZE * pop.x; // a little below the edge, so the bounce never shows the ends of the hair
+      var w = SIZE * W / H;
       var f = grin > .05 ? 20 + Math.round(grin * 3) : Math.round(turn);
-      g.drawImage(sheet, (f % 12) * W, Math.floor(f / 12) * H + 1, W, H - 2, 20 - w / 2, y, w, SIZE);
+      g.save();
+      g.translate(20, 21); g.scale(pop.x, pop.x); g.translate(-20, -21); // from the middle of the square
+      g.drawImage(sheet, (f % 12) * W, Math.floor(f / 12) * H + 1, W, H - 2, 20 - w / 2, 43 - SIZE, w, SIZE);
+      g.restore();
       if (hand.x > .01) {
         var s = SIZE / H, hw = HAND[0] * s, hh = HAND[1] * s;
         g.translate(31, 36 + (1 - hand.x) * 28); // turns around the wrist
@@ -55,8 +58,8 @@
     function tick(now) {
       var dt = Math.min(.032, (now - last) / 1000), t = now - since;
       last = now;
-      var hello = on && t > 240 && t < HELLO;
-      pop.to = on ? 1 : 0;
+      var hello = on && t > 300 && t < HELLO;
+      pop.to = on && t > 60 ? 1 : 0; // once the t has almost gone
       hand.to = hello ? 1 : 0;
       for (var i = 0; i < 4; i++) { pop.step(dt / 4); hand.step(dt / 4); }
       if (pop.x < 0) { pop.x = 0; pop.v = 0; }
@@ -71,7 +74,7 @@
 
     function show(e) {
       if (on) return;
-      on = true; look = FRONT; since = performance.now();
+      on = true; look = FRONT; if (pop.x < .05) turn = 0; since = performance.now();
       logo.classList.add('face-on');
       if (calm.matches) { pop.x = hand.x = grin = 1; draw(); return; }
       run();
