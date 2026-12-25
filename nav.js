@@ -12,6 +12,13 @@ window.pageHeader = function () {
 
   if (root.dataset.nav !== 'side') return;
 
+  // Name and role beside the logo. The link's label already says the name to screen readers
+  var me = document.createElement('span');
+  me.className = 'sn-me';
+  me.setAttribute('aria-hidden', 'true');
+  me.innerHTML = 'Tiffany Chang<span>Product Designer</span>';
+  head.querySelector('.logo').appendChild(me);
+
   // Two-tone icons: a pale base shape with one solid detail
   var I={home:'<path opacity=".4" d="M3.5 11.2a3 3 0 0 1 1.06-2.29l5.5-4.67a3 3 0 0 1 3.88 0l5.5 4.67a3 3 0 0 1 1.06 2.29V17.5a3.5 3.5 0 0 1-3.5 3.5H7a3.5 3.5 0 0 1-3.5-3.5z"/><path d="M9 15.5a3 3 0 0 1 6 0V21H9z"/>',
     work:'<path opacity=".4" d="M8.2 7V6.2A3.2 3.2 0 0 1 11.4 3h1.2a3.2 3.2 0 0 1 3.2 3.2V7h1.7A3.5 3.5 0 0 1 21 10.5V13H3v-2.5A3.5 3.5 0 0 1 6.5 7zm1.9 0h3.8v-.8a1.3 1.3 0 0 0-1.3-1.3h-1.2a1.3 1.3 0 0 0-1.3 1.3z"/><path d="M3 14.5h6.8v.4a2.2 2.2 0 0 0 4.4 0v-.4H21v2.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"/>',
