@@ -103,7 +103,7 @@
       if (store('said-hello') !== '1') return; // can't remember it, so it would greet on every page
       show();
       setTimeout(hide, HELLO + 700);
-    }, document.querySelector('.t-intro') ? 4500 : 1800); // on the homepage, after most of the letters have landed
+    }, 600);
   }
 
   var im = new Image();
