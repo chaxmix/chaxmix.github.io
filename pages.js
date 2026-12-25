@@ -10,22 +10,25 @@
   if (here < 0) return;
   root.classList.add('page-scroll');
 
-  var PULL = 140;  // px to scroll past the edge with a wheel or trackpad
+  var PULL = 140;  // px to scroll past the edge with a mouse wheel
+  var GLIDE = 70;  // the same with a trackpad, about one light swipe
   var SWIPE = 70;  // px to drag past the edge on a touch screen
   var PAUSE = 160; // ms without wheel events that ends one gesture
+  var LAND = 500;  // ms after turning a page before another trackpad swipe counts
 
   // How we got here: 'down' or 'up' when the last page was scrolled past its edge
-  var from = null;
+  var from = null, left = 0; // and when, in ms
   try { from = sessionStorage.getItem('page-scroll'); sessionStorage.removeItem('page-scroll'); } catch (e) {}
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   if (nav && nav.type !== 'navigate') from = null;
+  if (from) { from = from.split(' '); left = +from[1] || 0; from = from[0]; }
 
   var leaving = false;
   function go(step) {
     var to = ORDER[here + step];
     if (!to || leaving) return;
     leaving = true;
-    try { sessionStorage.setItem('page-scroll', step > 0 ? 'down' : 'up'); } catch (e) {}
+    try { sessionStorage.setItem('page-scroll', (step > 0 ? 'down ' : 'up ') + Date.now()); } catch (e) {}
     location.href = to;
   }
   addEventListener('pageshow', function (e) { if (e.persisted) { leaving = false; pull = 0; } });
@@ -60,19 +63,38 @@
   // ---- Wheel and trackpad ----
   // One gesture can only do one thing. It moves to the next page only if it began
   // at the edge, and whatever momentum is left when a new page opens is dropped.
-  var last = from ? performance.now() : -1e9, armed = 0, pull = 0, settling = !!from, low = Infinity;
+  // A trackpad keeps sending momentum for a second or more after the fingers lift, so
+  // waiting for a pause would ignore the next swipe. A swipe also counts as new when the
+  // momentum stops short (fingers touched down), or when it had slowed and picks up again.
+  var last = from ? performance.now() : -1e9, armed = 0, way = 0, pull = 0, settling = !!from, first = true;
+  var speed = 0, peak = 0, low = 0, slowed = false; // px per ms
   addEventListener('wheel', function (e) {
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
-    var now = performance.now(), gap = now - last, fresh = gap > PAUSE;
     var size = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
-    var dir = e.deltaY > 0 ? 1 : -1;
-    last = now;
+    var dir = e.deltaY > 0 ? 1 : -1, gap = Math.max(1, e.timeStamp - last), now = size / Math.max(gap, 8);
+    // Browsers report trackpads as exactly 3 wheel units per px, and a mouse wheel in steps of 120
+    var pad = !e.deltaMode && e.wheelDeltaY !== undefined && Math.abs(Math.abs(e.wheelDeltaY) - 3 * size) < 1;
+    var fresh = gap > PAUSE;
+    last = e.timeStamp;
+    if (first && settling && e.timeStamp < 1500) fresh = false; // events pause while a page loads
+    var landed = settling && Date.now() - left > LAND; // the swipe that turned the page is over by now, apart from momentum
+    if (pad && !fresh && !first) {
+      if (dir !== way || (gap > 60 && now < speed * .4)) fresh = true;
+      else {
+        speed += (now - speed) * .4;
+        low = Math.min(low, speed);
+        if (speed < peak * .4) slowed = true;
+        if ((slowed || landed) && speed > low * 2 && speed > .2) fresh = true;
+        else if (speed > peak) { peak = speed; if (!landed) low = speed; } // still speeding up: the same swipe
+      }
+      if (settling && !landed) fresh = false;
+    }
+    if (fresh || first) { speed = peak = low = Math.min(now, size / 16); slowed = false; }
+    first = false; way = dir;
     if (leaving) { e.preventDefault(); return; }
     if (settling) {
-      if (low === Infinity && now < 1500) fresh = false; // events pause while a page loads
-      low = Math.min(low, size);
-      if (!fresh && size < low * 2 + 20) { e.preventDefault(); return; }
-      settling = false; // a pause, or a clear new push
+      if (!fresh) { e.preventDefault(); return; }
+      settling = false;
     }
     if (busy(e.target)) { armed = 0; return; }
     if (fresh) {
@@ -82,7 +104,7 @@
     }
     if (armed !== dir) return;
     pull += size;
-    if (pull >= PULL) go(dir);
+    if (pull >= (pad ? GLIDE : PULL)) go(dir);
   }, { passive: false });
 
   // ---- Touch ----
