@@ -1,11 +1,10 @@
 // Logo hover: the "t" shrinks into the middle of the square and Tiffany's Memoji grows out of
-// the same spot, turning to face you. Then it flashes a peace sign and looks toward the cursor. Styles are at the end of styles.css.
-// memoji.webp holds the frames, 12 to a row: 0 to 17 turn from left to right (7 faces forward),
-// 20 to 23 go from a smile to a grin. The hand sits below them.
+// the same spot, then grins and flashes a peace sign. Styles are at the end of styles.css.
+// memoji.webp holds five frames side by side (a smile, then four steps to a grin) and the hand after them.
 (function () {
-  var file = document.currentScript.src.replace(/logo\.js.*/, 'memoji.webp?v=202612251530');
+  var file = document.currentScript.src.replace(/logo\.js.*/, 'memoji.webp?v=202612251650');
   if (!matchMedia('(hover: hover)').matches) return; // nothing to hover on a phone
-  var W = 133, H = 168, HAND = [49, 72], FRONT = 7;
+  var W = 133, H = 168, HAND = [49, 72];
   var SIZE = 47;   // height of the head, in px, in a 40px logo
   var PAD = 16;    // room around the logo for the head to stick out
   var HELLO = 1500; // ms until the hand goes down again
@@ -26,7 +25,7 @@
     logo.appendChild(cv);
     logo.classList.add('has-face');
 
-    var pop = spring(320, 21), hand = spring(260, 17), grin = 0, turn = FRONT, look = FRONT;
+    var pop = spring(320, 21), hand = spring(260, 17), grin = 0;
     var on = false, since = 0, last = 0, raf = 0;
 
     function draw() {
@@ -42,16 +41,16 @@
       g.save();
       g.clip(clip);
       var w = SIZE * W / H;
-      var f = grin > .05 ? 20 + Math.round(grin * 3) : Math.round(turn);
+      var f = Math.round(grin * 4);
       g.save();
       g.translate(20, 21); g.scale(pop.x, pop.x); g.translate(-20, -21); // from the middle of the square
-      g.drawImage(sheet, (f % 12) * W, Math.floor(f / 12) * H + 1, W, H - 2, 20 - w / 2, 43 - SIZE, w, SIZE);
+      g.drawImage(sheet, f * W, 1, W, H - 2, 20 - w / 2, 43 - SIZE, w, SIZE);
       g.restore();
       if (hand.x > .01) {
         var s = SIZE / H, hw = HAND[0] * s, hh = HAND[1] * s;
         g.translate(31, 36 + (1 - hand.x) * 28); // turns around the wrist
         g.rotate((1 - hand.x) * .9);
-        g.drawImage(sheet, 0, H * 2, HAND[0], HAND[1], -hw / 2, -hh, hw, hh);
+        g.drawImage(sheet, W * 5 + 4, 0, HAND[0], HAND[1], -hw / 2, -hh, hw, hh);
       }
       g.restore();
     }
@@ -66,16 +65,15 @@
       if (pop.x < 0) { pop.x = 0; pop.v = 0; }
       if (hand.x < 0) { hand.x = 0; hand.v = 0; }
       grin += ((hello ? 1 : 0) - grin) * Math.min(1, dt * 14);
-      turn += ((on ? look : FRONT) - turn) * Math.min(1, dt * 10);
       draw();
-      var still = Math.abs(pop.to - pop.x) + Math.abs(pop.v) + Math.abs(hand.to - hand.x) + Math.abs(hand.v) < .01 && Math.abs((on ? look : FRONT) - turn) < .05;
+      var still = Math.abs(pop.to - pop.x) + Math.abs(pop.v) + Math.abs(hand.to - hand.x) + Math.abs(hand.v) < .01;
       raf = still && (!on || t > HELLO + 300) ? 0 : requestAnimationFrame(tick);
     }
     function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
 
     function show(e) {
       if (on) return;
-      on = true; look = FRONT; if (pop.x < .05) turn = 0; since = performance.now();
+      on = true; since = performance.now();
       logo.classList.add('face-on');
       if (calm.matches) { pop.x = hand.x = grin = 1; draw(); return; }
       run();
@@ -95,8 +93,6 @@
     logo.addEventListener('pointermove', function (e) {
       var r = cv.getBoundingClientRect(), d = e.clientX - (r.left + r.right) / 2;
       document.documentElement.classList.toggle('on-face', on && Math.abs(d) < 22); // the drawn cursor would cover the face
-      look = FRONT + (d < 0 ? Math.max(-1, d / 22) * FRONT : Math.min(1, d / 70) * (17 - FRONT));
-      if (on && !calm.matches) run();
     });
     if (logo.matches(':hover')) show();
 

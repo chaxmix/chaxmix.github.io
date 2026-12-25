@@ -494,7 +494,7 @@ html[data-theme="dark"] ::selection { color: #ffb39b; background: rgba(242, 84, 
 .logo.has-face :is(.seal, .logo-face) { transition: scale .35s cubic-bezier(.34, 1.4, .64, 1); }
 .logo.face-on :is(.seal, .logo-face) { scale: 1.12; }
 .logo.has-face:active :is(.seal, .logo-face) { scale: 1; }
-html.on-face .sk-cur { opacity: 0; } /* the drawn cursor would cover the face; the eyes follow it instead */
+html.on-face .sk-cur { opacity: 0; } /* the drawn cursor would cover the face */
 .logo.has-face .seal-print { opacity: 1; }
 .logo.has-face .seal-build { display: none; }
 .logo.has-face .t-glyph { transform-origin: 50px 50px; transition: transform .32s .1s cubic-bezier(.34, 1.4, .64, 1); }
