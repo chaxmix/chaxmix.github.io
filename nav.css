@@ -6,14 +6,14 @@
 
 /* ---------- Side nav ---------- */
 @property --side { syntax: "<length>"; inherits: true; initial-value: 0px; }
-.sn, .sn-ask, .sn-toggle { display: none; }
+.sn, .sn-me, .sn-ask, .sn-toggle { display: none; }
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   html[data-nav="side"] {
     --header: 8px; /* no top bar: the dashboard starts 8px from the top edge */
     --side: 72px; --ease: cubic-bezier(.22, 1, .36, 1); --row: rgba(20, 24, 40, .055); --tree: #c9ccd6;
     &.nav-live { transition: --side .5s var(--ease); }
     /* Nothing in the nav moves until someone opens or closes it on this page */
-    &:not(.nav-live) .site-header :is(.sn-name, .sn-chev, .sn-chev svg, .sn-sub, .sn-ask, .sn-toggle span) { transition: none !important; }
+    &:not(.nav-live) .site-header :is(.sn-me, .sn-name, .sn-chev, .sn-chev svg, .sn-sub, .sn-ask, .sn-toggle span) { transition: none !important; }
     &.nav-open { --side: 240px; }
     &[data-theme="dark"] { --row: rgba(255, 255, 255, .07); --tree: #4a4c55; }
 
@@ -29,7 +29,14 @@
       box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 0; z-index: 10;
     }
     @supports (corner-shape: squircle) { .sn-row, .sn-sub a { border-radius: 20px; corner-shape: squircle; } }
-    .site-header .logo { margin: 0 0 0 4px; flex: none; }
+    .site-header .logo { position: relative; margin: 0 0 0 4px; flex: none; }
+    /* Name and role beside the logo, part of the same link. They fade with the names below.
+       Centered from the top of the capitals to the baseline of the last line, whatever font loads,
+       then 1px lower: the name is bolder and brighter than the role, so true center looks too high */
+    .sn-me { position: absolute; left: 52px; top: calc(50% + 1px); display: block; opacity: 0; visibility: hidden; translate: -6px -50%; white-space: nowrap; font: var(--text-small-medium); line-height: 18px; text-box: trim-both cap alphabetic; color: var(--fg); transition: opacity .12s, translate .3s var(--ease), visibility .12s; }
+    .sn-me::before { content: ""; position: absolute; inset: -7px -4px -5px -14px; } /* the gap beside the logo is part of the link too */
+    .sn-me span { position: relative; display: block; font: var(--text-small); line-height: 18px; color: var(--soft); }
+    &.nav-open .sn-me { opacity: 1; visibility: visible; translate: 0 -50%; transition: opacity .25s .12s, translate .4s .08s var(--ease); }
 
     .sn { display: block; margin: 28px 0 auto; min-height: 0; }
     .sn ul { list-style: none; margin: 0; padding: 0; }

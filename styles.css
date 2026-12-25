@@ -485,3 +485,18 @@ html[data-theme="dark"] .btn:not(.primary) { background: rgba(255,255,255,.06); 
 html[data-theme="dark"] .field :is(input, textarea, select) { border-color: #34363e; }
 html[data-theme="dark"] .portrait { background: linear-gradient(160deg, #23263c, #3a2430); }
 html[data-theme="dark"] ::selection { color: #ffb39b; background: rgba(242, 84, 45, .28); }
+
+/* Logo hover (logo.js): the "t" shrinks away and the Memoji takes its place, drawn on a canvas over the square.
+   Until its picture has loaded, the blueprint hover above still runs. */
+.logo-face { position: absolute; left: 0; top: 0; width: 72px; height: 72px; margin: -16px 0 0 -16px; pointer-events: none; }
+.logo.has-face { position: relative; }
+.logo.has-face, .logo.has-face:hover, .logo.has-face:focus-visible { transform: none; }
+.logo.has-face :is(.seal, .logo-face) { transition: scale .35s cubic-bezier(.34, 1.4, .64, 1); }
+.logo.face-on :is(.seal, .logo-face) { scale: 1.12; }
+.logo.has-face:active :is(.seal, .logo-face) { scale: 1; }
+html.on-face .sk-cur { opacity: 0; } /* the drawn cursor would cover the face */
+.logo.has-face .seal-print { opacity: 1; }
+.logo.has-face .seal-build { display: none; }
+.logo.has-face .t-glyph { transform-origin: 50px 50px; transition: transform .32s .1s cubic-bezier(.34, 1.4, .64, 1); }
+.logo.face-on .t-glyph { transform: scale(0); transition: transform .14s ease-in; }
+@media (prefers-reduced-motion: reduce) { .logo.has-face :is(.seal, .logo-face, .t-glyph) { transition: none; } }

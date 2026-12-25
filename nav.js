@@ -1,6 +1,9 @@
 // Side nav for the main pages (html[data-nav="side"]). Styles in nav.css, desktop only.
 // Loaded in the <head> and called right after the header, so the page never shows
 // without its nav, and moving between pages looks like the nav never left.
+var LOGO_JS = document.currentScript.src.replace(/nav\.js.*/, 'logo.js?v=202612251650');
+// The logo's hover loads after everything else
+addEventListener('load', function () { document.head.appendChild(document.createElement('script')).src = LOGO_JS; });
 window.pageHeader = function () {
   var root = document.documentElement;
   var head = document.querySelector('.site-header');
@@ -11,6 +14,13 @@ window.pageHeader = function () {
   if (ask && !ask.firstChild) ask.innerHTML = '<span class="chat-orb">' + '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5C15.15 8.85 15.15 8.85 22.5 12C15.15 15.15 15.15 15.15 12 22.5C8.85 15.15 8.85 15.15 1.5 12C8.85 8.85 8.85 8.85 12 1.5Z"/></svg>' + '</span><span class="chat-ready" aria-hidden="true"><i class="live"></i>Answer ready</span><span class="sn-ask" aria-hidden="true">Ask Tiffany</span>';
 
   if (root.dataset.nav !== 'side') return;
+
+  // Name and role beside the logo. The link's label already says the name to screen readers
+  var me = document.createElement('span');
+  me.className = 'sn-me';
+  me.setAttribute('aria-hidden', 'true');
+  me.innerHTML = 'Tiffany Chang<span>Product Designer</span>';
+  head.querySelector('.logo').appendChild(me);
 
   // Two-tone icons: a pale base shape with one solid detail
   var I={home:'<path opacity=".4" d="M3.5 11.2a3 3 0 0 1 1.06-2.29l5.5-4.67a3 3 0 0 1 3.88 0l5.5 4.67a3 3 0 0 1 1.06 2.29V17.5a3.5 3.5 0 0 1-3.5 3.5H7a3.5 3.5 0 0 1-3.5-3.5z"/><path d="M9 15.5a3 3 0 0 1 6 0V21H9z"/>',
