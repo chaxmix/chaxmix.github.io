@@ -34,7 +34,8 @@
        Centered from the top of the capitals to the baseline of the last line, whatever font loads,
        then 1px lower: the name is bolder and brighter than the role, so true center looks too high */
     .sn-me { position: absolute; left: 52px; top: calc(50% + 1px); display: block; opacity: 0; visibility: hidden; translate: -6px -50%; white-space: nowrap; font: var(--text-small-medium); line-height: 18px; text-box: trim-both cap alphabetic; color: var(--fg); transition: opacity .12s, translate .3s var(--ease), visibility .12s; }
-    .sn-me span { display: block; font: var(--text-small); line-height: 18px; color: var(--soft); }
+    .sn-me::before { content: ""; position: absolute; inset: -7px -4px -5px -14px; } /* the gap beside the logo is part of the link too */
+    .sn-me span { position: relative; display: block; font: var(--text-small); line-height: 18px; color: var(--soft); }
     &.nav-open .sn-me { opacity: 1; visibility: visible; translate: 0 -50%; transition: opacity .25s .12s, translate .4s .08s var(--ease); }
 
     .sn { display: block; margin: 28px 0 auto; min-height: 0; }
