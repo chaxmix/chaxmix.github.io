@@ -91,8 +91,8 @@
     logo.addEventListener('focus', function () { if (logo.matches(':focus-visible')) show(); });
     logo.addEventListener('blur', hide);
     logo.addEventListener('pointermove', function (e) {
-      var r = cv.getBoundingClientRect(), d = e.clientX - (r.left + r.right) / 2;
-      document.documentElement.classList.toggle('on-face', on && Math.abs(d) < 22); // the drawn cursor would cover the face
+      var r = cv.getBoundingClientRect(), d = e.clientX - (r.left + r.right) / 2, h = e.clientY - (r.top + r.bottom) / 2;
+      document.documentElement.classList.toggle('on-face', on && Math.abs(d) < 22 && Math.abs(h) < 25); // the drawn cursor would cover the face
     });
     if (logo.matches(':hover')) show();
 

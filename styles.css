@@ -490,6 +490,7 @@ html[data-theme="dark"] ::selection { color: #ffb39b; background: rgba(242, 84, 
    Until its picture has loaded, the blueprint hover above still runs. */
 .logo-face { position: absolute; left: 0; top: 0; width: 72px; height: 72px; margin: -16px 0 0 -16px; pointer-events: none; }
 .logo.has-face { position: relative; }
+.site-header .logo.has-face::before { content: ""; position: absolute; inset: -12px; } /* the hover starts a little before the logo */
 .logo.has-face, .logo.has-face:hover, .logo.has-face:focus-visible { transform: none; }
 .logo.has-face :is(.seal, .logo-face) { transition: scale .35s cubic-bezier(.34, 1.4, .64, 1); }
 .logo.face-on :is(.seal, .logo-face) { scale: 1.12; }
