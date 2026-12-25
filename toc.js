@@ -95,9 +95,12 @@
       clearTimeout(gone); svg.classList.remove('out');
       svg.innerHTML = '';
       box = a.parentElement.querySelector('.ri-toc-sub'); clip();
-      const x = 6, y0 = Math.round(off(a)[1] + a.offsetHeight / 2) + 8, r = 12, k = .2;
+      // measure where things come to rest: subsections above that are still folding away won't be there
+      let fold = 0;
+      for (let li = a.parentElement.previousElementSibling; li; li = li.previousElementSibling) { const b = li.querySelector('.ri-toc-sub'); if (b) fold += b.offsetHeight; }
+      const x = 6, y0 = Math.round(off(a)[1] - fold + a.offsetHeight / 2) + 8, r = 12, k = .2;
       subs.forEach(s => {
-        const [sx, sy] = off(s), y = Math.round(sy + s.offsetHeight / 2), x2 = sx - 8;
+        const [sx, sy] = off(s), y = Math.round(sy - fold + s.offsetHeight / 2), x2 = sx - 8;
         const p = document.createElementNS(NS, 'path');
         // squircle elbow: long, continuous-curvature bend (control points pulled toward the corner)
         p.setAttribute('d', `M${x},${y0} V${y - r} C${x},${y - r * k} ${x + r * k},${y} ${x + r},${y} H${x2}`);

@@ -118,7 +118,14 @@ html[data-nav="crumb"] .site-header .cs-crumb {
    them, Ask Tiffany at the bottom. All of it sits in the left margin; the page itself stays centered. */
 @media (min-width: 1101px) {
   html[data-nav="crumb"][data-toc] {
-    --toc-top: max(96px, calc(50vh - 16px * var(--toc-n, 8)));
+    /* The list sits in the middle of the window and never shifts: it is centered on the height halfway between all folded
+       and its longest section open. In shorter windows it starts higher, so that section always fits above Ask Tiffany.
+       --toc-n is how many sections the page has, --toc-sub the most subsections in one of them (set on <html>). */
+    --toc-row: 34px;
+    --toc-fold: calc(var(--toc-n, 8) * var(--toc-row));
+    --toc-more: calc(var(--toc-sub, 0) * 31px);
+    --toc-top: max(80px, min(50vh - var(--toc-fold) / 2 - var(--toc-more) / 4, 100vh - 84px - var(--toc-fold) - var(--toc-more)));
+    @media (max-height: 680px) { --toc-row: 28px; }
 
     .site-header {
       position: fixed; inset: 0 auto 0 0; width: 240px; height: auto; margin: 0; padding: 20px 12px 12px; box-sizing: border-box;
@@ -131,8 +138,9 @@ html[data-nav="crumb"] .site-header .cs-crumb {
     &.chat-open body { padding-right: 0; } /* the chat floats over the page, as it does beside the side nav */
     .ri-layout { padding-top: 24px; }
     main > section, main h3[id] { scroll-margin-top: 32px; }
-    /* Placed by its folded height, so opening a section only grows it downward */
     .ri-layout > .ri-toc { position: fixed; left: 24px; top: var(--toc-top); width: 184px; margin: 0; padding: 0; display: block; max-height: calc(100vh - var(--toc-top) - 76px); }
+    /* Short windows: tighter rows, so the longest open section still fits */
+    @media (max-height: 680px) { .ri-toc ol > li > a { padding-block: 4px; } }
   }
 }
 
