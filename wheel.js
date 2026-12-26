@@ -1,5 +1,6 @@
 // The turn between Home, Work, About and Sidequests. The four pages sit on one big wheel:
 // the content bends around it as it turns and lies flat again when the next page arrives.
+// When a scroll started it, the turn carries on from where the scroll left the page, at its speed.
 // The side nav stays still. Loaded in the <head> after pages.js, before the page first shows.
 //
 // A browser can't bend a page, so the content is cut into thin slices and each slice sits at
@@ -9,8 +10,8 @@
   var ORDER = ['index.html', 'work.html', 'about.html', 'play.html']; // same order as pages.js and the side nav
   var CURVE = .5;   // how far the content bends: 0 is flat, 1 wraps around a wheel about as tall as the window
   var TIME = 1000;  // ms for one turn
+  var EASE = 7.5;   // how eagerly it heads for the next page: higher is quicker
   var GAP = 40;     // px between two pages on the wheel
-  var WAIT = 400;   // ms at most to wait for the next page's scripts before turning
 
   var root = document.documentElement;
   var here = ORDER.indexOf(location.pathname.split('/').pop() || 'index.html');
@@ -52,7 +53,7 @@
     var moving = main.getAnimations({ subtree: true }).filter(function (m) { return m.animationName && !m.effect.pseudoElement; });
     slices.forEach(function (s) {
       var copy = main.cloneNode(true);
-      copy.style.cssText += ';position:absolute;margin:0;box-sizing:border-box;max-width:none;width:' + b.width + 'px;height:' + b.height +
+      copy.style.cssText += ';position:absolute;translate:none;margin:0;box-sizing:border-box;max-width:none;width:' + b.width + 'px;height:' + b.height +
         'px;left:' + (b.left - a.x) + 'px;top:' + (b.top - s.y) + 'px';
       s.el.replaceChildren(copy);
       s.nodes = [copy].concat([].slice.call(copy.querySelectorAll('*')));
@@ -102,6 +103,8 @@
       if (stale) { stale = false; from = fill(); } else paint(from);
       requestAnimationFrame(tick);
     })();
+    // Scripts have run by then, and may have drawn or moved things
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { stale = true; }, { once: true });
     return function () { on = false; watch.disconnect(); };
   }
 
@@ -117,19 +120,24 @@
     };
   }
 
-  // dir is 1 for a page further down, -1 for one further up. Resolves when the wheel stops
-  function turn(dir) {
+  // dir is 1 for a page further down, -1 for one further up. `by` is how far the scroll had already
+  // moved the old page, in px, and `speed` how fast, in px per ms. Resolves when the wheel stops
+  function turn(dir, by, speed) {
     var h = area().h, n = slices.length, step = h + GAP, FRAMES = 48, bend = 0, out = [], into = [], i, f;
+    var start = Math.min(.45, Math.max(0, by / step)), left = 1 - start, v = Math.min(EASE * left * .9, Math.max(0, speed * 1000 / step));
     for (i = 0; i < n; i++) { out.push([]); into.push([]); }
     for (f = 0; f <= FRAMES; f++) {
-      var t = f / FRAMES, q = clamp(t / .9), at = q < .5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2;
+      // Like a spring that never swings past: no sudden push at the start, a long soft landing
+      var t = f / FRAMES, s = t * TIME / 1000;
+      var at = 1 - (left + (EASE * left - v) * s) * Math.exp(-EASE * s) * (1 - Math.pow(t, 6));
       // Bends as soon as the wheel leaves a page, relaxes a little after it reaches the next
-      var away = Math.min(1, Math.min(at, 1 - at) / .3), want = away * away * (3 - 2 * away);
+      var away = Math.min(1, Math.min(at - start, 1 - at) / .3), want = away * away * (3 - 2 * away);
       bend = Math.max(want, bend * Math.exp(-(TIME / FRAMES) / 110)) * (1 - Math.pow(clamp((t - .85) / .15), 2));
       for (i = 0; i < n; i++) {
         var rest = slices[i].y + slices[i].h / 2 - h / 2;
-        out[i].push(place(rest - dir * at * step, rest, bend * CURVE, h));
-        into[i].push(place(rest + dir * (1 - at) * step, rest, bend * CURVE, h));
+        // The next page comes in from just out of sight, however far the old one had moved
+        out[i].push(place(rest - dir * (at - start) * step, rest, bend * CURVE, h));
+        into[i].push(place(rest + dir * (1 - at) / left * step, rest, bend * CURVE, h));
       }
     }
     var last;
@@ -162,14 +170,14 @@
 
   // ---- Leaving ----
   addEventListener('pageswap', function (e) {
-    var dot = document.querySelector('.sk-cur.on'), box = null;
+    var dot = document.querySelector('.sk-cur.on'), box = null, roll = window.pageRoll || { at: 0, speed: 0 };
     if (e.viewTransition && !still.matches) {
       root.classList.add('page-slid'); // copies must not float in again
       box = cut('page-out-');
       fill();
     }
     // The browser can hide where a visit came from, so leave a note for the next page
-    try { sessionStorage.setItem('page-from', JSON.stringify({ page: here, time: Date.now(), cursor: dot ? dot.style.transform : '' })); } catch (x) {}
+    try { sessionStorage.setItem('page-from', JSON.stringify({ page: here, time: Date.now(), by: roll.at, speed: roll.speed, cursor: dot ? dot.style.transform : '' })); } catch (x) {}
     addEventListener('pageshow', function () { // back button: the page returns as it was left
       if (box) box.remove();
     }, { once: true });
@@ -182,17 +190,23 @@
     if (!vt || !vt.types || still.matches || !note || note.page === here || Date.now() - note.time > 8000) return;
     vt.types.add('wheel');
     root.classList.add('page-slid'); // the wheel replaces the usual float-in
-    var box = cut('page-in-'), stop = null, release = note.cursor ? cursor(note.cursor) : null;
-    var ready = new Promise(function (ok) {
-      if (document.readyState !== 'loading') return ok();
-      document.addEventListener('DOMContentLoaded', ok, { once: true });
-      setTimeout(ok, WAIT);
-    });
-    Promise.all([vt.ready, ready])
-      .then(function () { stop = mirror(); return turn(here > note.page ? 1 : -1); })
+    var box = cut('page-in-'), stop = null, over = false, release = note.cursor ? cursor(note.cursor) : null;
+    var dir = here > note.page ? 1 : -1;
+    vt.ready.then(function () {
+      // Start right away, so the page never stands still halfway. A page that's still loading is
+      // copied into its slices as soon as its content is there, while they are still out of sight
+      (function look() {
+        var main = document.querySelector('main');
+        if (over) return;
+        if (!main || (document.readyState === 'loading' && !main.nextElementSibling)) { requestAnimationFrame(look); return; }
+        if (window.pageRoll && pageRoll.up) scrollTo({ top: root.scrollHeight, behavior: 'instant' }); // you come in at the bottom
+        stop = mirror();
+      })();
+      return turn(dir, dir * note.by || 0, dir * note.speed || 0);
+    })
       .catch(function () {}) // skipped, for example when the window is resized
       .then(function () { vt.skipTransition(); });
-    function clear() { if (stop) stop(); if (release) release(); box.remove(); }
+    function clear() { over = true; if (stop) stop(); if (release) release(); box.remove(); }
     vt.finished.then(clear, clear);
   });
 })();

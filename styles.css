@@ -412,7 +412,7 @@ blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent)
 /* Show only the new header during the switch. Stacking the old and new
    snapshots doubled the nav's shadow for a moment. */
 ::view-transition-old(site-header) { display: none; }
-::view-transition-old(nav-work), ::view-transition-old(nav-about), ::view-transition-old(nav-play) { animation-duration: .25s; }
+::view-transition-old(nav-home), ::view-transition-old(nav-work), ::view-transition-old(nav-about), ::view-transition-old(nav-play) { animation-duration: .25s; }
 ::view-transition-old(root) { animation: vt-out .2s ease both; }
 ::view-transition-new(root) { animation: vt-in .3s ease both; }
 @keyframes vt-out { to { opacity: 0; } }
@@ -427,6 +427,11 @@ html:active-view-transition-type(wheel) {
   &::view-transition-old(*.slice), &::view-transition-new(*.slice) { animation: none; mix-blend-mode: normal; }
   &::view-transition-new(*.slice) { opacity: 0; } /* until the wheel starts */
   &::view-transition-group(page-cursor), &::view-transition-new(page-cursor) { animation: none; }
+  /* The pages pass under the nav, as they do when you scroll */
+  &::view-transition-group(site-header) { z-index: 1; }
+  &::view-transition-group(nav-bubble) { z-index: 2; }
+  &::view-transition-group(nav-home), &::view-transition-group(nav-work), &::view-transition-group(nav-about), &::view-transition-group(nav-play) { z-index: 3; }
+  &::view-transition-group(page-cursor) { z-index: 4; }
 }
 /* Page content floats up from the bottom on load. Sections with their own
    scroll-reveal cards are left to those. */

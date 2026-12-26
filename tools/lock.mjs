@@ -75,7 +75,7 @@ function lockPage(payload, title, crumb) {
   <meta name="robots" content="noindex">
   <title>${title}</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&family=Google+Sans+Code:wght@500;600&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=202612252000">
+  <link rel="stylesheet" href="../styles.css?v=202612252030">
   <link rel="stylesheet" href="../sketch.css?v=202612232015">
   <link rel="icon" href="../favicon.svg?v=20261223" type="image/svg+xml">
   <link rel="stylesheet" href="../chat.css?v=202612112300">
