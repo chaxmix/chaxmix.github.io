@@ -116,7 +116,7 @@
 .cs-crumb a:hover { color: var(--accent-text); }
 .cs-crumb a:focus-visible { outline-offset: 3px; border-radius: 4px; }
 /* Over the page: a white capsule, so it stays readable while the page scrolls under it */
-html[data-nav="crumb"] .nav-fill { display: none; }
+@media (min-width: 1101px) { html[data-nav="crumb"] .nav-fill { display: none; } } /* narrower, the page scrolls under the logo and breadcrumb, so keep the blur */
 html[data-nav="crumb"] .site-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
 html[data-nav="crumb"] .site-header .cs-crumb {
   justify-self: start; max-width: 100%; box-sizing: border-box; padding: 13px 18px; border-radius: 999px;

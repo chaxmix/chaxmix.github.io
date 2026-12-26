@@ -195,6 +195,8 @@ main.ri.v2 > section > div { min-width: 0; }
 #started figure[style*="grid-area: req"] img { width: 159% !important; left: 10.6% !important; top: 12.5% !important; }
 #started figure[style*="grid-area: plan"] img { width: 123.3% !important; height: 92.2% !important; left: 10.6% !important; top: 12.5% !important; }
 
+/* Captions that point left and right say above and below once the panels stack */
+@media (min-width: 641px) { .v2 .cap .narrow { display: none; } }
 /* Phones */
 @media (max-width: 640px) {
   main.ri.v2 { gap: 72px; }
@@ -205,9 +207,10 @@ main.ri.v2 > section > div { min-width: 0; }
   .v2-found .panel > div[style*="display: flex; gap: 16px"] { flex-direction: column; }
   .v2-found .panel > div[style*="64px 1fr"] { grid-template-columns: 48px 1fr !important; }
   #started [style*="grid-template-areas"] { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: 'schema' 'req' 'plan' !important; }
-  #started figure[style*="grid-area: req"], #started figure[style*="grid-area: plan"] { aspect-ratio: 768 / 560; }
-  #started figure[style*="grid-area: req"] img { width: 80% !important; left: 8% !important; top: 10% !important; }
-  #started figure[style*="grid-area: plan"] img { width: 80% !important; height: auto !important; left: 8% !important; top: 10% !important; }
+  #started figure[style*="grid-area: req"], #started figure[style*="grid-area: plan"] { height: auto !important; aspect-ratio: 1.53; }
+  #started figure[style*="grid-area: req"] img { width: 84% !important; left: 8% !important; top: 12.3% !important; }
+  #started figure[style*="grid-area: plan"] img { width: 84% !important; height: auto !important; left: 8% !important; top: 12.3% !important; }
+  .v2 .cap .wide { display: none; }
   .v2 .ri-ba { border-radius: 14px; }
   .v2-found .panel [style*="width: 300px"] { width: 100% !important; max-width: 300px; }
   .v2-found .panel > div[style*="font:600 32px"] { font-size: 26px !important; }
