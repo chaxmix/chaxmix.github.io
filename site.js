@@ -19,6 +19,7 @@
   var pill = document.querySelector('.site-header .nav-pill');
   if (!pill) return;
   var ICONS = {
+    'index.html': '<path d="M4 11.2 12 4.5l8 6.7V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.5 20v-5.5h5V20"/>',
     'work.html': '<rect x="4" y="4.5" width="16" height="11.5" rx="2"/><path d="M2 19.5h20"/>',
     'about.html': '<circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.2c.8 1.1 1.9 1.7 3.2 1.7s2.4-.6 3.2-1.7"/><path d="M9.3 9.8h.01M14.7 9.8h.01" stroke-width="2.4"/>',
     'play.html': '<path d="M19.5 4.5c-3.5 1.2-7.4 4.6-9.6 7.6l2 2c3-2.2 6.4-6.1 7.6-9.6z"/><path d="M9.9 12.1c-2.2-.1-3.7 1.3-3.9 3.4-.1 1.4-.8 2.4-2 3 2.7 1.3 6.4.7 7.8-1.4.8-1.2.5-2.6-.6-3.6"/>'
@@ -39,7 +40,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   window.addEventListener('resize', measure); // the pill is hidden, and can't be measured, while the side nav shows
   root.setAttribute('data-navcompact', '');
-  function onScroll() { root.classList.toggle('nav-compact', window.scrollY > 48); }
+  var phone = window.matchMedia('(max-width: 640px)'); // only Home and Work there, so the words always fit
+  function onScroll() { root.classList.toggle('nav-compact', window.scrollY > 48 && !phone.matches); }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
@@ -56,7 +58,7 @@
   bubble.setAttribute('aria-hidden', 'true');
   function place() {
     var cur = pill.querySelector('a[aria-current="page"]');
-    if (!cur) { bubble.style.display = 'none'; return; }
+    if (!cur || !cur.offsetWidth) { bubble.style.display = 'none'; return; } // no current tab, or one that phones leave out
     var host = cur.parentNode;
     if (bubble.parentNode !== host) host.insertBefore(bubble, host.firstChild);
     bubble.style.display = '';
@@ -142,7 +144,7 @@ if (form) {
   var root = document.documentElement, pill = document.querySelector('.site-header .nav-pill');
   if (root.dataset.nav || !pill || !/\/work\//.test(location.pathname)) return;
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612251645';
+  css.rel = 'stylesheet'; css.href = '../nav.css?v=202612252000';
   document.head.appendChild(css);
   var crumb = document.createElement('nav');
   crumb.className = 'cs-crumb';

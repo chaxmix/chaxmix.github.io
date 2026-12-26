@@ -116,7 +116,7 @@
 .cs-crumb a:hover { color: var(--accent-text); }
 .cs-crumb a:focus-visible { outline-offset: 3px; border-radius: 4px; }
 /* Over the page: a white capsule, so it stays readable while the page scrolls under it */
-html[data-nav="crumb"] .nav-fill { display: none; }
+@media (min-width: 1101px) { html[data-nav="crumb"] .nav-fill { display: none; } } /* narrower, the page scrolls under the logo and breadcrumb, so keep the blur */
 html[data-nav="crumb"] .site-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
 html[data-nav="crumb"] .site-header .cs-crumb {
   justify-self: start; max-width: 100%; box-sizing: border-box; padding: 13px 18px; border-radius: 999px;
@@ -168,12 +168,11 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   }
 }
 
-/* ---------- Phones: the pill shows a name for the current page and icons for the rest ---------- */
+/* ---------- Phones: only Home and Work. About and Sidequests come from swiping on, and later from Home ---------- */
+@media (max-width: 640px) {
+  .site-header .nav-pill a:is([href$="about.html"], [href$="play.html"]) { display: none; }
+}
 @media (max-width: 480px) {
-  html[data-navcompact] .site-header .nav-pill a[aria-current="page"] { padding: 0 10px; }
-  html[data-navcompact] .site-header .nav-pill a:not([aria-current="page"]) { width: 38px; padding: 0; }
-  html[data-navcompact] .site-header .nav-pill a:not([aria-current="page"]) .nav-icon { opacity: 1; transform: none; }
-  html[data-navcompact] .site-header .nav-pill a:not([aria-current="page"]) .nav-label { position: absolute; opacity: 0; }
   html[data-nav="crumb"] .site-header { gap: 8px; }
   html[data-nav="crumb"] .site-header .cs-crumb { padding-inline: 14px; }
 }
