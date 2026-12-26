@@ -214,9 +214,8 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 .t-clock .hand rect { fill: var(--clock-hand); }
 .t-clock .hand-s rect, .t-clock .pin { fill: var(--accent); }
 .t-clock .pin-dot { fill: #fff; }
-.t-clock .hand { transform-origin: 100px 100px; transition: transform .7s cubic-bezier(.22,1,.36,1); }
-.t-clock .hand.sec { transition-duration: .35s; }
-@media (prefers-reduced-motion: reduce) { .t-clock .hand, .t-clock .ck.anim { transition: none; } }
+.t-clock .hand { transform-origin: 100px 100px; } /* home.js turns the hand and its wedge together */
+@media (prefers-reduced-motion: reduce) { .t-clock .ck.anim { transition: none; } }
 
 /* Open slots: placeholders until she decides what goes there */
 .t-open { grid-area: o; border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
