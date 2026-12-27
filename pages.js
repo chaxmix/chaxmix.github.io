@@ -1,4 +1,4 @@
-// Scroll from page to page. Home, Work, About and Sidequests behave like one tall
+// Scroll from page to page. Home, Work, About and Playground behave like one tall
 // stack: scrolling past the bottom of one opens the next at its top, and scrolling
 // past the top opens the one before at its bottom. Works with a wheel, a trackpad,
 // touch and the keyboard. Past the edge the page keeps moving with the scroll, and wheel.js

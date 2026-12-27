@@ -141,6 +141,8 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 
 /* Work: blank for now, links to the Work page */
 .t-work { grid-area: c; }
+/* Playground: blank for now, links to the Playground page */
+.t-play { grid-area: o; }
 
 /* Clock: a bare wedge face, no tile. Each hand pours a wedge of colour behind it, then wipes it away on the next lap. */
 /* Clock: a coin. The light clock is on the front, the dark clock on the back, a thick rim between.
@@ -169,7 +171,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 @media (prefers-reduced-motion: reduce) { .t-clock .ck.anim { transition: none; } }
 
 /* Open slots: placeholders until she decides what goes there */
-.t-open { grid-area: o; border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
+.t-open { border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
 .t-open.s { grid-area: s; }
 
 /* Work page */
@@ -193,7 +195,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
       "c w k k"
       "c t t t";
   }
-  .t-open { display: none; }
+  .t-open, .t-play { display: none; } /* no room for them on tablets and phones yet */
   .t-contact { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; }
   .t-contact > .label { top: 50%; transform: translateY(-50%); }
   .t-contact a { width: 44px; height: 44px; border-radius: 14px; }

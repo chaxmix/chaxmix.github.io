@@ -1,5 +1,5 @@
 /* Site navigation. Loaded on every page after styles.css.
-   html[data-nav="side"]   Home, About, Sidequests, Contact: the side nav on desktop (built by nav.js).
+   html[data-nav="side"]   Home, About, Playground, Contact: the side nav on desktop (built by nav.js).
                            Phones and portrait tablets keep the glass pill at the top.
    html[data-nav="crumb"]  Case studies and the design system page: the logo with a breadcrumb beside it.
                            Add data-toc when the page has a contents list (.ri-layout > .ri-toc). */
@@ -167,7 +167,7 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   }
 }
 
-/* ---------- Phones: only Home and Work. About and Sidequests come from swiping on, and later from Home ---------- */
+/* ---------- Phones: only Home and Work. About and Playground come from swiping on, and later from Home ---------- */
 @media (max-width: 640px) {
   .site-header .nav-pill a:is([href$="about.html"], [href$="play.html"]) { display: none; }
 }

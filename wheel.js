@@ -1,4 +1,4 @@
-// The turn between Home, Work, About and Sidequests. The four pages sit on one big wheel:
+// The turn between Home, Work, About and Playground. The four pages sit on one big wheel:
 // the content bends around it as it turns and lies flat again when the next page arrives.
 // When a scroll started it, the turn carries on from where the scroll left the page, at its speed.
 // The side nav stays still. Loaded in the <head> after pages.js, before the page first shows.

@@ -8,7 +8,7 @@ Personal product design portfolio. Plain HTML and CSS, no build step, hosted on 
 - `work.html` — the case study cards
 - `work/case-study-2.html` to `case-study-4.html` — empty case study pages
 - `about.html` — bio, experience, skills
-- `play.html` — "Sidequests" in the nav: drawings, side projects and other work outside of work
+- `play.html` — "Playground" in the nav: drawings, side projects and other work outside of work
 - `pages.js` — scrolling past the edge of one page opens the next (order at the top of the file)
 - `wheel.js` — the turn between those pages; the amount of curve and the time are at the top of the file
 - `ruler.js`, `ruler.css` — the ticks down the right edge of the case study and design system pages; size and swell are at the top of the js file
