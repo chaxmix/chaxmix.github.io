@@ -115,6 +115,19 @@
       if (!dot.classList.contains('on')) dot.classList.add('on');
     }, { passive: true });
     document.addEventListener('mouseleave', function () { dot.classList.remove('on'); });
+    // A new page only hears about the mouse once it moves, so the last page leaves a note of where it was
+    addEventListener('pagehide', function () {
+      try { if (dot.classList.contains('on')) sessionStorage.setItem('cursor-at', [px, py, Date.now()].join()); } catch (e) {}
+    });
+    try {
+      var at = (sessionStorage.getItem('cursor-at') || '').split(',');
+      sessionStorage.removeItem('cursor-at');
+      if (Date.now() - at[2] < 5000) {
+        px = +at[0]; py = +at[1]; queue();
+        dot.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
+        dot.classList.add('on');
+      }
+    } catch (e) {}
     addEventListener('blur', function () { dot.classList.remove('on'); });
     addEventListener('scroll', function () { if (cur) queue(); }, { passive: true });
   }

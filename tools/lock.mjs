@@ -75,8 +75,8 @@ function lockPage(payload, title, crumb) {
   <meta name="robots" content="noindex">
   <title>${title}</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&family=Google+Sans+Code:wght@500;600&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=202612271830">
-  <link rel="stylesheet" href="../sketch.css?v=202612271845">
+  <link rel="stylesheet" href="../styles.css?v=202612271900">
+  <link rel="stylesheet" href="../sketch.css?v=202612271900">
   <link rel="icon" href="../favicon.svg?v=20261223" type="image/svg+xml">
   <link rel="stylesheet" href="../chat.css?v=202612112300">
   <link rel="stylesheet" href="../nav.css?v=202612271830">
@@ -102,7 +102,7 @@ function lockPage(payload, title, crumb) {
     </form>
   </section>
 </main>
-<script src="../sketch.js?v=202612271845"></script>
+<script src="../sketch.js?v=202612271900"></script>
 <script>
 const P = ${JSON.stringify(payload)};
 const KEY = 'portfolio-pw';
