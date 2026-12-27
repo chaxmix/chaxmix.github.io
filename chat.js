@@ -42,7 +42,7 @@
         '<button type="button" class="chat-icon" data-chat-reset aria-label="Start over">' + ICON('<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>') + '</button>' +
         '<button type="button" class="chat-icon" data-chat-close aria-label="Close">' + ICON('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>' +
       '<div class="chat-log" aria-live="polite"></div>' +
-      '<form class="chat-input" data-chat-form><label class="sr">Ask about Tiffany<input type="text" autocomplete="off" placeholder="Ask about Tiffany"></label>' +
+      '<form class="chat-input" data-chat-form><label>Ask about Tiffany<input type="text" autocomplete="off" placeholder="Ask about Tiffany"></label>' +
         '<button type="submit" class="chat-send" aria-label="Send">' + ICON('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</button></form>' +
     '</div>';
   document.body.appendChild(panel);
@@ -111,6 +111,7 @@
     panel.classList.add('is-open');
     toPanel();
     root.classList.add('chat-open');
+    dispatchEvent(new Event('chat-open')); // nav.js makes room
     btn.setAttribute('aria-expanded', 'true');
     setTimeout(function () {
       panel.classList.remove('is-moving');
@@ -125,6 +126,7 @@
     fromButton();
     panel.classList.remove('is-open');
     root.classList.remove('chat-open');
+    dispatchEvent(new Event('chat-close'));
     btn.setAttribute('aria-expanded', 'false');
     setTimeout(function () {
       if (state !== 'closing') return;

@@ -77,7 +77,15 @@ window.pageHeader = function () {
   }
   open(root.classList.contains('nav-open'));
   unfold(store('side-work') !== '0');
-  toggle.addEventListener('click', function () { root.classList.add('nav-live'); open(!root.classList.contains('nav-open'), true); });
+  // Ask Tiffany moves the page over. Without much room, the nav folds to its icons
+  // until the panel closes, unless someone opens it again in between
+  var folded = false;
+  addEventListener('chat-open', function () {
+    if (innerWidth < 1200 || innerWidth >= 1680 || !root.classList.contains('nav-open')) return;
+    folded = true; root.classList.add('nav-live'); open(false);
+  });
+  addEventListener('chat-close', function () { if (folded) { folded = false; open(true); } });
+  toggle.addEventListener('click', function () { folded = false; root.classList.add('nav-live'); open(!root.classList.contains('nav-open'), true); });
   chev.addEventListener('click', function () { root.classList.add('nav-live'); unfold(!work.classList.contains('open'), true); });
 
   // Where you are

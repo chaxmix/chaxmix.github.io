@@ -19,7 +19,9 @@
 
     .nav-fill, .site-header .nav-pill { display: none; }
     body { padding-left: var(--side); }
-    &.chat-open body { padding-right: 0; } /* the chat floats over the page, since the nav already takes width */
+    /* Ask Tiffany lines up with the tiles: 8px from the window, 8px from the page */
+    --chat-w: 384px; --chat-gap: 8px;
+    &.chat-open body { padding-right: 0; } /* floats over the page when there's no room beside it */
     main.dash-main { padding-top: 8px; }
 
     /* No container: the nav sits straight on the page background */
@@ -105,6 +107,16 @@
 }
 @media (min-width: 900px) and (max-height: 620px) { html[data-nav="side"] .sn { overflow-y: auto; overflow-x: clip; } }
 @media (prefers-reduced-motion: reduce) { html[data-nav="side"], html[data-nav="side"] .site-header *, html[data-nav="side"] .site-header *::after { transition: none !important; } }
+
+/* From 1200px the page moves over and Ask Tiffany sits beside it like one more tile.
+   The nav folds to its icons first when the window is under 1680px (nav.js) */
+@media (min-width: 1200px) {
+  html[data-nav="side"] {
+    &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
+    .chat-panel { box-shadow: none; background: var(--tile2, var(--surface)); }
+  }
+  @supports (corner-shape: squircle) { html[data-nav="side"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
+}
 
 /* ---------- Breadcrumb ---------- */
 .cs-crumb { font: var(--text-small-medium); color: var(--soft); white-space: nowrap; min-width: 0; }
