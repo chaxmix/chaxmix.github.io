@@ -81,7 +81,7 @@ window.pageHeader = function () {
   // until the panel closes, unless someone opens it again in between
   var folded = false;
   addEventListener('chat-open', function () {
-    if (innerWidth < 1200 || innerWidth >= 1680 || !root.classList.contains('nav-open')) return;
+    if (innerWidth >= 1680 || !root.classList.contains('nav-open')) return;
     folded = true; root.classList.add('nav-live'); open(false);
   });
   addEventListener('chat-close', function () { if (folded) { folded = false; open(true); } });
