@@ -41,26 +41,6 @@
     }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-
-
-  // ---- Currently at: shader palette follows the mode (Blue/400 light, Blue/500-600 dark) ----
-  var field = document.querySelector('.t-now .glow .shader-bg');
-  var panes = document.querySelectorAll('.t-now .glass .shader-bg, .t-now .glass-edge .shader-bg');
-  if (field) {
-    var pal = function () {
-      var dark = root.getAttribute('data-theme') === 'dark';
-      var cols = dark
-        ? '#1d72a5,#42bdac,#ced982,#1f8aca'   // Blue/600, Teal/500, Lime/300, Blue/500
-        : '#1f8aca,#42bdac,#ced982,#44a5de'; // Blue/500, Teal/500, Lime/300, Blue/400: same pop as dark
-      field.setAttribute('data-colors', cols);
-      // dark: the glass R is clear and shows the same light beneath it; light: it is blue glass
-      var glass = dark ? cols : '#1f8aca,#44a5de,#77bbe4,#1d72a5';
-      panes.forEach(function (p) { p.setAttribute('data-colors', glass); });
-    };
-    pal();
-    new MutationObserver(pal).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  }
-
   // ---- Wedge clock, New York time ----
   // Each hand pours a wedge of colour from 12 behind it (hours widest, then minutes, then seconds).
   // On the next lap it wipes the colour away instead, so a wedge never pops back to empty.
