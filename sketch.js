@@ -1,6 +1,7 @@
 // Drafting-sketch layer: pencil construction lines that appear on hover, on
 // page load and in diagrams. Never drawn over work at rest. No libraries.
-//   3. Cursor: squircle / smaller squircle on links / I on text, morphing between them
+//   3. Cursor: squircle / smaller squircle on links / I on text, morphing between them.
+//      A card with data-cursor="View about" shows those words beside the cursor
 //   4. (page transition removed; styles.css float-in is used)
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
 //      (on hold: no page uses it yet)
@@ -82,6 +83,21 @@
       else if (t && t.closest(FIELD)) st = 'text';
       else if (t && getComputedStyle(t).userSelect !== 'none' && onGlyph(px, py)) st = 'text';
       if (st !== cur) { cur = st; root.setAttribute('data-cur', st); }
+      tag(t);
+    }
+    // The label beside the cursor. A link inside the card, like @RealInsight, goes somewhere else, so it hides there
+    var label = document.createElement('span'), wide = 0;
+    label.className = 'sk-tag';
+    function tag(t) {
+      var card = t && t.closest('[data-cursor]'), link = t && t.closest('a[href], button');
+      if (card && link && link !== card && !link.hasAttribute('data-cursor-same') && card.contains(link)) card = null;
+      if (card) {
+        var words = card.getAttribute('data-cursor');
+        if (label.textContent !== words) { label.textContent = words; wide = label.offsetWidth; }
+        label.classList.toggle('left', px + wide + 24 > document.documentElement.clientWidth);
+        label.classList.toggle('up', py + 48 > innerHeight);
+      }
+      label.classList.toggle('show', !!card);
     }
     function queue() { if (!raf) raf = requestAnimationFrame(decide); }
     // Drawn cursor: one element whose two pieces morph between the squircle,
@@ -90,6 +106,7 @@
     var dot = document.createElement('div');
     dot.className = 'sk-cur'; dot.setAttribute('aria-hidden', 'true');
     dot.innerHTML = '<i class="v"></i><i class="h"></i>';
+    dot.appendChild(label);
     document.body.appendChild(dot); root.classList.add('sk-dom');
     addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;

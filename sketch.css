@@ -42,7 +42,14 @@ html[data-cur="link"] .sk-cur i { width: 11px; height: 11px; border-radius: 3px;
   html[data-cur="link"] .sk-cur i { border-radius: 5px; }
   html[data-cur="text"] .sk-cur i { border-radius: 1.25px; corner-shape: round; }
 }
-@media (prefers-reduced-motion: reduce) { .sk-cur i { transition: none; } }
+/* The label beside the cursor on cards that open something. It grows out of the cursor */
+.sk-tag { --x: 14px; --y: 10px; position: absolute; left: 0; top: 0; padding: 6px 12px; border-radius: 999px; background: var(--accent-ink); color: #fff; font: 500 13px/16px var(--font); white-space: nowrap;
+  translate: var(--x) var(--y); transform-origin: 0 0; scale: .4; opacity: 0; transition: scale .22s var(--e), opacity .1s; }
+.sk-tag.left { translate: calc(-100% - var(--x)) var(--y); transform-origin: 100% 0; }
+.sk-tag.up { --y: calc(-100% - 10px); transform-origin: 0 100%; }
+.sk-tag.left.up { transform-origin: 100% 100%; }
+.sk-tag.show { scale: 1; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .sk-cur i, .sk-tag { transition: none; } }
 
 /* 5. Redlines on real work */
 .sk-redline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 2; }
