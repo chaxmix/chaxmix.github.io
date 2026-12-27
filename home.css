@@ -46,6 +46,9 @@ html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; --knob: #c4c4c9; }
 .t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 28px; }
 .t-intro .lede { font: var(--text-large); color: var(--soft); }
 .t-intro .lede a { color: var(--fg); }
+/* The whole card opens About (home.js); this is the link itself, level with the eyebrow */
+.t-intro { cursor: pointer; }
+.t-intro > .to-about { left: auto; right: 20px; z-index: 1; color: var(--soft); text-decoration: none; }
 /* Name: "tiffany" in DT Random Display (Duong Tran, free for commercial use), outlined to one SVG so no
    font file ships. Fills the card width, but never taller than the card allows (viewBox ratio 5.744). */
 .t-intro { container-type: size; }
@@ -183,30 +186,31 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
   .t-contact a { corner-shape: squircle; border-radius: 30px; }
 }
 
-/* Tablet (portrait, or narrower than 900px): 4 columns, 6 rows, still one screen */
+/* Tablet (portrait, or narrower than 900px): 4 columns, 7 rows, still one screen */
 @media (max-width: 899px), (max-width: 1099px) and (orientation: portrait) {
   .dash {
-    grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1.3fr)) repeat(5, minmax(0, 1fr));
     grid-template-areas:
       "i i i i"
       "i i i i"
       "d d m m"
       "d d k k"
-      "c w k k"
-      "c t t t";
+      "c c k k"
+      "o o w w"
+      "t t t t";
   }
-  .t-open, .t-play { display: none; } /* no room for them on tablets and phones yet */
+  .t-open { display: none; }
   .t-contact { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; }
   .t-contact > .label { top: 50%; transform: translateY(-50%); }
   .t-contact a { width: 44px; height: 44px; border-radius: 14px; }
-  .t-weather { flex-direction: column-reverse; align-items: flex-start; justify-content: space-between; padding: 14px 16px; }
+  .t-weather { align-items: center; padding: 14px 20px; }
   .t-weather > .label { display: none; }
-  .t-weather .wx { width: 40px; height: 40px; align-self: flex-start; }
+  .t-weather .wx { width: 40px; height: 40px; }
   .t-weather .temp { font: var(--text-lead); }
 }
 /* Phone */
 @media (max-width: 640px) {
-  .dash { gap: 8px; padding: 4px 0 8px; grid-template-rows: repeat(2, minmax(0, 2.3fr)) repeat(4, minmax(0, 1fr)); }
+  .dash { gap: 8px; padding: 4px 0 8px; grid-template-rows: repeat(2, minmax(0, 2.6fr)) repeat(5, minmax(0, 1fr)); }
   .tile, .t-open { border-radius: 22px; }
   .tile > .label { left: 14px; top: 12px; font: 500 12px/16px var(--font); }
   .t-intro { padding: 18px; gap: 8px; }
@@ -216,11 +220,13 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
   .t-intro .lede { font: var(--text-small); }
   .t-intro > *, .t-intro::after { --pile: 22cqh; } /* small, so the name keeps the card's full width even with the browser's bars showing */
   .t-intro .tags li { padding: 0 .75em; line-height: 2; box-shadow: inset 0 0 0 1.5px var(--pill); }
-  .t-ds .btn-demo b { padding: 10px 18px; font: var(--text-small-medium); }
+  .t-ds .btn-demo b { padding: 8px 18px; font: var(--text-small-medium); }
   .t-ds .swatches { left: 14px; right: 14px; bottom: 12px; gap: 4px; }
   .t-ds .swatches i { height: 6px; }
   .t-mode .knob { top: 6px; bottom: 6px; left: 6px; }
-  .t-weather { padding: 10px 12px; }
+  .t-intro > .to-about { left: auto; right: 18px; }
+  .t-ds { padding-top: 10px; }
+  .t-weather { padding: 8px 16px; }
   .t-weather .wx { width: 28px; height: 28px; }
   .t-weather .temp { font: 500 20px/24px var(--font); }
   .t-contact { padding: 0 10px; gap: 6px; }
@@ -232,7 +238,7 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 
 /* Phone on its side: too short to fit one screen, so the tiles keep a readable size and the page scrolls */
 @media (max-height: 480px) and (orientation: landscape) {
-  .dash { height: 640px; }
+  .dash { height: 740px; }
   .t-intro .wm .wordmark { width: 240px !important; }
 }
 

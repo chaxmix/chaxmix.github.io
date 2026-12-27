@@ -167,7 +167,7 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   }
 }
 
-/* ---------- Phones: only Home and Work. About and Playground come from swiping on, and later from Home ---------- */
+/* ---------- Phones: only Home and Work. About and Playground open from their tiles on Home ---------- */
 @media (max-width: 640px) {
   .site-header .nav-pill a:is([href$="about.html"], [href$="play.html"]) { display: none; }
 }

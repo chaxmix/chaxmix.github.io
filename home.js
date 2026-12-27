@@ -41,6 +41,15 @@
     }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
+  // ---- Title card: opens About ----
+  // The About link in its corner does the work; a click anywhere else on the card presses it too.
+  // The card itself can't be a link, since it holds the RealInsight one.
+  var intro = document.querySelector('.t-intro'), about = intro && intro.querySelector('.to-about');
+  if (about) intro.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.target.closest('a') || String(getSelection())) return;
+    about.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey }));
+  });
+
   // ---- Wedge clock, New York time ----
   // Each hand pours a wedge of colour from 12 behind it (hours widest, then minutes, then seconds).
   // On the next lap it wipes the colour away instead, so a wedge never pops back to empty.
