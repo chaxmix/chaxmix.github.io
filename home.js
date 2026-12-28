@@ -59,6 +59,7 @@
     Object.keys(parts).forEach(function (k) {
       parts[k].hand = clock.querySelectorAll('.hand-' + k);
       parts[k].wedge = clock.querySelectorAll('.w-' + k);
+      parts[k].cut = document.querySelector('#cut-' + k + ' path');
       parts[k].lap = 0; parts[k].to = null;
     });
     var pt = function (r, a) { var t = a * Math.PI / 180; return (100 + r * Math.sin(t)).toFixed(2) + ' ' + (100 - r * Math.cos(t)).toFixed(2); };
@@ -76,9 +77,10 @@
       var t = Math.min(1, Math.max(0, (now - start) / EASE)), e = 1 - Math.pow(1 - t, 4);
       Object.keys(parts).forEach(function (k) {
         var o = parts[k]; o.at = o.from + (o.to - o.from) * e;
-        var a = o.at % 360, d = Math.floor(o.at / 360) % 2 === 0 ? arc(o.r, 0, a) : arc(o.r, a, 360);
+        var a = o.at % 360, wipe = Math.floor(o.at / 360) % 2 !== 0;
         o.hand.forEach(function (el) { el.style.transform = 'rotate(' + o.at + 'deg)'; });
-        o.wedge.forEach(function (el) { el.setAttribute('d', d); });
+        o.cut.setAttribute('d', wipe ? arc(o.r, a, 360) : arc(o.r, 0, a));
+        o.wedge.forEach(function (el) { el.style.setProperty('--a', a + 'deg'); el.classList.toggle('wipe', wipe); }); // the gradient follows the hand
       });
       raf = t < 1 && !calm.matches ? requestAnimationFrame(step) : 0;
     };

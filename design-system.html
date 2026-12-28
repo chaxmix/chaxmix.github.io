@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&family=Google+Sans+Code:wght@500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=202612271900">
+  <link rel="stylesheet" href="styles.css?v=202612280005">
   <link rel="stylesheet" href="sketch.css?v=202612271900">
   <link rel="stylesheet" href="toc.css?v=202612231720">
-  <link rel="stylesheet" href="ds.css?v=202612271940">
+  <link rel="stylesheet" href="ds.css?v=202612280005">
   <link rel="stylesheet" href="ruler.css?v=202612240045">
   <link rel="icon" href="favicon.svg?v=20261223" type="image/svg+xml">
   <link rel="stylesheet" href="nav.css?v=202612272145">
@@ -32,7 +32,7 @@
 <aside class="ri-toc" aria-label="On this page">
   <ol>
     <li><a href="#overview" data-toc="overview">Overview</a></li>
-    <li><a href="#color" data-toc="color">Color</a><div class="ri-toc-sub"><a href="#c-brand" data-toc-sub="c-brand">Brand</a><a href="#c-palette" data-toc-sub="c-palette">Palette</a><a href="#c-neutral" data-toc-sub="c-neutral">Neutrals</a><a href="#c-support" data-toc-sub="c-support">Support</a></div></li>
+    <li><a href="#color" data-toc="color">Color</a><div class="ri-toc-sub"><a href="#c-brand" data-toc-sub="c-brand">Brand</a><a href="#c-palette" data-toc-sub="c-palette">Palette</a><a href="#c-gradients" data-toc-sub="c-gradients">Gradients</a><a href="#c-neutral" data-toc-sub="c-neutral">Neutrals</a><a href="#c-support" data-toc-sub="c-support">Support</a></div></li>
     <li><a href="#type" data-toc="type">Typography</a><div class="ri-toc-sub"><a href="#t-families" data-toc-sub="t-families">Families</a><a href="#t-scale" data-toc-sub="t-scale">Scale</a></div></li>
     <li><a href="#spacing" data-toc="spacing">Spacing</a></li>
     <li><a href="#corners" data-toc="corners">Corners</a></li>
@@ -85,6 +85,15 @@
       <div class="row"><span class="sw" style="background:var(--cobalt)"></span><div class="name"><b>Cobalt</b><span class="tok">--cobalt · #2F4FD0</span></div><span class="use">The deep color. Hour wedge on the clock. Dark enough for text on white, too dark for text on the dark panels. <span class="aa"><span class="lt">6.7:1</span><span class="dk">2.7:1</span></span></span><span class="tag t-token">Token</span></div>
       <div class="row"><span class="sw" style="background:var(--candy)"></span><div class="name"><b>Candy pink</b><span class="tok">--candy · #FFA8DC</span></div><span class="use">Soft fills. Light and cool enough to sit next to vermilion. Outline on a falling pill, and a tint in the letters. Text on dark only.</span><span class="tag t-token">Token</span></div>
       <div class="row"><span class="sw" style="background:var(--citron)"></span><div class="name"><b>Citron</b><span class="tok">--citron · #D9EE4E</span></div><span class="use">Bright highlights, like the seconds on the clock and the outline on two falling pills. Text on dark only.</span><span class="tag t-token">Token</span></div>
+    </div>
+
+    <h3 id="c-gradients">Gradients</h3>
+    <p>Each brand color has one brighter partner, and a shape blends from the color to its partner. A middle step, like --cobalt-mid, keeps the blend from going gray. The falling letters use softer tints of all four. Text, buttons, outlines and the logo stay flat.</p>
+    <div class="rows">
+      <div class="row"><span class="sw sw-pair" style="--c1:var(--accent);--c2:var(--accent-mid);--c3:var(--butter)"></span><div class="name"><b>Vermilion to butter</b><span class="tok">--butter · #FFD98C</span></div><span class="use">Minute wedge on the clock, and the sun on the mode switch.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw sw-pair" style="--c1:var(--cobalt);--c2:var(--cobalt-mid);--c3:var(--sky)"></span><div class="name"><b>Cobalt to sky</b><span class="tok">--sky · #7FE0FF</span></div><span class="use">Hour wedge on the clock.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw sw-pair" style="--c1:var(--candy);--c2:var(--candy-mid);--c3:var(--peach)"></span><div class="name"><b>Candy pink to peach</b><span class="tok">--peach · #FFD9B3</span></div><span class="use">Falling letters.</span><span class="tag t-token">Token</span></div>
+      <div class="row"><span class="sw sw-pair" style="--c1:var(--citron);--c2:var(--citron-mid);--c3:var(--vanilla)"></span><div class="name"><b>Citron to vanilla</b><span class="tok">--vanilla · #FFF6CC</span></div><span class="use">Second wedge on the clock.</span><span class="tag t-token">Token</span></div>
     </div>
 
     <h3 id="c-neutral">Neutrals</h3>

@@ -20,6 +20,13 @@
   --cobalt: #2f4fd0;        /* second color, deep fills. 6.7:1 on white, so it can also be text */
   --candy: #ffa8dc;         /* candy pink: soft fills. Never text */
   --citron: #d9ee4e;        /* highlights. Never text */
+  /* Gradients (2026-12-27): each brand color has one brighter partner, and shapes blend from the color through the
+     middle step to the partner. The middle steps are picked so the blend never goes gray. Never put text on them */
+  --butter: #ffd98c;   --accent-mid: #ff9958;  /* vermilion's */
+  --sky: #7fe0ff;      --cobalt-mid: #4b99ee;  /* cobalt's */
+  --peach: #ffd9b3;    --candy-mid: #ffbec7;   /* candy pink's */
+  --vanilla: #fff6cc;  --citron-mid: #ecf395;  /* citron's */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.4 0 0 0 .3 .4 0 0 0 .3 .4 0 0 0 .3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");  /* film grain over gradients, with background-blend-mode or mix-blend-mode: overlay */
   --cover-accent: #3b5bff;  /* placeholder product UI inside covers, not brand */
   --ok: #2fb37a;
 
