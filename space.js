@@ -17,11 +17,11 @@
       COUNT = 2000,
       FAR = 14,         // the most distant stars, as a multiple of your distance to the name
       DOME = {
-        split: 12,      // more makes smaller panels
+        split: 13,      // more makes smaller panels
         back: 1.2,      // how far behind the middle of the room you stand, 1 is the opposite wall
         up: .2,         // how far you look up
-        color: .4,      // how far the light splits into colors
-        vary: .15,      // how differently the panels are tilted
+        color: .25,     // how far the light splits into colors
+        vary: .3,       // how differently the panels are tilted
         shimmer: .4,    // how much the light moves by itself
         seam: .045,     // how wide the seams are
         white: '#dfe2ea' // the name while the dome fades in
@@ -87,7 +87,10 @@
       precision highp float;
       in vec3 P; flat in vec3 M; flat in float R; in float edge; in vec2 at; out vec4 o;
       uniform vec3 eye, spot; uniform float T, color, vary, seam;
-      const vec3 HUE[8] = vec3[8](vec3(1., .3, .62), vec3(1., .5, .42), vec3(1., .74, .3), vec3(.84, .95, .3), vec3(.42, .95, .72), vec3(.25, .82, 1.), vec3(.42, .52, 1.), vec3(.78, .5, 1.)); // candy, peach, butter, citron, mint, sky, periwinkle, lilac
+      // What white light splits into, all from the brand palette: candy, vermilion, butter, citron, mint, sky, cobalt, lilac
+      const vec3 HUE[8] = vec3[8](vec3(1., .431, .745), vec3(1., .463, .345), vec3(1., .745, .314), vec3(.839, .949, .298), vec3(.353, .843, .922), vec3(.275, .765, 1.), vec3(.329, .471, 1.), vec3(.843, .529, 1.));
+      // Pale cobalt and sky between the lights, one per area of the dome
+      const vec3 SHADE[4] = vec3[4](vec3(.667, .741, 1.), vec3(.722, .808, 1.), vec3(.69, .769, 1.), vec3(.769, .855, 1.));
       float ribbons(vec3 q, float k) { // the light behind the glass
         q += .32 * sin(q.zxy * 2.3 + vec3(T, T * .7 + 2., 4. - T * .5));
         float a = sin(dot(q, vec3(8.2, 5.1, 3.4)) + T + k), b = sin(dot(q, vec3(-5.7, 10.3, 2.9)) - T * .6 + 1.3 + k * 1.2);
@@ -98,8 +101,10 @@
         float slant = dot(P - M, normalize(tilt + .001)) * (6. + 16. * fract(R * 53.7)); // the rainbow runs across each piece in its own direction, tight on some and wide on others
         for (int i = 0; i < 8; i++) { float k = float(i) / 7.; vec3 r = refract(d, n, .8 - k * .1); sum += HUE[i] * ribbons(r * 1.5 + tilt * vary * .7, slant + (k - .5) * 2.6 * color); all += HUE[i]; }
         vec3 l = sum / all; // white wherever every color lands in the same place
-        vec3 c = mix(vec3(.74, .77, 1.), vec3(1), clamp(l, 0., 1.)); // the shade between ribbons is periwinkle, not gray
-        c += (l - dot(l, vec3(.3333))) * 1.35 * color;
+        float s1 = smoothstep(-.6, .6, sin(dot(M, vec3(2.7, 1.9, 1.3)) + T * .5)), s2 = smoothstep(-.1, .8, sin(dot(M, vec3(-3.1, 2.3, 2.2)) - T * .4 + 2.)), s3 = smoothstep(.35, .95, sin(dot(M, vec3(4.3, -2.6, 1.7)) + T * .3 + 4.));
+        vec3 c = mix(mix(mix(SHADE[0], SHADE[1], s1), SHADE[2], s2), SHADE[3], s3); c /= max(c.r, max(c.g, c.b)); // the shade between ribbons is a soft tint, and tints meet in white, not gray
+        c = mix(c, vec3(1), clamp(l, 0., 1.));
+        c += (l - dot(l, vec3(.3333))) * 1.7 * color;
         float near = exp(-dot(at - spot.xy, at - spot.xy) / (spot.z * spot.z));
         c = mix(c, vec3(1), near * .28);
         c = mix(c, vec3(1), (1. - smoothstep(0., .22, edge)) * .35); // light gathers at the edge of the glass
