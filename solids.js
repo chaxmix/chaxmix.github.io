@@ -4,7 +4,7 @@
 (function () {
   var cv = document.querySelector('.solids');
   if (!cv) return;
-  var c = cv.getContext('2d'), tile = cv.closest('a'), TAU = Math.PI * 2, rad = Math.PI / 180, still = matchMedia('(prefers-reduced-motion: reduce)');
+  var c = cv.getContext('2d'), tile = cv.closest('.tile'), TAU = Math.PI * 2, rad = Math.PI / 180, still = matchMedia('(prefers-reduced-motion: reduce)');
   var CAMERA = 7, TURN = 40, SIZE = 1.32, RING = 1.58; // TURN: seconds for one slow turn on its own
   var BUILD = [.3, 1, 1.7], GROW = 1.1; // when each solid starts to grow on load, from the inside out, and for how long
 
@@ -99,7 +99,7 @@
   // Drag to rotate, and let go to give it a push. A press that moves less than 5px is still a click on the tile
   var moved = false;
   function reach() { return 1.1 / (scale * SIZE); } // radians per pixel, so the front follows the pointer
-  cv.addEventListener('pointerdown', function (e) { if (e.button || drag) return; moved = false; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp }; vx = vy = 0; });
+  tile.addEventListener('pointerdown', function (e) { if (e.button || drag) return; moved = false; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp }; vx = vy = 0; });
   addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     if (!moved) { if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return; moved = true; drag.x = e.clientX; drag.y = e.clientY; drag.t = e.timeStamp; document.documentElement.classList.add('turning'); if (!raf) go(); return; }

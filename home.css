@@ -71,6 +71,10 @@ html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; }
 /* Widget labels match the intro card's eyebrow: plain sentence case instead of the site's mono .label */
 .dash .label { font: var(--text-small-medium); letter-spacing: 0; text-transform: none; }
 .tile > .label { position: absolute; left: 20px; top: 16px; }
+/* Tiles that open a page have a clear link over the whole tile. The tile itself isn't the link, because browsers color
+   visited links separately and the edges could flash while the mode fades. */
+.tile > .tile-link { position: absolute; inset: 0; z-index: 2; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
+.tile > .tile-link:focus-visible { border-radius: inherit; outline-offset: -4px; }
 
 /* Intro card */
 .t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 28px; }
@@ -145,7 +149,8 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 
 /* Design system: nested solids, drawn by solids.js and turned by dragging. The mask keeps them clear of the tile's name. */
 .t-ds { grid-area: d; background: var(--tile2); container-type: size; }
-.solids { touch-action: pan-y; --ink: #e9eaf0; --mid: #a1a4b0; position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); }
+.t-ds > .tile-link { touch-action: pan-y; }
+.solids { --ink: #e9eaf0; --mid: #a1a4b0; position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); }
 html.turning .sk-tag { opacity: 0; } /* the cursor's label steps aside while dragging */
 html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
 .t-ds > .label { z-index: 1; }
