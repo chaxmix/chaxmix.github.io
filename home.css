@@ -106,12 +106,13 @@ html[data-theme="dark"] .t-mode .knob { transform: translateX(var(--kx, 0px)); }
 html[data-theme="dark"] .t-mode .knob svg { filter: none; }
 html[data-theme="dark"] .t-mode .bite { transform: none; }
 
-/* Design system: the t inside three gyroscope rings, drawn by gyro.js. The mask keeps the rings clear of the tile's name. */
+/* Design system: nested solids, drawn by solids.js and turned by dragging. The mask keeps them clear of the tile's name. */
 .t-ds { grid-area: d; background: var(--tile2); container-type: size; }
-.gyro { --ink: #e9eaf0; --mid: #a1a4b0; position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); }
-html:not([data-theme="dark"]) .gyro { --ink: #23262e; --mid: #7d8190; }
+.solids { touch-action: pan-y; --ink: #e9eaf0; --mid: #a1a4b0; position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); }
+html.turning .sk-tag { opacity: 0; } /* the cursor's label steps aside while dragging */
+html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
 .t-ds > .label { z-index: 1; }
-@container (max-height: 180px) { .gyro { -webkit-mask-image: radial-gradient(120px 26px at 66px 20px, transparent 70%, #000); mask-image: radial-gradient(120px 26px at 66px 20px, transparent 70%, #000); } }
+@container (max-height: 180px) { .solids { -webkit-mask-image: radial-gradient(120px 26px at 66px 20px, transparent 70%, #000); mask-image: radial-gradient(120px 26px at 66px 20px, transparent 70%, #000); } }
 
 /* Ask tile: one input, hands off to the side panel */
 
