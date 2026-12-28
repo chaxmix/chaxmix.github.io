@@ -94,11 +94,25 @@
       parts[k].lap = 0; parts[k].to = null;
     });
     var pt = function (r, a) { var t = a * Math.PI / 180; return (100 + r * Math.sin(t)).toFixed(2) + ' ' + (100 - r * Math.cos(t)).toFixed(2); };
-    var arc = function (r, a0, a1) {
-      var s = a1 - a0;
+    // The wedges share an edge at 12, where every layer below would show through as a thin seam. So under a smaller
+    // wedge the edge steps 1 unit aside: back if both wedges are on the same side of 12, across if they face each other.
+    var order = ['h', 'm', 's'];
+    var edge = function (k) {
+      var o = parts[k], pts = '', from = 100;
+      order.slice(order.indexOf(k) + 1).reverse().forEach(function (n) {
+        var u = parts[n]; if ((u.wipe ? 360 - u.a : u.a) < 1.5) return; // too thin to hide anything
+        var x = 100 + (u.wipe ? -1 : 1), top = 100 - u.r + .5;
+        pts += (pts ? ' ' : '') + x + ' ' + from + ' ' + x + ' ' + top; from = top;
+      });
+      return (pts ? pts + ' 100 ' + from + ' ' : '') + '100 ' + (100 - o.r);
+    };
+    var flip = function (pts) { var n = pts.split(' '), out = []; while (n.length) out.push(n.splice(-2).join(' ')); return out.join(' '); };
+    var wedge = function (k) {
+      var o = parts[k], r = o.r, s = o.wipe ? 360 - o.a : o.a, A = ' A' + r + ' ' + r + ' 0 ';
       if (s <= 0.01) return 'M100 100';
-      if (s >= 359.99) return 'M100 ' + (100 - r) + ' A' + r + ' ' + r + ' 0 1 1 99.99 ' + (100 - r) + ' Z';
-      return 'M100 100 L' + pt(r, a0) + ' A' + r + ' ' + r + ' 0 ' + (s > 180 ? 1 : 0) + ' 1 ' + pt(r, a1) + ' Z';
+      if (s >= 359.99) return 'M100 ' + (100 - r) + A + '1 1 99.99 ' + (100 - r) + ' Z';
+      A += (s > 180 ? 1 : 0) + ' 1 ';
+      return o.wipe ? 'M100 100 L' + pt(r, o.a) + A + '100 ' + (100 - r) + ' L' + flip(edge(k)) + ' Z' : 'M100 100 L' + edge(k) + A + pt(r, o.a) + ' Z';
     };
     var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false, timeZone: 'America/New_York' });
     var say = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
@@ -108,11 +122,11 @@
       var t = Math.min(1, Math.max(0, (now - start) / EASE)), e = 1 - Math.pow(1 - t, 4);
       Object.keys(parts).forEach(function (k) {
         var o = parts[k]; o.at = o.from + (o.to - o.from) * e;
-        var a = o.at % 360, wipe = Math.floor(o.at / 360) % 2 !== 0;
+        o.a = o.at % 360; o.wipe = Math.floor(o.at / 360) % 2 !== 0;
         o.hand.forEach(function (el) { el.style.transform = 'rotate(' + o.at + 'deg)'; });
-        o.cut.setAttribute('d', wipe ? arc(o.r, a, 360) : arc(o.r, 0, a));
-        o.wedge.forEach(function (el) { el.style.setProperty('--a', a + 'deg'); el.classList.toggle('wipe', wipe); }); // the gradient follows the hand
+        o.wedge.forEach(function (el) { el.style.setProperty('--a', o.a + 'deg'); el.classList.toggle('wipe', o.wipe); }); // the gradient follows the hand
       });
+      order.forEach(function (k) { parts[k].cut.setAttribute('d', wedge(k)); });
       raf = t < 1 && !calm.matches ? requestAnimationFrame(step) : 0;
     };
     var tick = function () {
