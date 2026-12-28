@@ -4,8 +4,9 @@
    small plain label each. */
 
 /* Flipping the mode fades the color tokens themselves, so everything that uses them (the page, the nav, the
-   tiles, the Ask panel) changes at the same moment. home.js adds .mode-fade to <html> for the length of the fade.
-   Parts with their own hover fades hold those still meanwhile, or they would trail behind. */
+   tiles, the Ask panel) changes at the same moment. home.js steps the tokens on <html> frame by frame instead of
+   using a CSS transition, which can leave visited links (nav icons, logo, tiles) behind. A new token goes in this
+   list and in the one in home.js. .mode-fade is on <html> meanwhile: parts with their own hover fades hold still. */
 @property --bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --fg { syntax: "<color>"; inherits: true; initial-value: transparent; }
@@ -32,7 +33,6 @@
 @property --pit-accents { syntax: "<color>#"; inherits: true; initial-value: transparent; }
 @property --ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --mid { syntax: "<color>"; inherits: true; initial-value: transparent; }
-html.mode-fade { transition: --bg .4s ease, --surface .4s ease, --fg .4s ease, --fg-2 .4s ease, --soft .4s ease, --faint .4s ease, --line .4s ease, --accent-text .4s ease, --accent-tint .4s ease, --glass-1 .4s ease, --glass-2 .4s ease, --glass-border .4s ease, --live-1 .4s ease, --live-2 .4s ease, --bubble .4s ease, --logo-t .4s ease, --tile2 .4s ease, --track .4s ease, --row .4s ease, --tree .4s ease, --pit-1 .4s ease, --pit-2 .4s ease, --pit-3 .4s ease, --pit-accents .4s ease !important; }
 html.mode-fade :is(.tags li, .solids) { transition: --ink .4s ease, --mid .4s ease !important; }
 html.mode-fade :is(.site-header :is(a, button, .sn-row, .nav-pill, .nav-bubble), .chat-orb, .chat-btn) { transition: none !important; }
 
