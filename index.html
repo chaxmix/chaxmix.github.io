@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="styles.css?v=202612280500">
   <link rel="stylesheet" href="sketch.css?v=202612271900">
   <link rel="stylesheet" href="chat.css?v=202612280500">
-  <link rel="stylesheet" href="home.css?v=202612280500">
+  <link rel="stylesheet" href="home.css?v=202612281230">
   <link rel="icon" href="favicon.svg?v=20261227" type="image/svg+xml">
   <link rel="stylesheet" href="nav.css?v=202612272145">
   <script src="nav.js?v=202612272045"></script>
@@ -55,10 +55,11 @@
       </div>
     </div>
 
-    <a class="tile t-ds" data-cursor="View design system" href="design-system.html" aria-label="Design system">
-      <span class="label">Design system ↗</span>
+    <div class="tile t-ds" data-cursor="View design system">
+      <span class="label" aria-hidden="true">Design system ↗</span>
       <canvas class="solids" aria-hidden="true"></canvas>
-    </a>
+      <a class="tile-link" href="design-system.html" data-cursor-same aria-label="Design system"></a>
+    </div>
 
     <button class="t-mode" type="button" aria-label="Dark mode" aria-pressed="false">
       <span class="knob"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sun-fill" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="moon-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#moon-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#sun-fill)"/></g></svg></span>
@@ -72,9 +73,10 @@
       <svg class="wx" viewBox="0 0 64 64" aria-hidden="true"></svg>
     </div>
 
-    <a class="tile t-work" data-cursor="View work" href="work.html" aria-label="Work">
-      <span class="label">Work ↗</span>
-    </a>
+    <div class="tile t-work" data-cursor="View work">
+      <span class="label" aria-hidden="true">Work ↗</span>
+      <a class="tile-link" href="work.html" data-cursor-same aria-label="Work"></a>
+    </div>
 
     <div class="t-clock">
       <svg class="cuts" width="0" height="0" aria-hidden="true"><clipPath id="cut-h" clipPathUnits="objectBoundingBox"><path transform="scale(.00581395) translate(-14 -14)" d="M100 100"/></clipPath><clipPath id="cut-m" clipPathUnits="objectBoundingBox"><path transform="scale(.00581395) translate(-14 -14)" d="M100 100"/></clipPath><clipPath id="cut-s" clipPathUnits="objectBoundingBox"><path transform="scale(.00581395) translate(-14 -14)" d="M100 100"/></clipPath></svg>
@@ -116,9 +118,10 @@
       <a href="#" aria-label="Résumé (link coming soon)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></a>
     </div>
 
-    <a class="tile t-play" data-cursor="View playground" href="play.html" aria-label="Playground">
-      <span class="label">Playground ↗</span>
-    </a>
+    <div class="tile t-play" data-cursor="View playground">
+      <span class="label" aria-hidden="true">Playground ↗</span>
+      <a class="tile-link" href="play.html" data-cursor-same aria-label="Playground"></a>
+    </div>
   </section>
 </main>
 
@@ -127,8 +130,8 @@
 <script src="sketch.js?v=202612271900"></script>
 <script src="letters.js?v=202612280500"></script>
 <script src="space.js?v=202612281130"></script>
-<script src="solids.js?v=202612280500"></script>
-<script src="home.js?v=202612280500"></script>
+<script src="solids.js?v=202612281200"></script>
+<script src="home.js?v=202612281230"></script>
 <script src="glass.js?v=202611252315"></script>
 </body>
 </html>

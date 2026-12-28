@@ -4,8 +4,9 @@
    small plain label each. */
 
 /* Flipping the mode fades the color tokens themselves, so everything that uses them (the page, the nav, the
-   tiles, the Ask panel) changes at the same moment. home.js adds .mode-fade to <html> for the length of the fade.
-   Parts with their own hover fades hold those still meanwhile, or they would trail behind. */
+   tiles, the Ask panel) changes at the same moment. home.js steps the tokens on <html> frame by frame instead of
+   using a CSS transition, which can leave visited links (nav icons, logo, tiles) behind. A new token goes in this
+   list and in the one in home.js. .mode-fade is on <html> meanwhile: parts with their own hover fades hold still. */
 @property --bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --fg { syntax: "<color>"; inherits: true; initial-value: transparent; }
@@ -32,7 +33,6 @@
 @property --pit-accents { syntax: "<color>#"; inherits: true; initial-value: transparent; }
 @property --ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --mid { syntax: "<color>"; inherits: true; initial-value: transparent; }
-html.mode-fade { transition: --bg .4s ease, --surface .4s ease, --fg .4s ease, --fg-2 .4s ease, --soft .4s ease, --faint .4s ease, --line .4s ease, --accent-text .4s ease, --accent-tint .4s ease, --glass-1 .4s ease, --glass-2 .4s ease, --glass-border .4s ease, --live-1 .4s ease, --live-2 .4s ease, --bubble .4s ease, --logo-t .4s ease, --tile2 .4s ease, --track .4s ease, --row .4s ease, --tree .4s ease, --pit-1 .4s ease, --pit-2 .4s ease, --pit-3 .4s ease, --pit-accents .4s ease !important; }
 html.mode-fade :is(.tags li, .solids) { transition: --ink .4s ease, --mid .4s ease !important; }
 html.mode-fade :is(.site-header :is(a, button, .sn-row, .nav-pill, .nav-bubble), .chat-orb, .chat-btn) { transition: none !important; }
 
@@ -71,6 +71,10 @@ html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; }
 /* Widget labels match the intro card's eyebrow: plain sentence case instead of the site's mono .label */
 .dash .label { font: var(--text-small-medium); letter-spacing: 0; text-transform: none; }
 .tile > .label { position: absolute; left: 20px; top: 16px; }
+/* Tiles that open a page have a clear link over the whole tile. The tile itself isn't the link, because browsers color
+   visited links separately and the edges could flash while the mode fades. */
+.tile > .tile-link { position: absolute; inset: 0; z-index: 2; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
+.tile > .tile-link:focus-visible { border-radius: inherit; outline-offset: -4px; }
 
 /* Intro card */
 .t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 28px; }
@@ -145,7 +149,8 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 
 /* Design system: nested solids, drawn by solids.js and turned by dragging. The mask keeps them clear of the tile's name. */
 .t-ds { grid-area: d; background: var(--tile2); container-type: size; }
-.solids { touch-action: pan-y; --ink: #e9eaf0; --mid: #a1a4b0; position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); }
+.t-ds > .tile-link { touch-action: pan-y; }
+.solids { --ink: #e9eaf0; --mid: #a1a4b0; position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); }
 html.turning .sk-tag { opacity: 0; } /* the cursor's label steps aside while dragging */
 html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
 .t-ds > .label { z-index: 1; }
