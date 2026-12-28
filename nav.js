@@ -86,6 +86,10 @@ window.pageHeader = function () {
   });
   addEventListener('chat-close', function () { if (folded) { folded = false; open(true); } });
   toggle.addEventListener('click', function () { folded = false; root.classList.add('nav-live'); open(!root.classList.contains('nav-open'), true); });
+  // Opened over the page (nav.css), it folds again with a click on the page
+  document.addEventListener('click', function (e) {
+    if (innerWidth < 1280 && root.classList.contains('chat-open') && root.classList.contains('nav-open') && e.target.closest('main')) { root.classList.add('nav-live'); e.preventDefault(); e.stopPropagation(); folded = true; open(false); }
+  }, true);
   chev.addEventListener('click', function () { root.classList.add('nav-live'); unfold(!work.classList.contains('open'), true); });
 
   // Where you are
