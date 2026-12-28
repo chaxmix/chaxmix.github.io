@@ -1,7 +1,7 @@
 // "Ask Tiffany" chat, on every page.
-// One motion however it's opened (the star in the nav, the highlight-to-ask chip):
-// TCChat.open() slides the panel in from the right while the page moves over, and
-// closing slides it back out. The star stays put, lit while the panel is open.
+// On the main pages TCChat.open() slides the panel in from the right while the page moves
+// over, and the star in the nav stays lit. On case studies and the design system page the
+// panel grows out of the button in the corner instead, and shrinks back into it.
 // Answers are placeholders until the bot is built (see portfolio notes).
 (function () {
   if (window.TCChat) return;
@@ -43,7 +43,7 @@
       '<div class="chat-log" aria-live="polite"></div>' +
       '<form class="chat-input" data-chat-form><label>Ask about Tiffany<input type="text" autocomplete="off" placeholder="Ask about Tiffany"></label>' +
         '<button type="submit" class="chat-send" aria-label="Send">' + ICON('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</button></form>' +
-    '</div>';
+    '</div><span class="chat-seed" aria-hidden="true"><span class="chat-orb">' + SPARK + '</span><b>Ask Tiffany</b></span>';
   document.body.appendChild(panel);
   var log = panel.querySelector('.chat-log');
   var input = panel.querySelector('input');
@@ -82,7 +82,12 @@
     }, 1400);
   }
 
-  // While the panel slides, html.chat-moving puts the page and the side nav on the same curve
+  // On case studies the panel grows out of the button, so it needs the button's width (nav.css does the rest)
+  function size() {
+    panel.style.setProperty('--bw', btn.offsetWidth + 'px');
+    panel.style.setProperty('--vw', root.getBoundingClientRect().width + 'px');
+  }
+  // While the panel moves, html.chat-moving puts the page and the side nav on the same curve
   var SLIDE = 600, slideTimer = 0;
   function slide(done) {
     root.classList.add('chat-moving');
@@ -123,8 +128,9 @@
     if (state === 'open') { if (seed) ask(seed); return; }
     state = 'open';
     render();
+    size();
     panel.hidden = false;
-    panel.getBoundingClientRect(); // start from off screen
+    panel.getBoundingClientRect(); // start from the closed position
     slide(function () {
       if (window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
     });
@@ -135,10 +141,16 @@
     btn.setAttribute('aria-expanded', 'true');
     if (seed) ask(seed);
   }
-  function close() {
+  function close(byMouse) {
     if (state !== 'open') return;
+    btn.classList.toggle('by-mouse', byMouse === true);
     state = 'closing';
-    slide(function () { state = 'closed'; panel.hidden = true; });
+    size();
+    slide(function () {
+      var a = document.activeElement, back = !a || a === document.body || panel.contains(a);
+      state = 'closed'; panel.hidden = true;
+      if (back) btn.focus({ preventScroll: true });
+    });
     panel.classList.remove('is-open');
     holdPlace();
     root.classList.remove('chat-open');
@@ -147,9 +159,10 @@
     btn.focus({ preventScroll: true });
   }
 
+  btn.addEventListener('blur', function () { btn.classList.remove('by-mouse'); });
   btn.addEventListener('click', function () { state === 'open' ? close() : open(); });
   panel.addEventListener('click', function (e) {
-    if (e.target.closest('[data-chat-close]')) return close();
+    if (e.target.closest('[data-chat-close]')) return close(e.detail > 0);
     if (e.target.closest('[data-chat-reset]')) { msgs = []; typing = false; render(); return; }
     var chip = e.target.closest('.chat-chip');
     if (chip) ask({ text: chip.getAttribute('data-q') });

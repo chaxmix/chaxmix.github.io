@@ -196,20 +196,24 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   html[data-nav="crumb"] {
     --chat-w: clamp(312px, 30vw, 384px); --chat-gap: 8px;
     &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
-    .chat-panel { top: var(--gap); height: calc(100dvh - 2 * var(--gap)); box-shadow: none; }
-    .chat-inner { height: 100%; }
   }
-  @supports (corner-shape: squircle) { html[data-nav="crumb"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
 }
 /* The bar with the logo and breadcrumb keeps its place while the page moves over */
 @media (min-width: 720px) and (max-width: 1100px) {
   html[data-nav="crumb"] {
     --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
     .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; }
+    .ri-layout { width: min(var(--max), calc(100% - 2 * var(--u))); margin-inline: auto; }
+    .ri-layout > main { width: 100%; } /* no rounding to the 24px steps, so the text moves smoothly */
   }
 }
 /* With the contents list: the list stays, and the empty column on the right closes up to give the text its width back */
 @media (min-width: 1101px) {
+  html[data-nav="crumb"][data-toc] {
+    .ri-layout { width: calc(100% - 2 * var(--u)); } /* no rounding to the 24px steps, so the text moves smoothly */
+    &.chat-moving .ri-layout { transition: grid-template-columns var(--slide), column-gap var(--slide); }
+    &.chat-moving .rul:not(.demo) { transition: right var(--slide), opacity .2s, visibility .2s; }
+  }
   html[data-nav="crumb"][data-toc].chat-open {
     .ri-layout { grid-template-columns: 168px minmax(0, 1fr) 48px; column-gap: 24px; }
     .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + 16px); }
@@ -217,8 +221,8 @@ html[data-nav="crumb"] .site-header .cs-crumb {
 }
 @media (min-width: 1101px) and (max-width: 1279px) {
   html[data-nav="crumb"][data-toc].chat-open {
-    .ri-layout { grid-template-columns: 168px minmax(0, 1fr); }
-    .rul:not(.demo) { display: none; }
+    .ri-layout { grid-template-columns: 168px minmax(0, 1fr) 0px; }
+    .rul:not(.demo) { opacity: 0; visibility: hidden; }
   }
 }
 
@@ -229,10 +233,30 @@ html[data-nav="crumb"] {
     position: fixed; right: 16px; bottom: 16px; z-index: 11;
     background: var(--surface); border-color: var(--line); box-shadow: 0 6px 20px rgba(20, 24, 40, .10); /* solid like the breadcrumb, since text scrolls under it */
     -webkit-backdrop-filter: none; backdrop-filter: none;
-    transition: opacity .25s .3s, color .2s;
+    transition: color .2s;
   }
-  &.chat-open .site-header .chat-btn { opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
+  &:is(.chat-open, .chat-moving) .site-header .chat-btn { visibility: hidden; } /* the panel stands in for it, from the first frame to the last */
+  .site-header .chat-btn.by-mouse { outline: none; } /* closed with a click: no focus ring */
+
+  /* The panel grows out of the button and shrinks back into it. Closed, it's exactly the button's box
+     (--bw comes from chat.js), and all of it stays anchored to the bottom right corner */
+  .chat-panel {
+    --pw: var(--chat-w, calc(var(--vw, 100vw) - 2 * var(--gap))); --ph: calc(100dvh - 2 * var(--gap));
+    top: auto; left: auto; right: 16px; bottom: 16px; width: var(--bw, 48px); height: 48px; border-radius: 24px; transform: none;
+    box-shadow: 0 6px 20px rgba(20, 24, 40, .10);
+    transition: right var(--slide), bottom var(--slide), width var(--slide), height var(--slide), border-radius var(--slide), corner-shape var(--slide), box-shadow .3s;
+  }
+  .chat-panel.is-open { right: var(--gap); bottom: var(--gap); width: var(--pw); height: var(--ph); border-radius: 28px; box-shadow: none; }
+  @supports (corner-shape: squircle) { .chat-panel { corner-shape: round; } .chat-panel.is-open { border-radius: 44px; corner-shape: squircle; } }
+  /* The contents keep their full size while the box changes, so nothing rewraps */
+  .chat-inner { top: auto; bottom: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .15s; }
+  &.chat-moving .chat-inner { width: calc(var(--pw) - 2px); height: calc(var(--ph) - 2px); }
+  .chat-panel.is-open .chat-inner { opacity: 1; transition: opacity .3s .15s; }
+  .chat-seed { display: flex; opacity: 1; transition: opacity .2s .3s; }
+  .chat-panel.is-open .chat-seed { opacity: 0; transition: opacity .15s; }
 }
+@media (max-width: 719px) { html[data-nav="crumb"] .chat-panel { --ph: calc(100dvh - var(--header) - var(--gap)); } }
+@media (prefers-reduced-motion: reduce) { html[data-nav="crumb"] :is(.chat-panel, .chat-inner, .chat-seed, .ri-layout, .rul) { transition: none !important; } }
 /* Room for the name beside the star */
 @media (min-width: 1101px) {
   html[data-nav="crumb"] .site-header .chat-btn {
@@ -243,6 +267,8 @@ html[data-nav="crumb"] {
     &.is-ready { width: auto; .chat-ready { display: flex; padding-left: 0; } .sn-ask { display: none; } }
   }
 }
+
+@media (min-width: 1101px) { html[data-nav="crumb"] .chat-seed b { display: block; } }
 
 /* ---------- Phones: only Home and Work. About and Playground open from their tiles on Home ---------- */
 @media (max-width: 640px) {

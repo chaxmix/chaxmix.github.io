@@ -57,6 +57,10 @@ html[data-theme="dark"] .chat-btn[aria-expanded="true"] .chat-orb { background: 
 .chat-panel.is-open { transform: none; }
 .chat-panel[hidden] { display: none; }
 .chat-inner { position: absolute; top: 0; right: 0; width: min(var(--w), 100vw - 2 * var(--gap)); height: calc(100dvh - 2 * var(--gap)); display: flex; flex-direction: column; }
+/* The button's own star and name inside the panel, for pages where the panel grows out of the button (nav.css) */
+.chat-seed { display: none; position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: calc(var(--bw, 48px) - 2px); height: 46px; padding: 0 4px; align-items: center; gap: 4px; color: var(--soft); font: var(--text-small-medium); white-space: nowrap; pointer-events: none; }
+.chat-seed .chat-orb { color: var(--soft); }
+.chat-seed b { display: none; font-weight: inherit; }
 .chat-head { display: flex; align-items: center; gap: 12px; padding: 20px 20px 16px; }
 .chat-title { flex: 1; min-width: 0; display: grid; }
 .chat-title strong { font: var(--text-body-medium); }
