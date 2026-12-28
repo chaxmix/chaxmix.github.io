@@ -43,8 +43,7 @@ html.chat-moving body { transition: padding-right var(--slide); }
 .chat-btn .chat-orb { color: var(--soft); border-radius: 999px; transition: color .25s, background-color .25s; }
 .chat-btn:hover .chat-orb { color: var(--fg); }
 .chat-btn:is([aria-expanded="true"], .is-ready) .chat-orb { color: var(--accent); }
-.chat-btn[aria-expanded="true"] .chat-orb { background: rgba(255, 255, 255, .92); }
-html[data-theme="dark"] .chat-btn[aria-expanded="true"] .chat-orb { background: #2a2b31; }
+.chat-btn[aria-expanded="true"] .chat-orb { background: var(--bubble); }
 
 /* Panel: waits just past the right edge of the window and slides in, contents and all. */
 .chat-panel {

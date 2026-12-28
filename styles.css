@@ -56,7 +56,10 @@
   --gutter: max(24px, env(safe-area-inset-left, 0px));
 
   /* Glass */
-  --glass-bg: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.45));
+  --glass-1: rgba(255,255,255,.75); --glass-2: rgba(255,255,255,.45); --live-1: rgba(255,255,255,.42); --live-2: rgba(255,255,255,.22);
+  --glass-bg: linear-gradient(180deg, var(--glass-1), var(--glass-2));
+  --bubble: rgba(255,255,255,.92); /* the selected tab */
+  --logo-t: #fff;                  /* the t in the logo */
   --glass-border: rgba(255,255,255,.9);
   --glass-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.04), 0 10px 30px rgba(20,24,40,.10);
 }
@@ -135,7 +138,7 @@ p { margin: 0; }
 .logo:hover .seal-guide, .logo:focus-visible .seal-guide { transform: scale(1.24); transition-delay: .06s; }
 /* "t" logo (DT Random Display, white on the squircle). Same blueprint hover: the print fades,
    the frame extends, dashed guides mark the baseline and x-height, and the letter's outline traces in gray. */
-.t-glyph { fill: #fff; }
+.t-glyph { fill: var(--logo-t); }
 .t-ghost { stroke-width: 1.6; fill: none; }
 .t-ghost path { transition: stroke-dashoffset .9s cubic-bezier(.4,0,.2,1); }
 .logo:hover .t-ghost path, .logo:focus-visible .t-ghost path { transition-delay: .08s; }
@@ -158,7 +161,7 @@ p { margin: 0; }
 /* Fallback when the bubble script didn't run */
 .nav-pill:not(.has-bubble) a[aria-current="page"] { background: rgba(255,255,255,.92); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 .nav-pill a { position: relative; z-index: 1; }
-.nav-bubble { position: absolute; z-index: 0; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 1px 2px rgba(0,0,0,.06); pointer-events: none; view-transition-name: nav-bubble; }
+.nav-bubble { position: absolute; z-index: 0; border-radius: 999px; background: var(--bubble); box-shadow: 0 1px 2px rgba(0,0,0,.06); pointer-events: none; view-transition-name: nav-bubble; }
 .nav-pill a[href$="index.html"] { view-transition-name: nav-home; }
 .nav-pill a[href$="work.html"] { view-transition-name: nav-work; }
 .nav-pill a[href$="about.html"] { view-transition-name: nav-about; }
@@ -168,7 +171,7 @@ p { margin: 0; }
    through the SVG filter built in glass.js. Same size and shadow as the CSS
    glass, so nothing moves or flashes when it switches on. (Class name differs
    from the old WebGL version so a stale cached stylesheet cannot hide the pill.) */
-.live-glass { background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.22)); }
+.live-glass { background: linear-gradient(180deg, var(--live-1), var(--live-2)); }
 
 /* Nav background on scroll: a progressive blur. Strong blur at the very top
    that melts away below the nav, with no edge, so the nav stays readable over
@@ -470,15 +473,13 @@ html[data-theme="dark"] {
   --bg: #0e0f12; --surface: #17181c; --fg: #f5f5f7; --soft: #9aa0ae; --faint: #7d8392; --line: #2a2b31;
   --accent-tint: #3a1d15; --accent-text: #ff7a55; --toc-line: #4a4c55; --faint-2: #5d616d;
   --fg-2: #c9ccd4;
-  --glass-bg: linear-gradient(180deg, rgba(40,41,47,.75), rgba(30,31,36,.55));
+  --glass-1: rgba(40,41,47,.75); --glass-2: rgba(30,31,36,.55); --live-1: rgba(40,41,47,.6); --live-2: rgba(30,31,36,.4);
+  --bubble: #2a2b31; --logo-t: #0e0f12; /* the t takes the page color, so it reads as cut out of the vermilion */
   --glass-border: #2a2b31;
   --glass-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.35);
   color-scheme: dark;
 }
-html[data-theme="dark"] .nav-bubble, html[data-theme="dark"] .nav-pill:not(.has-bubble) a[aria-current="page"] { background: #2a2b31; box-shadow: none; }
-html[data-theme="dark"] .live-glass { background: linear-gradient(180deg, rgba(40,41,47,.6), rgba(30,31,36,.4)); }
-/* Logo: the t takes the page color, so it reads as cut out of the vermilion */
-html[data-theme="dark"] .logo .t-glyph { fill: var(--bg); }
+html[data-theme="dark"] .nav-bubble, html[data-theme="dark"] .nav-pill:not(.has-bubble) a[aria-current="page"] { background: var(--bubble); box-shadow: none; }
 html[data-theme="dark"] .btn:not(.primary) { background: rgba(255,255,255,.06); border-color: #34363e; }
 html[data-theme="dark"] .field :is(input, textarea, select) { border-color: #34363e; }
 html[data-theme="dark"] .portrait { background: linear-gradient(160deg, #23263c, #3a2430); }

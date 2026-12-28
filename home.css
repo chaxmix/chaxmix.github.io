@@ -3,8 +3,38 @@
    6-row grid on wide screens; tiles show craft through visuals, with only a
    small plain label each. */
 
-body.home .t-glyph { transition: fill .4s ease; }
-body.home, body.home .tile, body.home .nav-pill { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
+/* Flipping the mode fades the color tokens themselves, so everything that uses them (the page, the nav, the
+   tiles, the Ask panel) changes at the same moment. home.js adds .mode-fade to <html> for the length of the fade.
+   Parts with their own hover fades hold those still meanwhile, or they would trail behind. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --fg-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --faint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --accent-text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --accent-tint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glass-1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glass-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glass-border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --live-1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --live-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --bubble { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --logo-t { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --tile2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --track { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --row { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --tree { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --pit-1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --pit-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --pit-3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --pit-accents { syntax: "<color>#"; inherits: true; initial-value: transparent; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --mid { syntax: "<color>"; inherits: true; initial-value: transparent; }
+html.mode-fade { transition: --bg .4s ease, --surface .4s ease, --fg .4s ease, --fg-2 .4s ease, --soft .4s ease, --faint .4s ease, --line .4s ease, --accent-text .4s ease, --accent-tint .4s ease, --glass-1 .4s ease, --glass-2 .4s ease, --glass-border .4s ease, --live-1 .4s ease, --live-2 .4s ease, --bubble .4s ease, --logo-t .4s ease, --tile2 .4s ease, --track .4s ease, --row .4s ease, --tree .4s ease, --pit-1 .4s ease, --pit-2 .4s ease, --pit-3 .4s ease, --pit-accents .4s ease !important; }
+html.mode-fade :is(.tags li, .solids) { transition: --ink .4s ease, --mid .4s ease !important; }
+html.mode-fade :is(.site-header :is(a, button, .sn-row, .nav-pill, .nav-bubble), .chat-orb, .chat-btn) { transition: none !important; }
 
 /* No reserved scrollbar strip here: that strip added ~15px to the dashboard's right edge. */
 html:has(.dash-main) { scrollbar-gutter: auto; }
@@ -92,7 +122,7 @@ html[data-theme="dark"] { --pit-1: #33353d; --pit-2: #3e414a; --pit-3: #2a2c33; 
 /* Mode switch: a bare oversized pill toggle, no tile around it */
 .t-mode {
   grid-area: m; position: relative; border: 1px solid var(--line); padding: 0; margin: 0; border-radius: 999px; cursor: pointer;
-  background: var(--track); transition: background .4s, border-color .4s;
+  background: var(--track);
 }
 /* Thumb: a vermilion sun in light mode. In dark mode a round shadow slides in
    from the top left and bites it into a gray crescent moon. */
