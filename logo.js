@@ -3,7 +3,7 @@
 // memoji.webp holds five frames side by side (a smile, then four steps to a grin) and the hand after them.
 (function () {
   var file = document.currentScript.src.replace(/logo\.js.*/, 'memoji.webp?v=202612251650');
-  if (!matchMedia('(hover: hover)').matches) return; // nothing to hover on a phone
+  var touch = !matchMedia('(hover: hover)').matches; // phones only get the hello
   var W = 133, H = 168, HAND = [49, 72];
   var SIZE = 47;   // height of the head, in px, in a 40px logo
   var PAD = 16;    // room around the logo for the head to stick out
@@ -79,22 +79,24 @@
       run();
     }
     function hide() {
-      if (!on || logo.matches(':hover, :focus-visible')) return;
+      if (!on || (!touch && logo.matches(':hover, :focus-visible'))) return;
       on = false;
       document.documentElement.classList.remove('on-face');
       logo.classList.remove('face-on');
       if (calm.matches) { pop.x = hand.x = grin = 0; draw(); return; }
       run();
     }
-    logo.addEventListener('pointerenter', show);
-    logo.addEventListener('pointerleave', hide);
-    logo.addEventListener('focus', function () { if (logo.matches(':focus-visible')) show(); });
-    logo.addEventListener('blur', hide);
-    logo.addEventListener('pointermove', function (e) {
-      var r = cv.getBoundingClientRect(), d = e.clientX - (r.left + r.right) / 2, h = e.clientY - (r.top + r.bottom) / 2;
-      document.documentElement.classList.toggle('on-face', on && Math.abs(d) < 22 && Math.abs(h) < 25); // the drawn cursor would cover the face
-    });
-    if (logo.matches(':hover')) show();
+    if (!touch) {
+      logo.addEventListener('pointerenter', show);
+      logo.addEventListener('pointerleave', hide);
+      logo.addEventListener('focus', function () { if (logo.matches(':focus-visible')) show(); });
+      logo.addEventListener('blur', hide);
+      logo.addEventListener('pointermove', function (e) {
+        var r = cv.getBoundingClientRect(), d = e.clientX - (r.left + r.right) / 2, h = e.clientY - (r.top + r.bottom) / 2;
+        document.documentElement.classList.toggle('on-face', on && Math.abs(d) < 22 && Math.abs(h) < 25); // the drawn cursor would cover the face
+      });
+      if (logo.matches(':hover')) show();
+    }
 
     // Someone's first visit: say hello once without a hover, so they know it's there
     if (logo.closest('.site-header') && !calm.matches && !store('said-hello')) setTimeout(function hello() {

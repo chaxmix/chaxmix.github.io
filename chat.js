@@ -42,7 +42,7 @@
         '<button type="button" class="chat-icon" data-chat-reset aria-label="Start over">' + ICON('<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>') + '</button>' +
         '<button type="button" class="chat-icon" data-chat-close aria-label="Close">' + ICON('<path d="M6 6l12 12M18 6 6 18"/>') + '</button></div>' +
       '<div class="chat-log" aria-live="polite"></div>' +
-      '<form class="chat-input" data-chat-form><label class="sr">Ask about Tiffany<input type="text" autocomplete="off" placeholder="Ask about Tiffany"></label>' +
+      '<form class="chat-input" data-chat-form><label>Ask about Tiffany<input type="text" autocomplete="off" placeholder="Ask about Tiffany"></label>' +
         '<button type="submit" class="chat-send" aria-label="Send">' + ICON('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</button></form>' +
     '</div>';
   document.body.appendChild(panel);
@@ -96,6 +96,29 @@
     panel.style.top = ''; panel.style.right = ''; panel.style.width = ''; panel.style.height = ''; panel.style.borderRadius = '';
   }
 
+  // The text rewraps while the page moves over, so hold the paragraph you're reading where it is
+  function holdPlace() {
+    if (scrollY < 8) return;
+    var spot = null, x = 0, page = document.querySelector('main');
+    for (var y = innerHeight * .3; y < innerHeight * .8 && !spot; y += 40) {
+      for (x = .3; x < .6 && !spot; x += .1) {
+        var el = document.elementFromPoint(innerWidth * x, y);
+        if (el && page && el !== page && page.contains(el) && el.offsetHeight < innerHeight) spot = el;
+      }
+    }
+    if (!spot) return;
+    var top = spot.getBoundingClientRect().top, end = performance.now() + 650, on = true;
+    function stop() { on = false; ['wheel', 'touchmove', 'keydown'].forEach(function (n) { removeEventListener(n, stop); }); }
+    // A moment later, so the Escape that closed the panel doesn't count
+    setTimeout(function () { if (on) ['wheel', 'touchmove', 'keydown'].forEach(function (n) { addEventListener(n, stop, { passive: true }); }); }, 0);
+    (function hold() {
+      if (!on) return;
+      var off = spot.getBoundingClientRect().top - top;
+      if (Math.abs(off) >= 1) scrollTo({ top: scrollY + off, behavior: 'instant' });
+      if (performance.now() < end) requestAnimationFrame(hold); else stop();
+    })();
+  }
+
   function open(seed) {
     clearTimeout(readyTimer);
     btn.classList.remove('is-ready');
@@ -110,7 +133,9 @@
     panel.getBoundingClientRect();
     panel.classList.add('is-open');
     toPanel();
+    holdPlace();
     root.classList.add('chat-open');
+    dispatchEvent(new Event('chat-open')); // nav.js makes room
     btn.setAttribute('aria-expanded', 'true');
     setTimeout(function () {
       panel.classList.remove('is-moving');
@@ -124,7 +149,9 @@
     panel.classList.add('is-moving');
     fromButton();
     panel.classList.remove('is-open');
+    holdPlace();
     root.classList.remove('chat-open');
+    dispatchEvent(new Event('chat-close'));
     btn.setAttribute('aria-expanded', 'false');
     setTimeout(function () {
       if (state !== 'closing') return;

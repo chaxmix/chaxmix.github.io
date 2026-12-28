@@ -1,6 +1,7 @@
 // Drafting-sketch layer: pencil construction lines that appear on hover, on
 // page load and in diagrams. Never drawn over work at rest. No libraries.
-//   3. Cursor: squircle / smaller squircle on links / I on text, morphing between them
+//   3. Cursor: squircle / smaller squircle on links / I on text, morphing between them.
+//      A card with data-cursor="View about" shows those words beside the cursor
 //   4. (page transition removed; styles.css float-in is used)
 //   5. Redlines on real work: [data-redline] measures padding, radius, gaps, type
 //      (on hold: no page uses it yet)
@@ -61,7 +62,7 @@
   function cursorState() {
     if (!fine) return;
     var KEEP = 'input[type="range"], .ri-slider'; // controls with their own cursor (before/after slider)
-    var LINK = 'a[href], button, .bm [data-k], .bm .bm-area, .nav-pill, [role="tab"], [role="button"], label, select, summary', FIELD = 'input, textarea, [contenteditable]';
+    var LINK = 'a[href], button, .bm [data-k], .bm .bm-area, .nav-pill, .t-intro, [role="tab"], [role="button"], label, select, summary', FIELD = 'input, textarea, [contenteditable]';
     var px = 0, py = 0, raf = 0, cur = '';
     function caret(x, y) {
       if (document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(x, y); return p && p.offsetNode; }
@@ -82,6 +83,21 @@
       else if (t && t.closest(FIELD)) st = 'text';
       else if (t && getComputedStyle(t).userSelect !== 'none' && onGlyph(px, py)) st = 'text';
       if (st !== cur) { cur = st; root.setAttribute('data-cur', st); }
+      tag(t);
+    }
+    // The label beside the cursor. A link inside the card, like @RealInsight, goes somewhere else, so it hides there
+    var label = document.createElement('span'), wide = 0;
+    label.className = 'sk-tag';
+    function tag(t) {
+      var card = t && t.closest('[data-cursor]'), link = t && t.closest('a[href], button');
+      if (card && link && link !== card && !link.hasAttribute('data-cursor-same') && card.contains(link)) card = null;
+      if (card) {
+        var words = card.getAttribute('data-cursor');
+        if (label.textContent !== words) { label.textContent = words; wide = label.offsetWidth; }
+        label.classList.toggle('left', px + wide + 24 > document.documentElement.clientWidth);
+        label.classList.toggle('up', py + 48 > innerHeight);
+      }
+      label.classList.toggle('show', !!card);
     }
     function queue() { if (!raf) raf = requestAnimationFrame(decide); }
     // Drawn cursor: one element whose two pieces morph between the squircle,
@@ -90,6 +106,7 @@
     var dot = document.createElement('div');
     dot.className = 'sk-cur'; dot.setAttribute('aria-hidden', 'true');
     dot.innerHTML = '<i class="v"></i><i class="h"></i>';
+    dot.appendChild(label);
     document.body.appendChild(dot); root.classList.add('sk-dom');
     addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
@@ -98,6 +115,19 @@
       if (!dot.classList.contains('on')) dot.classList.add('on');
     }, { passive: true });
     document.addEventListener('mouseleave', function () { dot.classList.remove('on'); });
+    // A new page only hears about the mouse once it moves, so the last page leaves a note of where it was
+    addEventListener('pagehide', function () {
+      try { if (dot.classList.contains('on')) sessionStorage.setItem('cursor-at', [px, py, Date.now()].join()); } catch (e) {}
+    });
+    try {
+      var at = (sessionStorage.getItem('cursor-at') || '').split(',');
+      sessionStorage.removeItem('cursor-at');
+      if (Date.now() - at[2] < 5000) {
+        px = +at[0]; py = +at[1]; queue();
+        dot.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
+        dot.classList.add('on');
+      }
+    } catch (e) {}
     addEventListener('blur', function () { dot.classList.remove('on'); });
     addEventListener('scroll', function () { if (cur) queue(); }, { passive: true });
   }

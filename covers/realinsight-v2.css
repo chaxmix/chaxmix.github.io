@@ -195,9 +195,14 @@ main.ri.v2 > section > div { min-width: 0; }
 #started figure[style*="grid-area: req"] img { width: 159% !important; left: 10.6% !important; top: 12.5% !important; }
 #started figure[style*="grid-area: plan"] img { width: 123.3% !important; height: 92.2% !important; left: 10.6% !important; top: 12.5% !important; }
 
-/* Phones */
-@media (max-width: 640px) {
-  main.ri.v2 { gap: 72px; }
+/* Captions that point left and right say above and below once the panels stack */
+@container page (min-width: 594px) { .v2 .cap .narrow { display: none; } }
+/* These follow the width of the page column, not the window, so they also apply when Ask Tiffany takes some of it */
+main.ri.v2 { container: page / inline-size; }
+@container page (min-width: 594px) and (max-width: 767px) { .v2 #buttons [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } }
+@media (max-width: 640px) { main.ri.v2 { gap: 72px; } }
+/* Phones and other narrow columns */
+@container page (max-width: 593px) {
   .v2 [style*="repeat(4, minmax(0, 1fr))"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 24px !important; }
   .v2 [style*="repeat(3, minmax(0, 1fr))"] { grid-template-columns: minmax(0, 1fr) !important; }
   .v2 [style*="grid-template-columns: 1fr 1fr"], .v2 [style*="grid-template-columns: 1fr 200px"] { grid-template-columns: minmax(0, 1fr) !important; }
@@ -205,9 +210,10 @@ main.ri.v2 > section > div { min-width: 0; }
   .v2-found .panel > div[style*="display: flex; gap: 16px"] { flex-direction: column; }
   .v2-found .panel > div[style*="64px 1fr"] { grid-template-columns: 48px 1fr !important; }
   #started [style*="grid-template-areas"] { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: 'schema' 'req' 'plan' !important; }
-  #started figure[style*="grid-area: req"], #started figure[style*="grid-area: plan"] { aspect-ratio: 768 / 560; }
-  #started figure[style*="grid-area: req"] img { width: 80% !important; left: 8% !important; top: 10% !important; }
-  #started figure[style*="grid-area: plan"] img { width: 80% !important; height: auto !important; left: 8% !important; top: 10% !important; }
+  #started figure[style*="grid-area: req"], #started figure[style*="grid-area: plan"] { height: auto !important; aspect-ratio: 1.53; }
+  #started figure[style*="grid-area: req"] img { width: 84% !important; left: 8% !important; top: 12.3% !important; }
+  #started figure[style*="grid-area: plan"] img { width: 84% !important; height: auto !important; left: 8% !important; top: 12.3% !important; }
+  .v2 .cap .wide { display: none; }
   .v2 .ri-ba { border-radius: 14px; }
   .v2-found .panel [style*="width: 300px"] { width: 100% !important; max-width: 300px; }
   .v2-found .panel > div[style*="font:600 32px"] { font-size: 26px !important; }
@@ -265,7 +271,7 @@ main.ri.v2 > section > div { min-width: 0; }
 .v2 .bm.panel { border: 0; box-shadow: none; }
 .v2 .bm .bm-area { display: block; }
 .v2 .ft-modes>div{flex:1}
-@media (max-width:640px){.v2 .ft-modes{flex-direction:column}.v2 .ft-two{grid-template-columns:minmax(0,1fr)!important}}
+@container page (max-width: 593px){.v2 .ft-modes{flex-direction:column}.v2 .ft-two{grid-template-columns:minmax(0,1fr)!important}}
 .v2 .bm.bm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 /* /found3 */
 

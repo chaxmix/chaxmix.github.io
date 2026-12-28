@@ -167,12 +167,15 @@ function TitleLetters(card,opts){
   function onShake(e){var a=e.acceleration;if(!a||a.x==null)return;var m=Math.hypot(a.x,a.y),t=Date.now();
     if(m>7&&t-lastShake>350){lastShake=t;shake(Math.min(1,m/22));}}
   function listen(){addEventListener('deviceorientation',onTilt);addEventListener('devicemotion',onShake);}
-  var DO=window.DeviceOrientationEvent,ask=DO&&typeof DO.requestPermission==='function';
+  var DO=window.DeviceOrientationEvent,coarse=matchMedia('(pointer: coarse)').matches,ask=DO&&coarse&&typeof DO.requestPermission==='function';
   if(!reduce&&DO){
-    // iPhone only reports motion after a tap and an OK, so ask on the first tap that isn't a link
-    if(ask)card.addEventListener('click',function tap(e){if(e.target.closest('a'))return;card.removeEventListener('click',tap);
+    // iPhone only reports motion after a tap and an OK, so ask on the first tap on the pile.
+    // Taps above it, and later ones, open About (home.js)
+    var lede=card.querySelector('.lede');
+    if(ask)card.addEventListener('click',function tap(e){if(e.target.closest('a')||(lede&&e.clientY<lede.getBoundingClientRect().bottom))return;
+      e.preventDefault();card.removeEventListener('click',tap);
       DO.requestPermission().then(function(s){if(s==='granted')listen();}).catch(function(){});});
-    else if(matchMedia('(pointer: coarse)').matches)listen();}
+    else if(coarse)listen();}
 
   new ResizeObserver(function(){var w=W,h=H;if(Math.abs(card.clientWidth-w)<1&&Math.abs(card.clientHeight-h)<1)return;size();
     pills.forEach(fit);bits.concat(pills).forEach(function(b){b.x*=W/w;b.y*=H/h;b.sx=b.x;b.sy=b.y;b.rest=0;});if(reduce)begin();else{draw();start();}}).observe(card);

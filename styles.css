@@ -149,6 +149,7 @@ p { margin: 0; }
 .nav-pill:not(.has-bubble) a[aria-current="page"] { background: rgba(255,255,255,.92); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 .nav-pill a { position: relative; z-index: 1; }
 .nav-bubble { position: absolute; z-index: 0; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 1px 2px rgba(0,0,0,.06); pointer-events: none; view-transition-name: nav-bubble; }
+.nav-pill a[href$="index.html"] { view-transition-name: nav-home; }
 .nav-pill a[href$="work.html"] { view-transition-name: nav-work; }
 .nav-pill a[href$="about.html"] { view-transition-name: nav-about; }
 .nav-pill a[href$="play.html"] { view-transition-name: nav-play; }
@@ -411,22 +412,11 @@ blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent)
 /* Show only the new header during the switch. Stacking the old and new
    snapshots doubled the nav's shadow for a moment. */
 ::view-transition-old(site-header) { display: none; }
-::view-transition-old(nav-work), ::view-transition-old(nav-about), ::view-transition-old(nav-play) { animation-duration: .25s; }
+::view-transition-old(nav-home), ::view-transition-old(nav-work), ::view-transition-old(nav-about), ::view-transition-old(nav-play) { animation-duration: .25s; }
 ::view-transition-old(root) { animation: vt-out .2s ease both; }
 ::view-transition-new(root) { animation: vt-in .3s ease both; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
-/* Between Home, Work, About and Sidequests the content turns on a wheel (wheel.js).
-   Only the slices of the two pages show; the full pages stay hidden behind them */
-html.page-scroll { overscroll-behavior-y: contain; }
-html:active-view-transition-type(wheel) {
-  &::view-transition { background: var(--bg); }
-  &::view-transition-group(root) { animation-duration: 2.5s; } /* keeps the transition open; wheel.js ends it */
-  &::view-transition-old(root), &::view-transition-new(root) { animation: none; opacity: 0; }
-  &::view-transition-old(*.slice), &::view-transition-new(*.slice) { animation: none; mix-blend-mode: normal; }
-  &::view-transition-new(*.slice) { opacity: 0; } /* until the wheel starts */
-  &::view-transition-group(page-cursor), &::view-transition-new(page-cursor) { animation: none; }
-}
 /* Page content floats up from the bottom on load. Sections with their own
    scroll-reveal cards are left to those. */
 @keyframes float-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -434,8 +424,6 @@ main > *:not(:has(.reveal)) { animation: float-in .7s cubic-bezier(.2,.8,.2,1) b
 main > *:nth-child(2) { animation-delay: .08s; }
 main > *:nth-child(3) { animation-delay: .16s; }
 main > *:nth-child(n+4) { animation-delay: .24s; }
-html.page-slid main > * { animation: none; }
-html.page-slid .reveal { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

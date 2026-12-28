@@ -1,5 +1,5 @@
 /* Site navigation. Loaded on every page after styles.css.
-   html[data-nav="side"]   Home, About, Sidequests, Contact: the side nav on desktop (built by nav.js).
+   html[data-nav="side"]   Home, About, Playground, Contact: the side nav on desktop (built by nav.js).
                            Phones and portrait tablets keep the glass pill at the top.
    html[data-nav="crumb"]  Case studies and the design system page: the logo with a breadcrumb beside it.
                            Add data-toc when the page has a contents list (.ri-layout > .ri-toc). */
@@ -19,7 +19,9 @@
 
     .nav-fill, .site-header .nav-pill { display: none; }
     body { padding-left: var(--side); }
-    &.chat-open body { padding-right: 0; } /* the chat floats over the page, since the nav already takes width */
+    /* Ask Tiffany lines up with the tiles: 8px from the window, 8px from the page */
+    --chat-w: clamp(320px, 30vw, 384px); --chat-gap: 8px;
+    &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); } /* the page moves over to make room */
     main.dash-main { padding-top: 8px; }
 
     /* No container: the nav sits straight on the page background */
@@ -103,9 +105,30 @@
     &:not(.nav-open) [data-tip]:is(:hover, :focus-visible)::after { opacity: 1; translate: 0 -50%; }
   }
 }
-@media (min-width: 900px) and (max-width: 1279px) { html.nav-open[data-nav="side"] .t-now .corner { display: none; } } /* no room beside the label */
 @media (min-width: 900px) and (max-height: 620px) { html[data-nav="side"] .sn { overflow-y: auto; overflow-x: clip; } }
 @media (prefers-reduced-motion: reduce) { html[data-nav="side"], html[data-nav="side"] .site-header *, html[data-nav="side"] .site-header *::after { transition: none !important; } }
+
+/* Beside the page, Ask Tiffany looks like one more tile. The nav folds to its icons first
+   when the window is under 1680px (nav.js) */
+@media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
+  html[data-nav="side"] .chat-panel { box-shadow: none; background: var(--tile2, var(--surface)); }
+  @supports (corner-shape: squircle) { html[data-nav="side"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
+}
+
+/* Under the top bar (tablets and narrow windows) there's room from 720px: the bar keeps its full width
+   and Ask Tiffany opens below it, beside the page */
+@media (min-width: 720px) and (max-width: 899px), (min-width: 720px) and (max-width: 1099px) and (orientation: portrait) {
+  html[data-nav="side"] {
+    --chat-w: clamp(312px, 38vw, 384px); --chat-gap: 8px;
+    body { transition: padding-right .5s cubic-bezier(.2, .9, .25, 1); }
+    --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
+    .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; } /* measured from the window, so it stays put */
+    &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
+    .chat-panel { top: var(--header); height: calc(100dvh - var(--header) - var(--gap)); box-shadow: none; background: var(--tile2, var(--surface)); }
+    .chat-inner { height: calc(100dvh - var(--header) - var(--gap)); }
+  }
+  @supports (corner-shape: squircle) { html[data-nav="side"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
+}
 
 /* ---------- Breadcrumb ---------- */
 .cs-crumb { font: var(--text-small-medium); color: var(--soft); white-space: nowrap; min-width: 0; }
@@ -116,7 +139,7 @@
 .cs-crumb a:hover { color: var(--accent-text); }
 .cs-crumb a:focus-visible { outline-offset: 3px; border-radius: 4px; }
 /* Over the page: a white capsule, so it stays readable while the page scrolls under it */
-html[data-nav="crumb"] .nav-fill { display: none; }
+@media (min-width: 1101px) { html[data-nav="crumb"] .nav-fill { display: none; } } /* narrower, the page scrolls under the logo and breadcrumb, so keep the blur */
 html[data-nav="crumb"] .site-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
 html[data-nav="crumb"] .site-header .cs-crumb {
   justify-self: start; max-width: 100%; box-sizing: border-box; padding: 13px 18px; border-radius: 999px;
@@ -144,12 +167,45 @@ html[data-nav="crumb"] .site-header .cs-crumb {
     .site-header .logo { flex: none; margin: 0 auto auto 4px; }
     .site-header .cs-crumb { position: absolute; left: 68px; top: 20px; height: 40px; padding: 0; display: flex; align-items: center; background: none; border: 0; box-shadow: none; }
 
-    &.chat-open body { padding-right: 0; } /* the chat floats over the page, as it does beside the side nav */
     .ri-layout { padding-top: 24px; }
     main > section, main h3[id] { scroll-margin-top: 32px; }
     .ri-layout > .ri-toc { position: fixed; left: 24px; top: var(--toc-top); width: 184px; margin: 0; padding: 0; display: block; max-height: calc(100vh - var(--toc-top) - 76px); }
     /* Short windows: tighter rows, so the longest open section still fits */
     @media (max-height: 680px) { .ri-toc ol > li > a { padding-block: 4px; } }
+  }
+}
+
+/* ---------- Ask Tiffany beside a case study ---------- */
+/* The page moves over from 720px, as it does on the main pages. Phones: the panel covers the page */
+@media (min-width: 720px) {
+  html[data-nav="crumb"] {
+    --chat-w: clamp(312px, 30vw, 384px); --chat-gap: 8px;
+    body { transition: padding-right .5s cubic-bezier(.2, .9, .25, 1); }
+    &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
+    .chat-panel { box-shadow: none; }
+  }
+  @supports (corner-shape: squircle) { html[data-nav="crumb"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
+}
+/* With the logo and breadcrumb in a bar on top: the bar keeps its full width and the panel opens below it */
+@media (min-width: 720px) and (max-width: 1100px) {
+  html[data-nav="crumb"] {
+    --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
+    .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; }
+    .chat-panel { top: var(--header); height: calc(100dvh - var(--header) - var(--gap)); }
+    .chat-inner { height: calc(100dvh - var(--header) - var(--gap)); }
+  }
+}
+/* With the contents list: the list stays, and the empty column on the right closes up to give the text its width back */
+@media (min-width: 1101px) {
+  html[data-nav="crumb"][data-toc].chat-open {
+    .ri-layout { grid-template-columns: 168px minmax(0, 1fr) 48px; column-gap: 24px; }
+    .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + 16px); }
+  }
+}
+@media (min-width: 1101px) and (max-width: 1279px) {
+  html[data-nav="crumb"][data-toc].chat-open {
+    .ri-layout { grid-template-columns: 168px minmax(0, 1fr); }
+    .rul:not(.demo) { display: none; }
   }
 }
 
@@ -168,12 +224,11 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   }
 }
 
-/* ---------- Phones: the pill shows a name for the current page and icons for the rest ---------- */
+/* ---------- Phones: only Home and Work. About and Playground open from their tiles on Home ---------- */
+@media (max-width: 640px) {
+  .site-header .nav-pill a:is([href$="about.html"], [href$="play.html"]) { display: none; }
+}
 @media (max-width: 480px) {
-  html[data-navcompact] .site-header .nav-pill a[aria-current="page"] { padding: 0 10px; }
-  html[data-navcompact] .site-header .nav-pill a:not([aria-current="page"]) { width: 38px; padding: 0; }
-  html[data-navcompact] .site-header .nav-pill a:not([aria-current="page"]) .nav-icon { opacity: 1; transform: none; }
-  html[data-navcompact] .site-header .nav-pill a:not([aria-current="page"]) .nav-label { position: absolute; opacity: 0; }
   html[data-nav="crumb"] .site-header { gap: 8px; }
   html[data-nav="crumb"] .site-header .cs-crumb { padding-inline: 14px; }
 }

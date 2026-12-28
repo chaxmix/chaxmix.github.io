@@ -46,6 +46,9 @@ html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; --knob: #c4c4c9; }
 .t-intro { grid-area: i; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 28px; }
 .t-intro .lede { font: var(--text-large); color: var(--soft); }
 .t-intro .lede a { color: var(--fg); }
+/* The whole card opens About (home.js); this is the link itself, level with the eyebrow */
+.t-intro { cursor: pointer; }
+.t-intro > .to-about { left: auto; right: 20px; z-index: 1; color: var(--soft); text-decoration: none; }
 /* Name: "tiffany" in DT Random Display (Duong Tran, free for commercial use), outlined to one SVG so no
    font file ships. Fills the card width, but never taller than the card allows (viewBox ratio 5.744). */
 .t-intro { container-type: size; }
@@ -139,57 +142,10 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
   .t-contact { flex-direction: row; align-items: flex-end; justify-content: center; gap: 8px; padding: 0 12px 18px; }
 }
 
-/* Currently at */
-/* Currently at: a dark tile. The R mark draws itself in, then fills; RealInsight blues and teal
-   glow up from the bottom and breathe on slow, out-of-step loops. */
-.t-now { grid-area: c; container-type: size; display: grid; place-items: center; isolation: isolate;
-  -webkit-mask-image: -webkit-radial-gradient(white, black); /* keeps the moving orbs inside the rounded corners in Safari */
-  --now-soft: var(--soft); --now-mark: #c5c9ce; --orb: .95; --now-blue: #44a5de; --now-blue-lt: #77bbe4; /* Blue/400 in light mode, Blue/500 in dark */ }
-html[data-theme="dark"] .t-now { background: #121316; border-color: #1c1d22; --now-soft: #9aa0ae; --now-mark: #5f646a; --orb: 1; --now-blue: #1f8aca; --now-blue-lt: #44a5de; }
-.t-now > .label { color: var(--now-soft); z-index: 1; }
-/* RealInsight primitives as a mesh: each brand colour brings its neighbouring shades (Teal 300/500/700,
-   Lime 300/400, Blue 300/400/500/600). Two soft layers (a base sweep with deep shades, and lighter highlights) drift
-   against each other inside one elliptical mask, so the field reads as one continuous, shifting colour. */
-.t-now .glow { position: absolute; inset: 0; z-index: -1; opacity: var(--orb); overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 10%, transparent 48%, rgba(0,0,0,.35) 64%, rgba(0,0,0,.8) 82%, #000 100%);
-  mask-image: radial-gradient(ellipse 92% 88% at 50% 10%, transparent 48%, rgba(0,0,0,.35) 64%, rgba(0,0,0,.8) 82%, #000 100%);
-  animation: riLit 6s ease-in-out infinite; }
-.t-now .glow::before, .t-now .glow::after { content: ""; position: absolute; inset: -12%; }
-.t-now .glow::before { background:
-    radial-gradient(45% 55% at 0% 60%, #2b6e65, color-mix(in srgb, #2b6e65 60%, transparent) 40%, transparent 100%),
-    radial-gradient(40% 40% at 24% 100%, #91d4cb, color-mix(in srgb, #91d4cb 60%, transparent) 40%, transparent 100%),
-    radial-gradient(45% 60% at 100% 50%, #1d72a5, color-mix(in srgb, #1d72a5 60%, transparent) 40%, transparent 100%),
-    linear-gradient(95deg, #42bdac 0%, #42bdac 12%, #ced982 40%, #9fd0bd 56%, var(--now-blue) 74%, var(--now-blue) 100%);
-  animation: riDriftA 13s ease-in-out infinite alternate; }
-.t-now .glow::after { background:
-    radial-gradient(30% 35% at 46% 100%, #c1cf59, color-mix(in srgb, #c1cf59 50%, transparent) 40%, transparent 100%),
-    radial-gradient(35% 40% at 70% 100%, var(--now-blue-lt), color-mix(in srgb, var(--now-blue-lt) 50%, transparent) 40%, transparent 100%),
-    radial-gradient(30% 40% at 10% 85%, #42bdac, color-mix(in srgb, #42bdac 50%, transparent) 40%, transparent 100%),
-    radial-gradient(30% 35% at 88% 90%, #1f8aca, color-mix(in srgb, #1f8aca 50%, transparent) 40%, transparent 100%);
-  animation: riDriftB 9.5s ease-in-out infinite alternate; animation-delay: -3s; }
-/* Live shader field (covers/shader-bg.js) when WebGL is on; the CSS mesh above is the fallback. */
-.t-now .glow canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; }
-.t-now .glow canvas.is-live { opacity: 1; }
-.t-now .glow:has(canvas.is-live)::before, .t-now .glow:has(canvas.is-live)::after { display: none; }
-@keyframes riDriftA { from { transform: translateX(-5%) scale(1.02); } to { transform: translateX(5%) scale(1.08); } }
-@keyframes riDriftB { from { transform: translate(7%, 3%) scale(1.05); } to { transform: translate(-7%, -3%) scale(.95); } }
-@keyframes riLit { 0%, 6% { filter: opacity(.7); } 26%, 74% { filter: opacity(1); } 94%, 100% { filter: opacity(.7); } }
-.t-now .corner { position: absolute; right: 18px; top: 16px; width: 18px; height: 20px; fill: var(--now-mark); }
-.t-now .glass, .t-now .glass-edge, .t-now .glass-rim { position: absolute; left: 50%; top: 50%; width: 28cqmin; aspect-ratio: 18 / 20; transform: translate(-50%, -50%); }
-/* The R is clear glass, like Apple's liquid glass: no colour of its own. Inside it the moving shader shows
-   through faintly, magnified as if bent by the glass, and its edges catch the shader's light brightly as the
-   colours drift past underneath. A thin white specular line on the rim does the rest. */
-.t-now .glass { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 8 18 20'%3E%3Cpath d='M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 8 18 20'%3E%3Cpath d='M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: var(--glass-in, .45); filter: saturate(1.2); }
-.t-now .glass-edge { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 8 18 20'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cpath d='M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z' fill='none' stroke='black' stroke-width='2.4' filter='url(%23b)'/%3E%3C/svg%3E") center / 100% 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 8 18 20'%3E%3Cpath d='M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(155deg, #000 0%, rgba(0,0,0,.25) 22%, transparent 42%, transparent 58%, rgba(0,0,0,.35) 78%, #000 100%); -webkit-mask-composite: source-in, source-in; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 8 18 20'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cpath d='M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z' fill='none' stroke='black' stroke-width='2.4' filter='url(%23b)'/%3E%3C/svg%3E") center / 100% 100% no-repeat intersect, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 8 18 20'%3E%3Cpath d='M10.0181 17.7239V26.9998H14.0679V17.7239H10.0181ZM10.0181 13.5683V16.7511H14.0679V13.5683H10.0181ZM14.0674 12.6041H18.1166C20.1051 12.6041 21.311 13.507 21.311 15.1641V15.2341C21.311 16.7599 20.1773 17.7941 18.1884 17.7941H15.1293V21.2572H17.2623L21.2397 27H26L21.5189 20.5647C23.8678 19.7319 25.4962 17.8644 25.4962 15.0236V14.9536C25.4962 13.288 24.9292 11.8411 23.9302 10.868C22.5804 9.62249 20.8074 9 18.4594 9H10V12.5336Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat intersect, linear-gradient(155deg, #000 0%, rgba(0,0,0,.25) 22%, transparent 42%, transparent 58%, rgba(0,0,0,.35) 78%, #000 100%); opacity: var(--glass-edge-o, .7); filter: var(--glass-edge-f, saturate(1.3) brightness(1.08)); }
-.t-now .glass canvas, .t-now .glass-edge canvas { position: absolute; inset: -25%; width: 150%; height: 150%; }
-.t-now .glass-rim { overflow: visible; pointer-events: none; }
-.t-now .glass-rim .body { fill: var(--glass-body, rgba(31,138,202,.16)); }
-html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) brightness(1.35); --glass-body: rgba(255,255,255,.04); --glass-line: rgba(255,255,255,0); --glass-shade: .15; --glass-edge-o: .65; }
-.t-now .glass-rim .shade { opacity: var(--glass-shade, .4); }
-.t-now .glass-rim .line { fill: none; stroke: var(--glass-line, rgba(16,40,60,0)); stroke-width: .22; }
-.t-now .role { position: absolute; right: 20px; bottom: 16px; text-align: right; display: flex; flex-direction: column; color: var(--now-soft); font: var(--text-small); }
-@container (max-width: 200px) { .t-now .role { display: none; } }
-@media (prefers-reduced-motion: reduce) { .t-now .glow, .t-now .glow::before, .t-now .glow::after { animation: none; } }
+/* Work: blank for now, links to the Work page */
+.t-work { grid-area: c; }
+/* Playground: blank for now, links to the Playground page */
+.t-play { grid-area: o; }
 
 /* Clock: a bare wedge face, no tile. Each hand pours a wedge of colour behind it, then wipes it away on the next lap. */
 /* Clock: a coin. The light clock is on the front, the dark clock on the back, a thick rim between.
@@ -218,7 +174,7 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
 @media (prefers-reduced-motion: reduce) { .t-clock .ck.anim { transition: none; } }
 
 /* Open slots: placeholders until she decides what goes there */
-.t-open { grid-area: o; border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
+.t-open { border: 1.5px dashed var(--line); border-radius: 28px; display: grid; place-items: center; }
 .t-open.s { grid-area: s; }
 
 /* Work page */
@@ -230,32 +186,31 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .t-contact a { corner-shape: squircle; border-radius: 30px; }
 }
 
-/* Tablet (portrait, or narrower than 900px): 4 columns, 6 rows, still one screen */
+/* Tablet (portrait, or narrower than 900px): 4 columns, 7 rows, still one screen */
 @media (max-width: 899px), (max-width: 1099px) and (orientation: portrait) {
   .dash {
-    grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1.3fr)) repeat(5, minmax(0, 1fr));
     grid-template-areas:
       "i i i i"
       "i i i i"
       "d d m m"
       "d d k k"
-      "c w k k"
-      "c t t t";
+      "c c k k"
+      "o o w w"
+      "t t t t";
   }
   .t-open { display: none; }
   .t-contact { flex-direction: row; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; }
   .t-contact > .label { top: 50%; transform: translateY(-50%); }
   .t-contact a { width: 44px; height: 44px; border-radius: 14px; }
-  .t-weather { flex-direction: column-reverse; align-items: flex-start; justify-content: space-between; padding: 14px 16px; }
+  .t-weather { align-items: center; padding: 14px 20px; }
   .t-weather > .label { display: none; }
-  .t-weather .wx { width: 40px; height: 40px; align-self: flex-start; }
+  .t-weather .wx { width: 40px; height: 40px; }
   .t-weather .temp { font: var(--text-lead); }
-  .t-now > .label { left: 14px; top: 14px; font: 500 12px/16px var(--font); }
-  .t-now .corner { display: none; }
 }
 /* Phone */
 @media (max-width: 640px) {
-  .dash { gap: 8px; padding: 4px 0 8px; grid-template-rows: repeat(2, minmax(0, 2fr)) repeat(4, minmax(0, 1fr)); }
+  .dash { gap: 8px; padding: 4px 0 8px; grid-template-rows: repeat(2, minmax(0, 2.6fr)) repeat(5, minmax(0, 1fr)); }
   .tile, .t-open { border-radius: 22px; }
   .tile > .label { left: 14px; top: 12px; font: 500 12px/16px var(--font); }
   .t-intro { padding: 18px; gap: 8px; }
@@ -263,23 +218,55 @@ html[data-theme="dark"] .t-now { --glass-in: .18; --glass-edge-f: saturate(1.3) 
   .t-intro .eyebrow { font: 500 12px/16px var(--font); margin: -6px 0 -4px; }
   .t-intro .wm .wordmark { width: min(100%, calc((100cqh - 92px - var(--pile)) * 5.744)) !important; }
   .t-intro .lede { font: var(--text-small); }
-  .t-intro > *, .t-intro::after { --pile: 43cqh; }
+  .t-intro > *, .t-intro::after { --pile: 22cqh; } /* small, so the name keeps the card's full width even with the browser's bars showing */
   .t-intro .tags li { padding: 0 .75em; line-height: 2; box-shadow: inset 0 0 0 1.5px var(--pill); }
-  .t-ds .btn-demo b { padding: 10px 18px; font: var(--text-small-medium); }
+  .t-ds .btn-demo b { padding: 8px 18px; font: var(--text-small-medium); }
   .t-ds .swatches { left: 14px; right: 14px; bottom: 12px; gap: 4px; }
   .t-ds .swatches i { height: 6px; }
   .t-mode .knob { top: 6px; bottom: 6px; left: 6px; }
-  .t-weather { padding: 10px 12px; }
+  .t-intro > .to-about { left: auto; right: 18px; }
+  .t-ds { padding-top: 10px; }
+  .t-weather { padding: 8px 16px; }
   .t-weather .wx { width: 28px; height: 28px; }
   .t-weather .temp { font: 500 20px/24px var(--font); }
-  .t-now > .label { display: none; }
-  .t-now .corner { display: none; }
   .t-contact { padding: 0 10px; gap: 6px; }
   .t-contact > .label { top: 50%; }
   .t-contact a { width: 36px; height: 36px; border-radius: 12px; }
   .t-contact svg { width: 16px; height: 16px; }
 }
 @media (max-width: 640px) { @supports (corner-shape: squircle) { .tile, .t-open { border-radius: 34px; } } }
+
+/* Small, short windows: a taller title card, so the name has room */
+@media (min-width: 641px) and (max-width: 899px) and (min-height: 481px) and (max-height: 760px) {
+  .dash { grid-template-rows: repeat(2, minmax(0, 2.4fr)) repeat(5, minmax(0, 1fr)); }
+  html .t-ds .btn-demo b { padding: 6px 18px; font: var(--text-small-medium); }
+  .t-ds { padding-top: 14px; }
+  .tile > .label { top: 12px; }
+  .t-contact > .label { top: 50%; }
+  .t-contact a { width: 36px; height: 36px; border-radius: 12px; }
+  .t-weather { padding-block: 8px; }
+}
+
+/* Ask Tiffany open beside the dashboard in a small window: tighter tiles, so everything still fits */
+@media (min-width: 720px) and (max-width: 999px), (min-width: 720px) and (max-width: 1099px) and (orientation: portrait) {
+  html.chat-open {
+    .t-ds .btn-demo b { padding-inline: 18px; font: var(--text-small-medium); white-space: nowrap; }
+    .tile > .label { left: 14px; }
+    .t-intro { padding: 28px 18px; }
+    .t-intro > .to-about { left: auto; right: 16px; }
+    .t-intro .lede { font: var(--text-small); }
+    .t-weather { padding: 14px; }
+    .t-weather .wx { width: 36px; height: 36px; }
+    .t-contact { padding-inline: 10px; gap: 6px; }
+    .t-contact a { width: 36px; height: 36px; border-radius: 12px; }
+  }
+}
+
+/* Phone on its side: too short to fit one screen, so the tiles keep a readable size and the page scrolls */
+@media (max-height: 480px) and (orientation: landscape) {
+  .dash { height: 740px; }
+  .t-intro .wm .wordmark { width: 240px !important; }
+}
 
 /* Case study without a cover yet: dashed like the open dashboard tile */
 .cover.slot { background: none; border: 1.5px dashed var(--line); }
