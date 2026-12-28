@@ -13,7 +13,7 @@
   --faint: #8a8e9c;
   --soft: #6b7386;          /* secondary text: eyebrows, captions, nav tabs, hero subtext. 4.8:1 on white (merged with the old --muted, 2026-12-08) */
   --line: #ececf1;
-  --accent: #f2542d;        /* brand vermilion: fills, rules, focus rings, logo */
+  --accent: #f2542d;        /* brand vermilion: fills, rules, focus rings, the logo's main color */
   --accent-ink: #c73a17;    /* vermilion for text and white-text fills: 5:1 on white */
   --accent-text: #c73a17;   /* vermilion as text only: turns lighter in dark mode, accent-ink stays for fills */
   --accent-tint: #ffe9e2;   /* soft vermilion wash */
@@ -107,8 +107,11 @@ p { margin: 0; }
    gray outline of the character, and the frame and the two guides that define its
    main shapes (the split between 弓 and 长, and the center line) extend past the
    seal's edges. */
-.seal { display: block; width: 100%; height: 100%; overflow: visible; }
-.seal-stone { fill: var(--accent); }
+/* The square: vermilion with three soft glows over it, butter bottom left, candy pink and cobalt top right.
+   Only palette colors. favicon.svg holds the same drawing, so change both together. */
+.seal { display: block; width: 100%; height: 100%; overflow: visible; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g0' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='1' gradientTransform='translate(92 14) rotate(38) scale(84 60)'%3E%3Cstop offset='.2' stop-color='%23ffa8dc'/%3E%3Cstop offset='.3' stop-color='%23ffa8dc' stop-opacity='.957'/%3E%3Cstop offset='.4' stop-color='%23ffa8dc' stop-opacity='.844'/%3E%3Cstop offset='.5' stop-color='%23ffa8dc' stop-opacity='.684'/%3E%3Cstop offset='.6' stop-color='%23ffa8dc' stop-opacity='.5'/%3E%3Cstop offset='.7' stop-color='%23ffa8dc' stop-opacity='.316'/%3E%3Cstop offset='.8' stop-color='%23ffa8dc' stop-opacity='.156'/%3E%3Cstop offset='.9' stop-color='%23ffa8dc' stop-opacity='.043'/%3E%3Cstop offset='1' stop-color='%23ffa8dc' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g1' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='1' gradientTransform='translate(100 -16) rotate(30) scale(66 44)'%3E%3Cstop offset='.3' stop-color='%232f4fd0'/%3E%3Cstop offset='.387' stop-color='%232f4fd0' stop-opacity='.957'/%3E%3Cstop offset='.475' stop-color='%232f4fd0' stop-opacity='.844'/%3E%3Cstop offset='.563' stop-color='%232f4fd0' stop-opacity='.684'/%3E%3Cstop offset='.65' stop-color='%232f4fd0' stop-opacity='.5'/%3E%3Cstop offset='.738' stop-color='%232f4fd0' stop-opacity='.316'/%3E%3Cstop offset='.825' stop-color='%232f4fd0' stop-opacity='.156'/%3E%3Cstop offset='.912' stop-color='%232f4fd0' stop-opacity='.043'/%3E%3Cstop offset='1' stop-color='%232f4fd0' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='1' gradientTransform='translate(6 98) rotate(-35) scale(66 52)'%3E%3Cstop offset='.12' stop-color='%23ffd98c'/%3E%3Cstop offset='.23' stop-color='%23ffd98c' stop-opacity='.957'/%3E%3Cstop offset='.34' stop-color='%23ffd98c' stop-opacity='.844'/%3E%3Cstop offset='.45' stop-color='%23ffd98c' stop-opacity='.684'/%3E%3Cstop offset='.56' stop-color='%23ffd98c' stop-opacity='.5'/%3E%3Cstop offset='.67' stop-color='%23ffd98c' stop-opacity='.316'/%3E%3Cstop offset='.78' stop-color='%23ffd98c' stop-opacity='.156'/%3E%3Cstop offset='.89' stop-color='%23ffd98c' stop-opacity='.043'/%3E%3Cstop offset='1' stop-color='%23ffd98c' stop-opacity='0'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Cpath d='M96.0 50.0 L95.9 67.3 L95.7 72.8 L95.4 76.8 L94.9 79.9 L94.2 82.6 L93.4 84.9 L92.5 86.8 L91.3 88.5 L90.0 90.0 L88.5 91.3 L86.8 92.5 L84.9 93.4 L82.6 94.2 L79.9 94.9 L76.8 95.4 L72.8 95.7 L67.3 95.9 L50.0 96.0 L32.7 95.9 L27.2 95.7 L23.2 95.4 L20.1 94.9 L17.4 94.2 L15.1 93.4 L13.2 92.5 L11.5 91.3 L10.0 90.0 L8.7 88.5 L7.5 86.8 L6.6 84.9 L5.8 82.6 L5.1 79.9 L4.6 76.8 L4.3 72.8 L4.1 67.3 L4.0 50.0 L4.1 32.7 L4.3 27.2 L4.6 23.2 L5.1 20.1 L5.8 17.4 L6.6 15.1 L7.5 13.2 L8.7 11.5 L10.0 10.0 L11.5 8.7 L13.2 7.5 L15.1 6.6 L17.4 5.8 L20.1 5.1 L23.2 4.6 L27.2 4.3 L32.7 4.1 L50.0 4.0 L67.3 4.1 L72.8 4.3 L76.8 4.6 L79.9 5.1 L82.6 5.8 L84.9 6.6 L86.8 7.5 L88.5 8.7 L90.0 10.0 L91.3 11.5 L92.5 13.2 L93.4 15.1 L94.2 17.4 L94.9 20.1 L95.4 23.2 L95.7 27.2 L95.9 32.7Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='100' height='100' fill='%23f2542d'/%3E%3Crect width='100' height='100' fill='url(%23g0)'/%3E%3Crect width='100' height='100' fill='url(%23g1)'/%3E%3Crect width='100' height='100' fill='url(%23g2)'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.seal-stone { fill: none; } /* still the shape logo.js clips the Memoji to */
+.logo:not(.has-face):is(:hover, :focus-visible) .seal { background-image: none; }
 .seal-glyph { fill: none; stroke: #fff; stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; }
 .seal-print { transition: opacity .3s ease; }
 .seal-build { opacity: 0; transition: opacity .3s ease; }
@@ -130,7 +133,7 @@ p { margin: 0; }
 .logo:hover .seal-build, .logo:focus-visible .seal-build { opacity: 1; }
 .logo:hover .seal-edge, .logo:focus-visible .seal-edge { transform: scale(1.24); }
 .logo:hover .seal-guide, .logo:focus-visible .seal-guide { transform: scale(1.24); transition-delay: .06s; }
-/* "t" logo (DT Random Display, white on the vermilion squircle). Same blueprint hover: the print fades,
+/* "t" logo (DT Random Display, white on the squircle). Same blueprint hover: the print fades,
    the frame extends, dashed guides mark the baseline and x-height, and the letter's outline traces in gray. */
 .t-glyph { fill: #fff; }
 .t-ghost { stroke-width: 1.6; fill: none; }
