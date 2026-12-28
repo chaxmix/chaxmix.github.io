@@ -154,7 +154,6 @@
 .cs-crumb a:hover { color: var(--accent-text); }
 .cs-crumb a:focus-visible { outline-offset: 3px; border-radius: 4px; }
 /* Over the page: a white capsule, so it stays readable while the page scrolls under it */
-@media (min-width: 1101px) { html[data-nav="crumb"] .nav-fill { display: none; } } /* narrower, the page scrolls under the logo and breadcrumb, so keep the blur */
 html[data-nav="crumb"] .site-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
 html[data-nav="crumb"] .site-header .cs-crumb {
   justify-self: start; max-width: 100%; box-sizing: border-box; padding: 13px 18px; border-radius: 999px;
@@ -183,7 +182,7 @@ html[data-nav="crumb"] .site-header .cs-crumb {
     .site-header .cs-crumb { position: absolute; left: 68px; top: 20px; height: 40px; padding: 0; display: flex; align-items: center; background: none; border: 0; box-shadow: none; }
 
     .ri-layout { padding-top: 24px; }
-    main > section, main h3[id] { scroll-margin-top: 32px; }
+    main > section, main h3[id] { scroll-margin-top: calc(var(--header) + var(--u)); } /* below the blur */
     .ri-layout > .ri-toc { position: fixed; left: 24px; top: var(--toc-top); width: 184px; margin: 0; padding: 0; display: block; max-height: calc(100vh - var(--toc-top) - 76px); }
     /* Short windows: tighter rows, so the longest open section still fits */
     @media (max-height: 680px) { .ri-toc ol > li > a { padding-block: 4px; } }
