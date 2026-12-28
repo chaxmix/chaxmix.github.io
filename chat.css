@@ -86,8 +86,8 @@ html[data-theme="dark"] .chat-btn[aria-expanded="true"] .chat-orb { background: 
 
 /* Phones: covers the page below the top bar, 8px from the edges like the tiles, so the star stays in view */
 @media (max-width: 719px) {
-  .chat-panel { --w: 100vw; --gap: 8px; top: var(--header); height: calc(100dvh - var(--header) - var(--gap)); }
-  .chat-inner { height: 100%; }
+  .chat-panel { --gap: 8px; left: var(--gap); width: auto; top: var(--header); height: calc(100dvh - var(--header) - var(--gap)); }
+  .chat-inner { width: 100%; height: 100%; }
 }
 
 /* Highlight-to-ask chip */

@@ -162,7 +162,7 @@ html[data-nav="crumb"] .site-header .cs-crumb {
 }
 
 /* With a contents list, from 1101px: logo and breadcrumb straight on the page, the list centered below
-   them, Ask Tiffany at the bottom. All of it sits in the left margin; the page itself stays centered. */
+   them, All of it sits in the left margin; the page itself stays centered. */
 @media (min-width: 1101px) {
   html[data-nav="crumb"][data-toc] {
     /* The list sits in the middle of the window and never shifts: it is centered on the height halfway between all folded
@@ -196,17 +196,24 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   html[data-nav="crumb"] {
     --chat-w: clamp(312px, 30vw, 384px); --chat-gap: 8px;
     &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
-    .chat-panel { box-shadow: none; }
+    .chat-panel { top: var(--gap); height: calc(100dvh - var(--gap) - var(--ask-foot)); box-shadow: none; }
+    .chat-inner { height: 100%; }
   }
   @supports (corner-shape: squircle) { html[data-nav="crumb"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
 }
-/* With the logo and breadcrumb in a bar on top: the bar keeps its full width and the panel opens below it */
+/* The bar with the logo and breadcrumb keeps its place while the page moves over */
 @media (min-width: 720px) and (max-width: 1100px) {
   html[data-nav="crumb"] {
     --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
     .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; }
-    .chat-panel { top: var(--header); height: calc(100dvh - var(--header) - var(--gap)); }
-    .chat-inner { height: calc(100dvh - var(--header) - var(--gap)); }
+  }
+}
+/* Phones: below the bar, above the button. The page fades out behind, so no text shows around the button */
+@media (max-width: 719px) {
+  html[data-nav="crumb"] {
+    .chat-panel { height: calc(100dvh - var(--header) - var(--ask-foot)); }
+    main { transition: opacity .3s; }
+    &.chat-open main { opacity: 0; }
   }
 }
 /* With the contents list: the list stays, and the empty column on the right closes up to give the text its width back */
@@ -223,26 +230,25 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   }
 }
 
-/* ---------- Ask Tiffany, flat at the bottom of the left column ---------- */
-@media (min-width: 1101px) {
-  html[data-nav="crumb"][data-toc] .site-header {
-    .chat-btn {
-      flex: none; width: 100%; height: 48px; flex-direction: row; background: none; border-color: transparent; box-shadow: none;
-      -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--soft); border-radius: 14px; transition: color .2s, background-color .2s;
-    }
-    .chat-btn:hover { transform: none; }
-    .chat-btn:is(:hover, [aria-expanded="true"]) { color: var(--fg); }
-    .chat-btn[aria-expanded="true"] { background: rgba(20, 24, 40, .055); }
-    .chat-btn .chat-orb { background: none; }
-    @supports (corner-shape: squircle) { .chat-btn { border-radius: 20px; corner-shape: squircle; } }
-    .chat-btn.is-ready { width: 196px; }
-    .chat-btn.is-ready .sn-ask { display: none; }
-    .chat-ready { padding-left: 0; }
-    .sn-ask { display: block; position: absolute; left: 47px; top: 50%; translate: 0 -50%; font: var(--text-body-medium); }
+/* ---------- The Ask Tiffany button on case studies: bottom right corner, at every size ---------- */
+html[data-nav="crumb"] {
+  --ask-edge: 16px; --ask-foot: calc(var(--ask-edge) + 48px + 8px); /* what the open panel leaves free for the button */
+  .site-header .chat-btn {
+    position: fixed; right: var(--ask-edge); bottom: var(--ask-edge); z-index: 11;
+    background: var(--surface); border-color: var(--line); box-shadow: 0 6px 20px rgba(20, 24, 40, .10); /* solid like the breadcrumb, since text scrolls under it */
+    -webkit-backdrop-filter: none; backdrop-filter: none;
   }
 }
-
-html[data-nav="crumb"][data-toc][data-theme="dark"] .site-header .chat-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .07); }
+/* Room for the name beside the star */
+@media (min-width: 1101px) {
+  html[data-nav="crumb"] .site-header .chat-btn {
+    width: auto; flex-direction: row; gap: 4px; padding-right: 18px; color: var(--soft);
+    &:is(:hover, [aria-expanded="true"]) { color: var(--fg); }
+    .sn-ask { display: block; font: var(--text-small-medium); }
+    .chat-ready { display: none; }
+    &.is-ready { width: auto; .chat-ready { display: flex; padding-left: 0; } .sn-ask { display: none; } }
+  }
+}
 
 /* ---------- Phones: only Home and Work. About and Playground open from their tiles on Home ---------- */
 @media (max-width: 640px) {
