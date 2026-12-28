@@ -12,6 +12,7 @@
     --header: 8px; /* no top bar: the dashboard starts 8px from the top edge */
     --side: 72px; --ease: cubic-bezier(.22, 1, .36, 1); --row: rgba(20, 24, 40, .055); --tree: #c9ccd6;
     &.nav-live { transition: --side .5s var(--ease); }
+    &.nav-live.chat-moving { transition: --side var(--slide); } /* folds in step with Ask Tiffany */
     /* Nothing in the nav moves until someone opens or closes it on this page */
     &:not(.nav-live) .site-header :is(.sn-me, .sn-name, .sn-chev, .sn-chev svg, .sn-sub, .sn-ask, .sn-toggle span) { transition: none !important; }
     &.nav-open { --side: 240px; }
@@ -85,9 +86,14 @@
     /* Ask and collapse, flat, at the bottom */
     .site-header .chat-btn {
       flex: none; justify-self: auto; width: 100%; height: 48px; flex-direction: row; background: none !important; border-color: transparent; box-shadow: none;
-      -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: opacity .15s;
+      -webkit-backdrop-filter: none !important; backdrop-filter: none !important; color: var(--soft); border-radius: 14px; transition: color .2s, background-color .2s;
     }
     .site-header .chat-btn:hover { transform: none; }
+    /* Lit like the page you're on while the panel is open */
+    .site-header .chat-btn:is(:hover, [aria-expanded="true"]) { color: var(--fg); }
+    .site-header .chat-btn[aria-expanded="true"] { background: var(--row) !important; }
+    .site-header .chat-btn .chat-orb { background: none !important; }
+    @supports (corner-shape: squircle) { .site-header .chat-btn { border-radius: 20px; corner-shape: squircle; } }
     .sn-ask { left: 47px; }
     .chat-ready { padding-left: 0; }
     .site-header .chat-btn.is-ready { width: 196px; }
@@ -120,7 +126,6 @@
 @media (min-width: 720px) and (max-width: 899px), (min-width: 720px) and (max-width: 1099px) and (orientation: portrait) {
   html[data-nav="side"] {
     --chat-w: clamp(312px, 38vw, 384px); --chat-gap: 8px;
-    body { transition: padding-right .5s cubic-bezier(.2, .9, .25, 1); }
     --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
     .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; } /* measured from the window, so it stays put */
     &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
@@ -180,7 +185,6 @@ html[data-nav="crumb"] .site-header .cs-crumb {
 @media (min-width: 720px) {
   html[data-nav="crumb"] {
     --chat-w: clamp(312px, 30vw, 384px); --chat-gap: 8px;
-    body { transition: padding-right .5s cubic-bezier(.2, .9, .25, 1); }
     &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
     .chat-panel { box-shadow: none; }
   }
@@ -214,15 +218,21 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   html[data-nav="crumb"][data-toc] .site-header {
     .chat-btn {
       flex: none; width: 100%; height: 48px; flex-direction: row; background: none; border-color: transparent; box-shadow: none;
-      -webkit-backdrop-filter: none; backdrop-filter: none; transition: opacity .15s;
+      -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--soft); border-radius: 14px; transition: color .2s, background-color .2s;
     }
     .chat-btn:hover { transform: none; }
+    .chat-btn:is(:hover, [aria-expanded="true"]) { color: var(--fg); }
+    .chat-btn[aria-expanded="true"] { background: rgba(20, 24, 40, .055); }
+    .chat-btn .chat-orb { background: none; }
+    @supports (corner-shape: squircle) { .chat-btn { border-radius: 20px; corner-shape: squircle; } }
     .chat-btn.is-ready { width: 196px; }
     .chat-btn.is-ready .sn-ask { display: none; }
     .chat-ready { padding-left: 0; }
     .sn-ask { display: block; position: absolute; left: 47px; top: 50%; translate: 0 -50%; font: var(--text-body-medium); }
   }
 }
+
+html[data-nav="crumb"][data-toc][data-theme="dark"] .site-header .chat-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .07); }
 
 /* ---------- Phones: only Home and Work. About and Playground open from their tiles on Home ---------- */
 @media (max-width: 640px) {
