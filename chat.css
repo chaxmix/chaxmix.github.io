@@ -1,5 +1,9 @@
-/* "Ask Tiffany" chat: sparkle button (top right of the nav), side panel that
-   grows out of it, and the highlight-to-ask chip. Loaded on every page by site.js. */
+/* "Ask Tiffany" chat: star button in the nav, side panel that slides in from
+   the right, and the highlight-to-ask chip. Loaded on every page by site.js. */
+
+/* The panel, the page beside it and the side nav all move on this one curve, so they travel together */
+:root { --slide: .6s cubic-bezier(.32, .72, 0, 1); }
+html.chat-moving body { transition: padding-right var(--slide); }
 
 /* The header keeps three columns at every width now: logo, pill, chat button. */
 .site-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
@@ -34,24 +38,29 @@
 .chat-btn.is-ready .chat-ready { opacity: 1; transition-delay: .15s; }
 .live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(47, 179, 122, .5); animation: live 1.6s ease-out infinite; }
 @keyframes live { to { box-shadow: 0 0 0 8px rgba(47, 179, 122, 0); } }
-html.chat-open .chat-btn { opacity: 0; pointer-events: none; }
 
-/* Panel: floats 24px in from the viewport edges, like the page gutters. While opening and closing its
-   top/right/width/height/radius are set inline to the button's rect, so it
-   grows straight out of the button. */
+/* The star works like the nav's own icons: gray at rest, vermilion on a lit background while the panel is open */
+.chat-btn .chat-orb { color: var(--soft); border-radius: 999px; transition: color .25s, background-color .25s; }
+.chat-btn:hover .chat-orb { color: var(--fg); }
+.chat-btn:is([aria-expanded="true"], .is-ready) .chat-orb { color: var(--accent); }
+.chat-btn[aria-expanded="true"] .chat-orb { background: rgba(255, 255, 255, .92); }
+html[data-theme="dark"] .chat-btn[aria-expanded="true"] .chat-orb { background: #2a2b31; }
+
+/* Panel: waits just past the right edge of the window and slides in, contents and all. */
 .chat-panel {
   --w: var(--chat-w, 432px); --gap: var(--chat-gap, var(--u));
   position: fixed; z-index: 60; top: var(--gap); right: var(--gap); width: min(var(--w), 100vw - 2 * var(--gap)); height: calc(100dvh - 2 * var(--gap));
   border-radius: 28px; background: var(--surface); border: 1px solid var(--line);
-  box-shadow: 0 30px 80px rgba(20, 24, 40, .18); overflow: hidden; opacity: 0;
-  transition: top .5s cubic-bezier(.2, .9, .25, 1), right .5s cubic-bezier(.2, .9, .25, 1), width .5s cubic-bezier(.2, .9, .25, 1),
-    height .5s cubic-bezier(.2, .9, .25, 1), border-radius .5s cubic-bezier(.2, .9, .25, 1), opacity .18s;
+  box-shadow: 0 30px 80px rgba(20, 24, 40, .18); overflow: hidden;
+  transform: translateX(calc(100% + var(--gap))); transition: transform var(--slide);
 }
-.chat-panel.is-open { opacity: 1; }
+.chat-panel.is-open { transform: none; }
 .chat-panel[hidden] { display: none; }
 .chat-inner { position: absolute; top: 0; right: 0; width: min(var(--w), 100vw - 2 * var(--gap)); height: calc(100dvh - 2 * var(--gap)); display: flex; flex-direction: column; }
-.chat-panel.is-moving .chat-inner { opacity: 0; }
-.chat-panel.is-open:not(.is-moving) .chat-inner { opacity: 1; transition: opacity .2s; }
+/* The button's own star and name inside the panel, for pages where the panel grows out of the button (nav.css) */
+.chat-seed { display: none; position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: calc(var(--bw, 48px) - 2px); height: 46px; padding: 0 4px; align-items: center; gap: 4px; color: var(--soft); font: var(--text-small-medium); white-space: nowrap; pointer-events: none; }
+.chat-seed .chat-orb { color: var(--soft); }
+.chat-seed b { display: none; font-weight: inherit; }
 .chat-head { display: flex; align-items: center; gap: 12px; padding: 20px 20px 16px; }
 .chat-title { flex: 1; min-width: 0; display: grid; }
 .chat-title strong { font: var(--text-body-medium); }
@@ -79,13 +88,10 @@ html.chat-open .chat-btn { opacity: 0; pointer-events: none; }
 .chat-input input { flex: 1; min-width: 0; border: 0; background: transparent; font: var(--text-body); color: var(--fg); outline: none; }
 .chat-send { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: var(--accent-ink); color: #fff; display: grid; place-items: center; cursor: pointer; }
 
-/* Phones: covers the page, 8px from every edge like the tiles */
-@media (max-width: 640px) { .chat-panel { --w: 100vw; --gap: 8px; } }
-
-/* Wide screens: the page makes room for the panel instead of sitting under it. */
-@media (min-width: 1100px) {
-  body { transition: padding-right .5s cubic-bezier(.2, .9, .25, 1); }
-  html.chat-open body { padding-right: 440px; } /* page gutter (24) + 8px tile gap + 432 panel - 24 the page already pads */
+/* Phones: covers the page below the top bar, 8px from the edges like the tiles, so the star stays in view */
+@media (max-width: 719px) {
+  .chat-panel { --gap: 8px; left: var(--gap); width: auto; top: var(--header); height: calc(100dvh - var(--header) - var(--gap)); }
+  .chat-inner { width: 100%; height: 100%; }
 }
 
 /* Highlight-to-ask chip */
@@ -97,5 +103,5 @@ html.chat-open .chat-btn { opacity: 0; pointer-events: none; }
 @keyframes chip-in { from { opacity: 0; transform: translateY(6px) scale(.9); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat-panel, .chat-btn, body { transition: none !important; }
+  .chat-panel, .chat-btn, .chat-btn .chat-orb, body { transition: none !important; }
 }
