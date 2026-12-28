@@ -28,7 +28,7 @@ function TitleLetters(card,opts){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function colors(){var cs=getComputedStyle(card),v=function(n,d){return cs.getPropertyValue(n).trim()||d;};
-    pal=[v('--pit-3','#e3e4e9'),v('--pit-1','#d5d7de'),v('--pit-1','#d5d7de'),v('--pit-2','#c3c6cf'),v('--pit-2','#c3c6cf')].concat(v('--pit-accents',v('--pit-accent','#f9b8a6')).split(','));}
+    pal=[v('--pit-3','#e3e4e9'),v('--pit-1','#d5d7de'),v('--pit-1','#d5d7de'),v('--pit-2','#c3c6cf'),v('--pit-2','#c3c6cf')].concat(v('--pit-accents',v('--pit-accent','#f9b8a6')).split(/,(?![^(]*\))/));}
   function size(){var b=card.getBoundingClientRect();W=card.clientWidth||b.width;H=card.clientHeight||b.height;dpr=Math.min(2,devicePixelRatio||1);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);r=Math.max(6,Math.min(10.5,H*.026));}
   function make(){bits=[];var room=W*H*.125,taken=tags.reduce(function(a,t){return a+t.offsetWidth*t.offsetHeight;},0);
@@ -181,7 +181,7 @@ function TitleLetters(card,opts){
     pills.forEach(fit);bits.concat(pills).forEach(function(b){b.x*=W/w;b.y*=H/h;b.sx=b.x;b.sy=b.y;b.rest=0;});if(reduce)begin();else{draw();start();}}).observe(card);
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;seen?start():running=false;}).observe(card);
   document.addEventListener('visibilitychange',function(){document.hidden?running=false:start();});
-  new MutationObserver(function(){setTimeout(function(){colors();draw();},30);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(function(){var end=performance.now()+600;(function fade(){colors();draw();if(performance.now()<end)requestAnimationFrame(fade);})();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   colors();size();begin();
   if(document.fonts&&tags.length)document.fonts.ready.then(function(){pills.forEach(fit);if(reduce)begin();else start();}); // tag widths change once the font loads
   return {again:begin,recolor:function(){colors();draw();},shake:function(){shake(1);},rate:function(v){rate=v;start();},

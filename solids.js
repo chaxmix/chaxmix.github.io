@@ -119,7 +119,10 @@
 
   colors();
   new ResizeObserver(size).observe(cv);
-  new MutationObserver(function () { colors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(function () { // redraw for as long as the page's colors are fading
+    var end = performance.now() + 600;
+    (function fade() { colors(); draw(); if (performance.now() < end) requestAnimationFrame(fade); })();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; go(); }).observe(cv);
   still.addEventListener('change', go);
 })();

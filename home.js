@@ -12,8 +12,11 @@
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(mode);
     var sync = function () { mode.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false'); };
     sync();
+    var fading = 0;
     mode.addEventListener('click', function () {
       var dark = root.getAttribute('data-theme') !== 'dark';
+      root.classList.add('mode-fade'); // see the top of home.css
+      clearTimeout(fading); fading = setTimeout(function () { root.classList.remove('mode-fade'); }, 600);
       if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
       try { localStorage.setItem('color-mode', dark ? 'dark' : 'light'); } catch (e) {}
       sync();
