@@ -82,8 +82,8 @@ html[data-theme="dark"] .t-intro .tags li:nth-child(4) { --ink: var(--candy); }
 .t-intro .wm { margin-top: 0; }
 .t-intro .wm .wordmark { width: min(100%, calc((100cqh - 104px - var(--pile)) * 5.744)) !important; }
 /* Falling letters (letters.js): grays plus tints of the four palette gradients, so the pills stand out */
-:root { --pit-1: #d5d7de; --pit-2: #c3c6cf; --pit-3: #e3e4e9; --pit-accents: #f4a18d, #8b9ae1, #fbcbe9, #e6f197; --pit-mids: #fcc097, #94c0f3, #ffd3d5, #f1f4b8; --pit-tips: #fde1a8, #a1e6fe, #fee0c4, #fdf6d7; }
-html[data-theme="dark"] { --pit-1: #33353d; --pit-2: #3e414a; --pit-3: #2a2c33; --pit-accents: #93402a, #2850c0, #9d6c89, #858f3c; --pit-mids: #a86e46, #3d7bc0, #ae8285, #9d9f6a; --pit-tips: #b69c6a, #61a1b7, #b69c83, #b5af93; }
+:root { --pit-1: #d5d7de; --pit-2: #c3c6cf; --pit-3: #e3e4e9; --pit-accents: #f4a18d, #8b9ae1, #fbcbe9, #e6f197; }
+html[data-theme="dark"] { --pit-1: #33353d; --pit-2: #3e414a; --pit-3: #2a2c33; --pit-accents: #93402a, #2850c0, #9d6c89, #858f3c; }
 .t-intro { touch-action: pan-y; }
 .t-intro .letters { position: absolute; inset: 0; width: 100%; height: 100%; }
 .t-intro .eyebrow, .t-intro .wm, .t-intro .lede { position: relative; }

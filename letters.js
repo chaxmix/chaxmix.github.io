@@ -24,16 +24,11 @@ function TitleLetters(card,opts){
   var cv=document.createElement('canvas');cv.className='letters';cv.setAttribute('aria-hidden','true');
   card.insertBefore(cv,card.firstChild);
   var ctx=cv.getContext('2d'),W=0,H=0,dpr=1,bits=[],pills=[],r=10,running=false,last=0,acc=0,T=0,still=0,landed=0,seen=true,rate=opts.rate||RATE;
-  var grav={x:0,y:1},ptr={x:0,y:0,px:0,py:0,vx:0,vy:0,on:false},pal,mids=[],tips=[],blends={};
+  var grav={x:0,y:1},ptr={x:0,y:0,px:0,py:0,vx:0,vy:0,on:false},pal;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Colored letters blend from their color at the bottom left to its brighter partner at the top right
-  function fill(b,g){if(b.ci<5)return pal[b.ci];var i=(b.ci-5)%(pal.length-5),id=b.k+i;if(!blends[id]){var q=ctx.createLinearGradient(-g[1]/2,g[2]/2,g[1]/2,-g[2]/2);
-    q.addColorStop(.2,pal[5+i]);if(mids[i])q.addColorStop(.6,mids[i]);if(tips[i])q.addColorStop(1,tips[i]);blends[id]=q;}return blends[id];}
   function colors(){var cs=getComputedStyle(card),v=function(n,d){return cs.getPropertyValue(n).trim()||d;};
-    pal=[v('--pit-3','#e3e4e9'),v('--pit-1','#d5d7de'),v('--pit-1','#d5d7de'),v('--pit-2','#c3c6cf'),v('--pit-2','#c3c6cf')].concat(v('--pit-accents',v('--pit-accent','#f9b8a6')).split(',').map(trim));
-    mids=v('--pit-mids','').split(',').map(trim);tips=v('--pit-tips','').split(',').map(trim);blends={};}
-  function trim(s){return s.trim();}
+    pal=[v('--pit-3','#e3e4e9'),v('--pit-1','#d5d7de'),v('--pit-1','#d5d7de'),v('--pit-2','#c3c6cf'),v('--pit-2','#c3c6cf')].concat(v('--pit-accents',v('--pit-accent','#f9b8a6')).split(','));}
   function size(){var b=card.getBoundingClientRect();W=card.clientWidth||b.width;H=card.clientHeight||b.height;dpr=Math.min(2,devicePixelRatio||1);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);r=Math.max(6,Math.min(10.5,H*.026));}
   function make(){bits=[];var room=W*H*.125,taken=tags.reduce(function(a,t){return a+t.offsetWidth*t.offsetHeight;},0);
@@ -142,7 +137,7 @@ function TitleLetters(card,opts){
     for(var i=0;i<bits.length;i++){var b=bits[i];if(b.y<-b.r*2)continue;
       var g=G[b.k],s=2*b.r/Math.max(g[1],g[2])*dpr,an=b.sa+(b.a-b.sa)*q,ca=Math.cos(an)*s,sa=Math.sin(an)*s;
       ctx.setTransform(ca,sa,-sa,ca,dpr*(b.sx+(b.x-b.sx)*q),dpr*(b.sy+(b.y-b.sy)*q));
-      ctx.globalAlpha=.6+.4*b.air;ctx.fillStyle=fill(b,g);ctx.fill(P[b.k]);} // settled letters sit quieter behind the pills
+      ctx.globalAlpha=.6+.4*b.air;ctx.fillStyle=pal[b.ci<5?b.ci:5+(b.ci-5)%(pal.length-5)];ctx.fill(P[b.k]);} // settled letters sit quieter behind the pills
     ctx.globalAlpha=1;drawPills(q);}
   function loop(t){if(!running)return;acc+=Math.min(.05,last?(t-last)/1000:STEP)*rate;last=t;
     var s=0;while(acc>=STEP&&s<5){step(STEP);acc-=STEP;s++;}if(s===5)acc=0;
