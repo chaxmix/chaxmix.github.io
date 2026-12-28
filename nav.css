@@ -196,7 +196,7 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   html[data-nav="crumb"] {
     --chat-w: clamp(312px, 30vw, 384px); --chat-gap: 8px;
     &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
-    .chat-panel { top: var(--gap); height: calc(100dvh - var(--gap) - var(--ask-foot)); box-shadow: none; }
+    .chat-panel { top: var(--gap); height: calc(100dvh - 2 * var(--gap)); box-shadow: none; }
     .chat-inner { height: 100%; }
   }
   @supports (corner-shape: squircle) { html[data-nav="crumb"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
@@ -206,14 +206,6 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   html[data-nav="crumb"] {
     --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
     .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; }
-  }
-}
-/* Phones: below the bar, above the button. The page fades out behind, so no text shows around the button */
-@media (max-width: 719px) {
-  html[data-nav="crumb"] {
-    .chat-panel { height: calc(100dvh - var(--header) - var(--ask-foot)); }
-    main { transition: opacity .3s; }
-    &.chat-open main { opacity: 0; }
   }
 }
 /* With the contents list: the list stays, and the empty column on the right closes up to give the text its width back */
@@ -230,20 +222,22 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   }
 }
 
-/* ---------- The Ask Tiffany button on case studies: bottom right corner, at every size ---------- */
+/* ---------- The Ask Tiffany button on case studies: bottom right corner, at every size.
+   The open panel takes its place, and closes with its own X ---------- */
 html[data-nav="crumb"] {
-  --ask-edge: 16px; --ask-foot: calc(var(--ask-edge) + 48px + 8px); /* what the open panel leaves free for the button */
   .site-header .chat-btn {
-    position: fixed; right: var(--ask-edge); bottom: var(--ask-edge); z-index: 11;
+    position: fixed; right: 16px; bottom: 16px; z-index: 11;
     background: var(--surface); border-color: var(--line); box-shadow: 0 6px 20px rgba(20, 24, 40, .10); /* solid like the breadcrumb, since text scrolls under it */
     -webkit-backdrop-filter: none; backdrop-filter: none;
+    transition: opacity .25s .3s, color .2s;
   }
+  &.chat-open .site-header .chat-btn { opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
 }
 /* Room for the name beside the star */
 @media (min-width: 1101px) {
   html[data-nav="crumb"] .site-header .chat-btn {
     width: auto; flex-direction: row; gap: 4px; padding-right: 18px; color: var(--soft);
-    &:is(:hover, [aria-expanded="true"]) { color: var(--fg); }
+    &:hover { color: var(--fg); }
     .sn-ask { display: block; font: var(--text-small-medium); }
     .chat-ready { display: none; }
     &.is-ready { width: auto; .chat-ready { display: flex; padding-left: 0; } .sn-ask { display: none; } }
