@@ -4,18 +4,19 @@
   var cv = document.querySelector('.gyro');
   if (!cv) return;
   var c = cv.getContext('2d'), TAU = Math.PI * 2, rad = Math.PI / 180, still = matchMedia('(prefers-reduced-motion: reduce)');
-  var CAMERA = 7, FAR = 1.9, SWAY = .62, THICK = .13; // how far the t turns each way (radians), and half its depth
+  var CAMERA = 7, FAR = 1.9, TURN = 24, THICK = .14; // seconds for the t to go all the way around, and half its depth
 
   // The logo's outline in its 100 by 100 box
   var D = 'M74 35.34C56.54 35.34 59.9 25.16 63.82 18.99L45.52 18.99C42.53 31.79 37.48 34.4 26 34.4L26 36.74L51.12 36.74L51.12 35.8L28.33 35.8L28.33 35.34C40.85 34.87 43.74 28.98 45.98 21.23L46.45 21.23C44.3 31.04 49.81 36.27 71.67 36.08L71.67 36.64C49.81 36.64 27.4 46.64 27.4 64.1C27.4 73.44 34.03 81.01 45.52 81.01C62.14 81.01 67.28 69.99 69.71 61.02L69.05 60.74C66.63 67.56 61.21 75.59 53.92 75.03C47.85 74.56 43.09 69.89 44.3 61.67C46.26 48.13 59.9 37.39 74 37.39L74 35.34';
-  var T = [], ribs = []; // points around the t, centered, y up; ribs join its front and back
+  var T = [], rib = []; // points around the t, centered, y up; a rib joins its two faces at some of them
   D.match(/[MLC][^MLC]+/g).forEach(function (cmd) {
     var n = cmd.slice(1).split(' ').map(Number), p = T.last;
-    function add(x, y, corner) { if (corner || T.length % 2 === 0) ribs.push(T.length); T.push([(x - 50) / 47, (50 - y) / 47]); }
+    function add(x, y, line) { rib.push(line); T.push([(x - 50) / 47, (50 - y) / 47]); }
     if (cmd[0] === 'C') for (var i = 1; i <= 12; i++) {
       var t = i / 12, u = 1 - t, k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-      add(k[0] * p[0] + k[1] * n[0] + k[2] * n[2] + k[3] * n[4], k[0] * p[1] + k[1] * n[1] + k[2] * n[3] + k[3] * n[5], i === 12);
-    } else add(n[0], n[1], true);
+      add(k[0] * p[0] + k[1] * n[0] + k[2] * n[2] + k[3] * n[4], k[0] * p[1] + k[1] * n[1] + k[2] * n[3] + k[3] * n[5], i % 4 === 0);
+    } else if (!p) add(n[0], n[1], true);
+    else for (var j = 1, m = Math.ceil(Math.hypot(n[0] - p[0], n[1] - p[1]) / 3); j <= m; j++) add(p[0] + (n[0] - p[0]) * j / m, p[1] + (n[1] - p[1]) * j / m, j === m);
     T.last = n.slice(-2);
   });
 
@@ -69,17 +70,31 @@
       });
     });
   }
+  // The t as a solid: the sides that face us, furthest first, then the face on our side. Every line has the same weight
+  function letter() {
+    var yaw = now / TURN * TAU - 1.1, faces = [-THICK, THICK].map(function (z) { return T.map(function (p) { return rx(ry([p[0], p[1], z], yaw), 10 * rad); }); });
+    var A = faces[0], B = faces[1], a = A.map(at), b = B.map(at), sides = [], w = small ? 1 : 1.2, i;
+    function area(p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }
+    for (i = 1; i < T.length; i++) if (area(a[i - 1], a[i], b[i]) + area(a[i - 1], b[i], b[i - 1]) < 0) sides.push([i, A[i][2] + A[i - 1][2] + B[i][2] + B[i - 1][2]]);
+    function seam(p, q, k) { var x = q[0] - p[0], y = q[1] - p[1]; c.moveTo(p[0] + x * k, p[1] + y * k); c.lineTo(q[0] - x * k, q[1] - y * k); } // stops short of the edges by k
+    sides.sort(function (p, q) { return p[1] - q[1]; });
+    c.strokeStyle = ink; c.lineWidth = w; c.fillStyle = bg;
+    sides.forEach(function (s) {
+      var i = s[0], p = [a[i - 1], a[i], b[i], b[i - 1]];
+      c.beginPath(); p.forEach(function (q) { c.lineTo(q[0], q[1]); }); c.closePath(); c.fill();
+      var k = 1.3 * w * Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]) / Math.abs(area(p[0], p[1], p[2])); // the line's width as a share of this side's height
+      if (k < .4) { c.beginPath(); seam(p[1], p[2], k); seam(p[0], p[3], k); c.lineCap = 'butt'; c.strokeStyle = bg; c.stroke(); c.lineCap = 'round'; c.strokeStyle = ink; } // hide hairline gaps between sides
+      c.beginPath(); c.moveTo(p[0][0], p[0][1]); c.lineTo(p[1][0], p[1][1]); if (rib[i]) c.lineTo(p[2][0], p[2][1]); else c.moveTo(p[2][0], p[2][1]); c.lineTo(p[3][0], p[3][1]); if (rib[i - 1]) c.lineTo(p[0][0], p[0][1]); c.stroke();
+    });
+    if (facing(a) > 0) shape(A, bg, ink, w);
+    if (facing(b) < 0) shape(B, bg, ink, w);
+  }
+  function facing(p) { return p.reduce(function (n, q, i) { var o = p[(i + 1) % p.length]; return n + q[0] * o[1] - q[1] * o[0]; }, 0); } // above 0 when its back is to us
   function draw() {
     if (!W || !H) return;
     c.clearRect(0, 0, W, H);
     rings(-1);
-    var yaw = Math.sin(now * .28) * SWAY - .12;
-    function face(z) { return T.map(function (p) { return rx(ry([p[0], p[1], z], yaw), 10 * rad); }); }
-    var front = face(THICK), back = face(-THICK);
-    shape(back, null, mid, 1);
-    for (var i = 1; i < T.length; i++) shape([back[i - 1], back[i], front[i], front[i - 1]], bg);
-    lines(ribs.map(function (i) { return [back[i], front[i]]; }), 0, mid, .5, .75); lines([back], 0, mid, .5, .8);
-    shape(front, bg, ink, small ? 1.2 : 1.6);
+    letter();
     rings(1);
   }
 
