@@ -208,6 +208,9 @@ html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
 @supports not (background: conic-gradient(in oklab, red, blue)) { .t-clock .w, .t-clock .w.wipe { background: var(--c1); } }
 .t-clock .w-h { --c1: var(--cobalt); --c2: var(--cobalt-mid); --c3: var(--sky); clip-path: url(#cut-h); }
 .t-clock .w-m { --c1: var(--accent); --c2: var(--accent-mid); --c3: var(--butter); clip-path: url(#cut-m); }
+/* The minutes run the other way: full color at 12, butter at the hand */
+.t-clock .w-m { background-image: var(--grain), conic-gradient(in oklab, var(--c1) calc(var(--a) * .2), var(--c2) calc(var(--a) * .6), var(--c3) var(--a), var(--c3) max(355deg, var(--a)), var(--c1) max(355deg, var(--a))); }
+.t-clock .w-m.wipe { background-image: var(--grain), conic-gradient(in oklab, var(--c3) min(5deg, var(--a)), var(--c1) min(5deg, var(--a)), var(--c1) 72deg, var(--c2) 216deg, var(--c3) 360deg); }
 .t-clock .w-s { --c1: var(--citron); --c2: var(--citron-mid); --c3: var(--vanilla); clip-path: url(#cut-s); }
 .t-clock .hand rect { fill: var(--clock-hand); }
 .t-clock .hand-s rect, .t-clock .pin { fill: var(--accent); }
