@@ -167,12 +167,45 @@ html[data-nav="crumb"] .site-header .cs-crumb {
     .site-header .logo { flex: none; margin: 0 auto auto 4px; }
     .site-header .cs-crumb { position: absolute; left: 68px; top: 20px; height: 40px; padding: 0; display: flex; align-items: center; background: none; border: 0; box-shadow: none; }
 
-    &.chat-open body { padding-right: 0; } /* the chat floats over the page, as it does beside the side nav */
     .ri-layout { padding-top: 24px; }
     main > section, main h3[id] { scroll-margin-top: 32px; }
     .ri-layout > .ri-toc { position: fixed; left: 24px; top: var(--toc-top); width: 184px; margin: 0; padding: 0; display: block; max-height: calc(100vh - var(--toc-top) - 76px); }
     /* Short windows: tighter rows, so the longest open section still fits */
     @media (max-height: 680px) { .ri-toc ol > li > a { padding-block: 4px; } }
+  }
+}
+
+/* ---------- Ask Tiffany beside a case study ---------- */
+/* The page moves over from 720px, as it does on the main pages. Phones: the panel covers the page */
+@media (min-width: 720px) {
+  html[data-nav="crumb"] {
+    --chat-w: clamp(312px, 30vw, 384px); --chat-gap: 8px;
+    body { transition: padding-right .5s cubic-bezier(.2, .9, .25, 1); }
+    &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
+    .chat-panel { box-shadow: none; }
+  }
+  @supports (corner-shape: squircle) { html[data-nav="crumb"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
+}
+/* With the logo and breadcrumb in a bar on top: the bar keeps its full width and the panel opens below it */
+@media (min-width: 720px) and (max-width: 1100px) {
+  html[data-nav="crumb"] {
+    --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
+    .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; }
+    .chat-panel { top: var(--header); height: calc(100dvh - var(--header) - var(--gap)); }
+    .chat-inner { height: calc(100dvh - var(--header) - var(--gap)); }
+  }
+}
+/* With the contents list: the list stays, and the empty column on the right closes up to give the text its width back */
+@media (min-width: 1101px) {
+  html[data-nav="crumb"][data-toc].chat-open {
+    .ri-layout { grid-template-columns: 168px minmax(0, 1fr) 48px; column-gap: 24px; }
+    .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + 16px); }
+  }
+}
+@media (min-width: 1101px) and (max-width: 1279px) {
+  html[data-nav="crumb"][data-toc].chat-open {
+    .ri-layout { grid-template-columns: 168px minmax(0, 1fr); }
+    .rul:not(.demo) { display: none; }
   }
 }
 

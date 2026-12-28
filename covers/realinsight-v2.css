@@ -196,10 +196,13 @@ main.ri.v2 > section > div { min-width: 0; }
 #started figure[style*="grid-area: plan"] img { width: 123.3% !important; height: 92.2% !important; left: 10.6% !important; top: 12.5% !important; }
 
 /* Captions that point left and right say above and below once the panels stack */
-@media (min-width: 641px) { .v2 .cap .narrow { display: none; } }
-/* Phones */
-@media (max-width: 640px) {
-  main.ri.v2 { gap: 72px; }
+@container page (min-width: 594px) { .v2 .cap .narrow { display: none; } }
+/* These follow the width of the page column, not the window, so they also apply when Ask Tiffany takes some of it */
+main.ri.v2 { container: page / inline-size; }
+@container page (min-width: 594px) and (max-width: 767px) { .v2 #buttons [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } }
+@media (max-width: 640px) { main.ri.v2 { gap: 72px; } }
+/* Phones and other narrow columns */
+@container page (max-width: 593px) {
   .v2 [style*="repeat(4, minmax(0, 1fr))"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 24px !important; }
   .v2 [style*="repeat(3, minmax(0, 1fr))"] { grid-template-columns: minmax(0, 1fr) !important; }
   .v2 [style*="grid-template-columns: 1fr 1fr"], .v2 [style*="grid-template-columns: 1fr 200px"] { grid-template-columns: minmax(0, 1fr) !important; }
@@ -268,7 +271,7 @@ main.ri.v2 > section > div { min-width: 0; }
 .v2 .bm.panel { border: 0; box-shadow: none; }
 .v2 .bm .bm-area { display: block; }
 .v2 .ft-modes>div{flex:1}
-@media (max-width:640px){.v2 .ft-modes{flex-direction:column}.v2 .ft-two{grid-template-columns:minmax(0,1fr)!important}}
+@container page (max-width: 593px){.v2 .ft-modes{flex-direction:column}.v2 .ft-two{grid-template-columns:minmax(0,1fr)!important}}
 .v2 .bm.bm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 /* /found3 */
 

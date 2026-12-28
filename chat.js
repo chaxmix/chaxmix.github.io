@@ -96,6 +96,29 @@
     panel.style.top = ''; panel.style.right = ''; panel.style.width = ''; panel.style.height = ''; panel.style.borderRadius = '';
   }
 
+  // The text rewraps while the page moves over, so hold the paragraph you're reading where it is
+  function holdPlace() {
+    if (scrollY < 8) return;
+    var spot = null, x = 0, page = document.querySelector('main');
+    for (var y = innerHeight * .3; y < innerHeight * .8 && !spot; y += 40) {
+      for (x = .3; x < .6 && !spot; x += .1) {
+        var el = document.elementFromPoint(innerWidth * x, y);
+        if (el && page && el !== page && page.contains(el) && el.offsetHeight < innerHeight) spot = el;
+      }
+    }
+    if (!spot) return;
+    var top = spot.getBoundingClientRect().top, end = performance.now() + 650, on = true;
+    function stop() { on = false; ['wheel', 'touchmove', 'keydown'].forEach(function (n) { removeEventListener(n, stop); }); }
+    // A moment later, so the Escape that closed the panel doesn't count
+    setTimeout(function () { if (on) ['wheel', 'touchmove', 'keydown'].forEach(function (n) { addEventListener(n, stop, { passive: true }); }); }, 0);
+    (function hold() {
+      if (!on) return;
+      var off = spot.getBoundingClientRect().top - top;
+      if (Math.abs(off) >= 1) scrollTo({ top: scrollY + off, behavior: 'instant' });
+      if (performance.now() < end) requestAnimationFrame(hold); else stop();
+    })();
+  }
+
   function open(seed) {
     clearTimeout(readyTimer);
     btn.classList.remove('is-ready');
@@ -110,6 +133,7 @@
     panel.getBoundingClientRect();
     panel.classList.add('is-open');
     toPanel();
+    holdPlace();
     root.classList.add('chat-open');
     dispatchEvent(new Event('chat-open')); // nav.js makes room
     btn.setAttribute('aria-expanded', 'true');
@@ -125,6 +149,7 @@
     panel.classList.add('is-moving');
     fromButton();
     panel.classList.remove('is-open');
+    holdPlace();
     root.classList.remove('chat-open');
     dispatchEvent(new Event('chat-close'));
     btn.setAttribute('aria-expanded', 'false');
