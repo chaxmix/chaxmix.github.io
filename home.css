@@ -12,8 +12,8 @@ main.dash-main {
   width: calc(100% - 2 * var(--u)); margin-inline: auto;
 }
 .home main.dash-main { padding-bottom: 0; }
-:root { --tile2: #f6f6f9; --track: #f4f4f6; --knob: var(--accent); }
-html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; --knob: #c4c4c9; }
+:root { --tile2: #f6f6f9; --track: #f4f4f6; }
+html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; }
 
 .dash {
   /* Always exactly the first screen: tiles shrink with the window (her rule). */
@@ -81,7 +81,7 @@ html[data-theme="dark"] .t-intro .tags li:nth-child(4) { --ink: var(--candy); }
 .t-intro .eyebrow { flex: 1 0 auto; margin: -12px 0 0; font: var(--text-small-medium); color: var(--soft); }
 .t-intro .wm { margin-top: 0; }
 .t-intro .wm .wordmark { width: min(100%, calc((100cqh - 104px - var(--pile)) * 5.744)) !important; }
-/* Falling letters (letters.js): grays plus tints of the four palette colors, so the pills stand out */
+/* Falling letters (letters.js): grays plus tints of the four palette gradients, so the pills stand out */
 :root { --pit-1: #d5d7de; --pit-2: #c3c6cf; --pit-3: #e3e4e9; --pit-accents: #f4a18d, #8b9ae1, #fbcbe9, #e6f197; }
 html[data-theme="dark"] { --pit-1: #33353d; --pit-2: #3e414a; --pit-3: #2a2c33; --pit-accents: #93402a, #2850c0, #9d6c89, #858f3c; }
 .t-intro { touch-action: pan-y; }
@@ -95,13 +95,20 @@ html[data-theme="dark"] { --pit-1: #33353d; --pit-2: #3e414a; --pit-3: #2a2c33; 
   background: var(--track); transition: background .4s, border-color .4s;
 }
 /* Thumb: a vermilion sun in light mode. In dark mode a round shadow slides in
-   from the top right and bites it into a gray crescent moon. */
+   from the top left and bites it into a gray crescent moon. */
 .t-mode .knob {
-  position: absolute; top: 8px; bottom: 8px; left: 8px; aspect-ratio: 1; color: var(--knob);
-  transition: transform .7s cubic-bezier(.22, 1, .36, 1), color .4s;  /* soft-close: fast start, long gentle settle, no overshoot */
+  position: absolute; top: 8px; bottom: 8px; left: 8px; aspect-ratio: 1;
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);  /* soft-close: fast start, long gentle settle, no overshoot */
 }
 .t-mode .knob svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 12px rgba(0,0,0,.16)); transition: filter .4s; }
-.t-mode .bite { transform: translate(48px, -48px); transition: transform .7s cubic-bezier(.22, 1, .36, 1) .05s; }
+.t-mode .s1 { stop-color: var(--accent); } .t-mode .s2 { stop-color: var(--accent-mid); } .t-mode .s3 { stop-color: var(--butter); } /* the glow sits low and left, the pale rim top right */
+.t-mode .sun { transition: opacity .4s; }
+html[data-theme="dark"] .t-mode .sun { opacity: 0; }
+.t-mode .moon { fill: #c4c4c9; opacity: 0; transition: opacity 0s .4s; } /* gone once the sun covers it, so no gray shows at the edge */
+html[data-theme="dark"] .t-mode .moon { opacity: 1; transition-delay: 0s; }
+.t-mode .knob::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--grain); mix-blend-mode: overlay; transition: opacity .4s; }
+html[data-theme="dark"] .t-mode .knob::after { opacity: 0; } /* the moon stays smooth: grain would fill in its bite */
+.t-mode .bite { transform: translate(-48px, -48px); transition: transform .7s cubic-bezier(.22, 1, .36, 1) .05s; }
 html[data-theme="dark"] .t-mode .knob { transform: translateX(var(--kx, 0px)); }
 html[data-theme="dark"] .t-mode .knob svg { filter: none; }
 html[data-theme="dark"] .t-mode .bite { transform: none; }
@@ -151,16 +158,22 @@ html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
 .t-clock .ck.anim { transition: transform .9s cubic-bezier(.22,1,.36,1); }
 .t-clock .side { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(2cqmin); }
 .t-clock .back { transform: rotateY(180deg) translateZ(2cqmin); }
-.t-clock svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.t-clock svg, .t-clock .w { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .t-clock .ly { transform: translateZ(calc(var(--n) * (var(--gap) + .12cqmin))); }
 .t-clock .rim { transform: translateZ(calc(var(--r) * .5cqmin)); fill: #d6d6de; }
 .t-clock .rim.dk { fill: #0e0e11; }
-.t-clock .front { --clock-face: #ececf1; --clock-hour: var(--cobalt); --clock-sec: var(--citron); --clock-hand: #1d1d1f; }
-.t-clock .back { --clock-face: #1f2025; --clock-hour: var(--cobalt); --clock-sec: var(--citron); --clock-hand: #f5f5f7; }
+.t-clock .front { --clock-face: #ececf1; --clock-hand: #1d1d1f; }
+.t-clock .back { --clock-face: #1f2025; --clock-hand: #f5f5f7; }
 .t-clock .face { fill: var(--clock-face); }
-.t-clock .w-h { fill: var(--clock-hour); }
-.t-clock .w-m { fill: var(--accent); }
-.t-clock .w-s { fill: var(--clock-sec); }
+/* Wedges: full color at the hand, so the hand stands out, going lighter back to 12. --a is the hand's angle.
+   On the wiping lap the wedge is on the other side of the hand, so the gradient runs the other way.
+   The hard stop near 12 keeps a thin line of the full color from showing at that edge. */
+.t-clock .w { background: var(--grain), conic-gradient(in oklab, var(--c3) 0deg, var(--c2) calc(var(--a) * .4), var(--c1) calc(var(--a) * .8), var(--c1) max(355deg, var(--a)), var(--c3) max(355deg, var(--a))); background-blend-mode: overlay, normal; }
+.t-clock .w.wipe { background-image: var(--grain), conic-gradient(in oklab, var(--c3) min(5deg, var(--a)), var(--c1) min(5deg, var(--a)), var(--c1) calc(var(--a) * .8 + 72deg), var(--c2) calc(var(--a) * .4 + 216deg), var(--c3) 360deg); }
+@supports not (background: conic-gradient(in oklab, red, blue)) { .t-clock .w, .t-clock .w.wipe { background: var(--c1); } }
+.t-clock .w-h { --c1: var(--cobalt); --c2: var(--cobalt-mid); --c3: var(--sky); clip-path: url(#cut-h); }
+.t-clock .w-m { --c1: var(--accent); --c2: var(--accent-mid); --c3: var(--butter); clip-path: url(#cut-m); }
+.t-clock .w-s { --c1: var(--citron); --c2: var(--citron-mid); --c3: var(--vanilla); clip-path: url(#cut-s); }
 .t-clock .hand rect { fill: var(--clock-hand); }
 .t-clock .hand-s rect, .t-clock .pin { fill: var(--accent); }
 .t-clock .pin-dot { fill: #fff; }

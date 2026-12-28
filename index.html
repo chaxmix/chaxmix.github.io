@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500;6..144,600;6..144,700&family=Google+Sans+Code:wght@500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=202612271900">
+  <link rel="stylesheet" href="styles.css?v=202612280400">
   <link rel="stylesheet" href="sketch.css?v=202612271900">
   <link rel="stylesheet" href="chat.css?v=202612272130">
-  <link rel="stylesheet" href="home.css?v=202612272345">
-  <link rel="icon" href="favicon.svg?v=20261223" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css?v=202612280345">
+  <link rel="icon" href="favicon.svg?v=20261227" type="image/svg+xml">
   <link rel="stylesheet" href="nav.css?v=202612272145">
   <script src="nav.js?v=202612272045"></script>
   <link rel="expect" href="#header-ready" blocking="render">
@@ -61,7 +61,7 @@
     </a>
 
     <button class="t-mode" type="button" aria-label="Dark mode" aria-pressed="false">
-      <span class="knob"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="moon-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="100" cy="0" r="46" fill="#000"/></mask></defs><circle cx="50" cy="50" r="50" fill="currentColor" mask="url(#moon-bite)"/></svg></span>
+      <span class="knob"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sun-fill" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="moon-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#moon-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#sun-fill)"/></g></svg></span>
     </button>
 
     <div class="t-open s" aria-hidden="true"><span class="label">Open slot</span></div>
@@ -77,6 +77,7 @@
     </a>
 
     <div class="t-clock">
+      <svg class="cuts" width="0" height="0" aria-hidden="true"><clipPath id="cut-h" clipPathUnits="objectBoundingBox"><path transform="scale(.00581395) translate(-14 -14)" d="M100 100"/></clipPath><clipPath id="cut-m" clipPathUnits="objectBoundingBox"><path transform="scale(.00581395) translate(-14 -14)" d="M100 100"/></clipPath><clipPath id="cut-s" clipPathUnits="objectBoundingBox"><path transform="scale(.00581395) translate(-14 -14)" d="M100 100"/></clipPath></svg>
       <div class="ck" role="img" aria-label="New York time">
         <svg class="rim dk" style="--r:-3" viewBox="14 14 172 172" aria-hidden="true"><circle cx="100" cy="100" r="86"/></svg>
         <svg class="rim dk" style="--r:-2" viewBox="14 14 172 172" aria-hidden="true"><circle cx="100" cy="100" r="86"/></svg>
@@ -87,9 +88,9 @@
         <svg class="rim" style="--r:3" viewBox="14 14 172 172" aria-hidden="true"><circle cx="100" cy="100" r="86"/></svg>
         <div class="side front">
           <svg class="ly" style="--n:0" viewBox="14 14 172 172" aria-hidden="true"><circle class="face" cx="100" cy="100" r="86"/></svg>
-          <svg class="ly" style="--n:1" viewBox="14 14 172 172" aria-hidden="true"><path class="w-h" d="M100 100"/></svg>
-          <svg class="ly" style="--n:2" viewBox="14 14 172 172" aria-hidden="true"><path class="w-m" d="M100 100"/></svg>
-          <svg class="ly" style="--n:3" viewBox="14 14 172 172" aria-hidden="true"><path class="w-s" d="M100 100"/></svg>
+          <div class="ly w w-h" style="--n:1"></div>
+          <div class="ly w w-m" style="--n:2"></div>
+          <div class="ly w w-s" style="--n:3"></div>
           <svg class="ly" style="--n:4" viewBox="14 14 172 172" aria-hidden="true"><g class="hand hand-h"><rect x="96.6" y="44" width="6.8" height="64" rx="3.4"/></g></svg>
           <svg class="ly" style="--n:5" viewBox="14 14 172 172" aria-hidden="true"><g class="hand hand-m"><rect x="97.6" y="22" width="4.8" height="86" rx="2.4"/></g></svg>
           <svg class="ly" style="--n:6" viewBox="14 14 172 172" aria-hidden="true"><g class="hand hand-s sec"><rect x="99" y="14" width="2" height="98" rx="1"/></g></svg>
@@ -97,9 +98,9 @@
         </div>
         <div class="side back">
           <svg class="ly" style="--n:0" viewBox="14 14 172 172" aria-hidden="true"><circle class="face" cx="100" cy="100" r="86"/></svg>
-          <svg class="ly" style="--n:1" viewBox="14 14 172 172" aria-hidden="true"><path class="w-h" d="M100 100"/></svg>
-          <svg class="ly" style="--n:2" viewBox="14 14 172 172" aria-hidden="true"><path class="w-m" d="M100 100"/></svg>
-          <svg class="ly" style="--n:3" viewBox="14 14 172 172" aria-hidden="true"><path class="w-s" d="M100 100"/></svg>
+          <div class="ly w w-h" style="--n:1"></div>
+          <div class="ly w w-m" style="--n:2"></div>
+          <div class="ly w w-s" style="--n:3"></div>
           <svg class="ly" style="--n:4" viewBox="14 14 172 172" aria-hidden="true"><g class="hand hand-h"><rect x="96.6" y="44" width="6.8" height="64" rx="3.4"/></g></svg>
           <svg class="ly" style="--n:5" viewBox="14 14 172 172" aria-hidden="true"><g class="hand hand-m"><rect x="97.6" y="22" width="4.8" height="86" rx="2.4"/></g></svg>
           <svg class="ly" style="--n:6" viewBox="14 14 172 172" aria-hidden="true"><g class="hand hand-s sec"><rect x="99" y="14" width="2" height="98" rx="1"/></g></svg>
@@ -125,9 +126,9 @@
 <script src="site.js?v=202612272145"></script>
 <script src="sketch.js?v=202612271900"></script>
 <script src="letters.js?v=202612271830"></script>
-<script src="space.js?v=202612251645"></script>
+<script src="space.js?v=202612280430"></script>
 <script src="solids.js?v=202612272345"></script>
-<script src="home.js?v=202612271830"></script>
+<script src="home.js?v=202612280300"></script>
 <script src="glass.js?v=202611252315"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Hovering the name in the title card turns the letters into windows onto deep space.
    The stars sit at real distances behind the letters and the cursor is where you're
    standing, so moving across the name shifts near and far stars by different amounts.
-   They also drift slowly toward you. The letters themselves never move. Dark mode adds a thin outline. Mouse only. No libraries. */
+   They also drift slowly toward you. The letters themselves never move. Mouse only. No libraries. */
 (function () {
   var svg = document.querySelector('.t-intro .wordmark');
   if (!svg || !window.Path2D || !window.DOMMatrix) return;
@@ -15,7 +15,7 @@
 
   var g = svg.querySelector('g'), solid = g.querySelector('path'), h1 = svg.closest('h1');
   var shape = new Path2D(solid.getAttribute('d')), cv = document.createElement('canvas'), c = cv.getContext('2d');
-  var calm = matchMedia('(prefers-reduced-motion: reduce)'), root = document.documentElement, PAD = 8;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), PAD = 8;
   cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:absolute;pointer-events:none;opacity:0';
   h1.appendChild(cv);
@@ -34,7 +34,7 @@
   }
   function scatter() { for (var i = 0; i < COUNT; i++) stars.push(place({}, 9)); }
 
-  var on = false, shown = 0, toX = 0, toY = 0, eyeX = 0, eyeY = 0, raf = 0, last = 0, k, dpr, W, H, letters, outline;
+  var on = false, shown = 0, toX = 0, toY = 0, eyeX = 0, eyeY = 0, raf = 0, last = 0, k, dpr, W, H, letters;
   function fit() {
     var s = svg.getBoundingClientRect(), h = h1.getBoundingClientRect(), m = g.getScreenCTM();
     var left = s.left - PAD, top = s.top - s.height * .12 - PAD; // the i's dot rises above the svg box
@@ -44,7 +44,6 @@
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     letters = new Path2D(); letters.addPath(shape, new DOMMatrix([m.a, 0, 0, m.d, m.e - left, m.f - top]));
-    outline = root.dataset.theme === 'dark' ? getComputedStyle(h1).color : '';
   }
 
   function draw() {
@@ -62,7 +61,6 @@
       c.beginPath(); c.arc(x, y, (.24 + s.m * .5 + near * .7) * k, 0, 6.3); c.fill();
     });
     c.restore();
-    if (outline) { c.strokeStyle = outline; c.lineWidth = 1.25; c.stroke(letters); }
   }
 
   function fly(dt) { // a star that passes you or leaves the view starts again somewhere else, so the sky never thins out
@@ -77,12 +75,13 @@
     var dt = Math.min(.05, (now - last) / 1000), to = on ? 1 : 0, look = on && !calm.matches ? DEPTH : 0;
     var ease = 1 - Math.exp(-dt * 7), dx = toX * look - eyeX, dy = toY * look - eyeY; last = now;
     eyeX += dx * ease; eyeY += dy * ease;
-    shown += (to - shown) * (1 - Math.exp(-dt * (on ? 8 : 5)));
+    shown += (to - shown) * (1 - Math.exp(-dt * 5));
     if (Math.abs(to - shown) < .004) shown = to;
     var flying = MODE === 'fly' && shown > 0 && !calm.matches;
     if (flying) fly(dt);
     cv.style.opacity = shown;
-    solid.style.opacity = shown === 1 ? 0 : ''; // so the gray never fringes the dark letters
+    // The name itself darkens along with it, so its own color never shows as a rim around the dark letters
+    solid.style.fill = shown ? 'color-mix(in srgb, ' + SPACE + ' ' + Math.min(100, shown * 200) + '%, currentColor)' : '';
     if (shown) draw(); else eyeX = eyeY = 0;
     raf = shown !== to || flying || (on && Math.hypot(dx, dy) > .1) ? requestAnimationFrame(tick) : 0;
   }
@@ -98,5 +97,4 @@
   });
   h1.addEventListener('pointerleave', function () { on = false; run(); });
   addEventListener('resize', function () { if (shown) { fit(); run(); } });
-  new MutationObserver(function () { if (shown) { fit(); draw(); } }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 })();

@@ -130,6 +130,7 @@ html[data-navcompact] .stage .nav-pill a { padding: 0 18px; width: auto !importa
 @media (max-width: 480px) { html[data-toc] body:has(.ds) .site-header { width: calc(100% - 2 * var(--u)); } }
 html[data-theme="dark"] .sw { border-color: rgba(255,255,255,.1); }
 html[data-theme="dark"] .stage .nav-pill a[aria-current="page"] { background: #2a2b31; box-shadow: none; }
+.sw.sw-pair { background: var(--grain), linear-gradient(90deg, var(--c1) 20%, var(--c2) 60%, var(--c3)); background-blend-mode: overlay, normal; }
 .sw-control { background: #e3e4ea; }
 html[data-theme="dark"] .sw-control { background: #34363e; }
 .sw.sw-select { color: #bd3614; background: rgba(242,84,45,.14); }
