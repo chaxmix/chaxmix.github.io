@@ -64,7 +64,7 @@ window.pageHeader = function () {
   mode.type = 'button';
   mode.className = 'mode-btn sn-mode';
   mode.setAttribute('aria-label', 'Dark mode');
-  mode.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="nav-sun" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="nav-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#nav-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#nav-sun)"/></g></svg><span aria-hidden="true">Dark mode</span><i aria-hidden="true"></i>';
+  mode.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="nav-sun" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="nav-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#nav-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#nav-sun)"/></g></svg>';
   head.insertBefore(mode, head.querySelector('.chat-btn'));
 
   // Whether Work is unfolded carries over from page to page

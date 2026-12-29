@@ -19,12 +19,11 @@
 @property --bubble { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --logo-t { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --tile2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
-@property --track { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --row { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --tree { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --gap { syntax: '<length>'; inherits: true; initial-value: 0px; }
-:root { --tile2: #f6f6f9; --track: #f4f4f6; }
-html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; }
+:root { --tile2: #f6f6f9; }
+html[data-theme="dark"] { --tile2: #1f2025; }
 html.mode-fade :is(.site-header :is(a, button, .sn-row, .nav-pill, .nav-bubble), .chat-orb, .chat-btn) { transition: none !important; }
 
 /* The sun and the moon: a vermilion sun in light mode. In dark mode a round shadow slides in from the
@@ -37,4 +36,4 @@ html.mode-fade :is(.site-header :is(a, button, .sn-row, .nav-pill, .nav-bubble),
 html[data-theme="dark"] .mode-btn .sun { opacity: 0; }
 html[data-theme="dark"] .mode-btn .moon { opacity: 1; transition-delay: 0s; }
 html[data-theme="dark"] .mode-btn .bite { transform: none; }
-@media (prefers-reduced-motion: reduce) { .mode-btn :is(.sun, .moon, .bite, .knob) { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .mode-btn :is(.sun, .moon, .bite) { transition: none !important; } }
