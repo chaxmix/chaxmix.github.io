@@ -45,7 +45,10 @@
     .sn-bio p:first-child { margin-top: 18px; }
     .sn-bio p + p { margin-top: 8px; }
 
-    @media (max-height: 690px) { .sn-bio { display: none; } } /* short windows: the pages come first */
+    /* Short windows: the pages come first, so the bio gives up its middle line, then the last, then all of it */
+    @media (max-height: 730px), (max-width: 1099px) and (max-height: 770px) { .sn-bio p:nth-child(2) { display: none; } }
+    @media (max-height: 660px) { .sn-bio p:nth-child(3) { display: none; } }
+    @media (max-height: 590px) { .sn-bio { display: none; } }
     .sn { display: block; margin: 28px 0 auto; min-height: 0; }
     .sn ul { list-style: none; margin: 0; padding: 0; }
     .sn > ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
