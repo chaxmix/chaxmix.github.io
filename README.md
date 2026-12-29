@@ -7,7 +7,7 @@ Personal product design portfolio. Plain HTML and CSS, no build step, hosted on 
 - `index.html` — home: the case study cards (Work in the nav). `work.html` only sends old links here
 - The earlier dashboard home page is saved on the branch `dashboard-side-nav`
 - `nav.js`, `nav.css` — the side nav and top bar. They meet at the logo and name
-- `mode.js`, `mode.css` — light and dark: the sun and moon in the top bar, or below the case studies on smaller screens
+- `mode.js`, `mode.css` — light and dark: the sun and moon toggle in the top bar, or below the case studies on smaller screens
 - `work/case-study-2.html` to `case-study-4.html` — empty case study pages
 - `about.html` — bio, experience, skills
 - `play.html` — "Playground" in the nav: drawings, side projects and other work outside of work. Its first tile opens the design system page (`solids.js`)

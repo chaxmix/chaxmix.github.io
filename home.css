@@ -14,5 +14,4 @@ main.dash-main {
 
 /* Below the case studies, where there is no side nav to hold them: light or dark */
 .home-more { display: flex; align-items: center; justify-content: flex-end; margin-top: 48px; }
-.home-more .mode-btn { width: 48px; height: 48px; margin-right: -12px; padding: 12px; border: 0; background: none; }
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) { .home-more { display: none; } }
