@@ -23,12 +23,12 @@ window.pageHeader = function () {
   head.querySelector('.logo').appendChild(me);
 
   // Two-tone icons: a pale base shape with one solid detail
-  var I={home:'<path opacity=".4" d="M3.5 11.2a3 3 0 0 1 1.06-2.29l5.5-4.67a3 3 0 0 1 3.88 0l5.5 4.67a3 3 0 0 1 1.06 2.29V17.5a3.5 3.5 0 0 1-3.5 3.5H7a3.5 3.5 0 0 1-3.5-3.5z"/><path d="M9 15.5a3 3 0 0 1 6 0V21H9z"/>',
-    work:'<path opacity=".4" d="M8.2 7V6.2A3.2 3.2 0 0 1 11.4 3h1.2a3.2 3.2 0 0 1 3.2 3.2V7h1.7A3.5 3.5 0 0 1 21 10.5V13H3v-2.5A3.5 3.5 0 0 1 6.5 7zm1.9 0h3.8v-.8a1.3 1.3 0 0 0-1.3-1.3h-1.2a1.3 1.3 0 0 0-1.3 1.3z"/><path d="M3 14.5h6.8v.4a2.2 2.2 0 0 0 4.4 0v-.4H21v2.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"/>',
+  var I={work:'<path opacity=".4" d="M8.2 7V6.2A3.2 3.2 0 0 1 11.4 3h1.2a3.2 3.2 0 0 1 3.2 3.2V7h1.7A3.5 3.5 0 0 1 21 10.5V13H3v-2.5A3.5 3.5 0 0 1 6.5 7zm1.9 0h3.8v-.8a1.3 1.3 0 0 0-1.3-1.3h-1.2a1.3 1.3 0 0 0-1.3 1.3z"/><path d="M3 14.5h6.8v.4a2.2 2.2 0 0 0 4.4 0v-.4H21v2.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"/>',
     about:'<circle opacity=".4" cx="12" cy="12" r="9.5"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2" d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><path stroke-width="2.6" d="M9 9.5h.01M15 9.5h.01"/></g>',
-    side:'<path opacity=".4" d="M6 4h12.3c1.3 0 2 1.5 1.2 2.5L17.3 9.3l2.2 2.8c.8 1 .1 2.5-1.2 2.5H6z"/><path d="M4 4a1.2 1.2 0 0 1 2.4 0v16.8a1.2 1.2 0 0 1-2.4 0z"/>'};
-  var PAGES = [['home', 'Home', 'index.html'], ['work', 'Work', 'work.html'], ['about', 'About', 'about.html'], ['side', 'Playground', 'play.html']];
-  // Short names, in the order of the cards on the Work page. Add true as a third value for password protected work
+    side:'<path opacity=".4" d="M6 4h12.3c1.3 0 2 1.5 1.2 2.5L17.3 9.3l2.2 2.8c.8 1 .1 2.5-1.2 2.5H6z"/><path d="M4 4a1.2 1.2 0 0 1 2.4 0v16.8a1.2 1.2 0 0 1-2.4 0z"/>',
+    system:'<path opacity=".4" d="M6 3.5h2A2.5 2.5 0 0 1 10.5 6v2A2.5 2.5 0 0 1 8 10.5H6A2.5 2.5 0 0 1 3.5 8V6A2.5 2.5 0 0 1 6 3.5zM6 13.5h2A2.5 2.5 0 0 1 10.5 16v2A2.5 2.5 0 0 1 8 20.5H6A2.5 2.5 0 0 1 3.5 18v-2A2.5 2.5 0 0 1 6 13.5zM16 13.5h2a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5h-2a2.5 2.5 0 0 1-2.5-2.5v-2a2.5 2.5 0 0 1 2.5-2.5z"/><circle cx="17" cy="7" r="4"/>'};
+  var PAGES = [['work', 'Work', 'index.html'], ['about', 'About', 'about.html'], ['side', 'Playground', 'play.html'], ['system', 'Design system', 'design-system.html']];
+  // Short names, in the order of the cards on the home page. Add true as a third value for password protected work
   var WORK = [
     ['RealInsight system', 'work/realinsight-design-system.html'],
     ['Case study 2', 'work/case-study-2.html'],
@@ -53,6 +53,15 @@ window.pageHeader = function () {
       }).join('') + '</ul></div>' : '') + '</li>';
   }).join('') + '</ul>';
   head.insertBefore(nav, head.querySelector('.chat-btn'));
+
+  // Light or dark (mode.js)
+  var mode = document.createElement('button');
+  mode.type = 'button';
+  mode.className = 'mode-btn sn-mode';
+  mode.dataset.tip = 'Dark mode';
+  mode.setAttribute('aria-label', 'Dark mode');
+  mode.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="nav-sun" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="nav-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#nav-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#nav-sun)"/></g></svg><span aria-hidden="true">Dark mode</span><i aria-hidden="true"></i>';
+  head.insertBefore(mode, head.querySelector('.chat-btn'));
 
   var toggle = document.createElement('button');
   toggle.type = 'button';
@@ -103,8 +112,7 @@ window.pageHeader = function () {
   var file = location.pathname.split('/').pop();
   if (/^about/.test(file)) mark('about');
   else if (/^play/.test(file)) mark('side');
-  else if (/^work/.test(file)) mark('work');
-  else if (!file || /^index/.test(file)) mark('home');
+  else if (!file || /^index/.test(file)) mark('work');
 
   // Going to Work unfolds the case studies there
   nav.querySelector('.sn-work .sn-row a').addEventListener('click', function () { store('side-work', '1'); });

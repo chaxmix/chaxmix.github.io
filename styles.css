@@ -162,8 +162,7 @@ p { margin: 0; }
 .nav-pill:not(.has-bubble) a[aria-current="page"] { background: rgba(255,255,255,.92); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
 .nav-pill a { position: relative; z-index: 1; }
 .nav-bubble { position: absolute; z-index: 0; border-radius: 999px; background: var(--bubble); box-shadow: 0 1px 2px rgba(0,0,0,.06); pointer-events: none; view-transition-name: nav-bubble; }
-.nav-pill a[href$="index.html"] { view-transition-name: nav-home; }
-.nav-pill a[href$="work.html"] { view-transition-name: nav-work; }
+.nav-pill a[href$="index.html"] { view-transition-name: nav-work; }
 .nav-pill a[href$="about.html"] { view-transition-name: nav-about; }
 .nav-pill a[href$="play.html"] { view-transition-name: nav-play; }
 .clock { justify-self: end; font: var(--text-label); color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -425,7 +424,7 @@ blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--accent)
 /* Show only the new header during the switch. Stacking the old and new
    snapshots doubled the nav's shadow for a moment. */
 ::view-transition-old(site-header) { display: none; }
-::view-transition-old(nav-home), ::view-transition-old(nav-work), ::view-transition-old(nav-about), ::view-transition-old(nav-play) { animation-duration: .25s; }
+::view-transition-old(nav-work), ::view-transition-old(nav-about), ::view-transition-old(nav-play) { animation-duration: .25s; }
 ::view-transition-old(root) { animation: vt-out .2s ease both; }
 ::view-transition-new(root) { animation: vt-in .3s ease both; }
 @keyframes vt-out { to { opacity: 0; } }
@@ -467,7 +466,7 @@ html .phone { border-radius: 52px; }html .phone .screen { border-radius: 40px; }
 ::selection { color: #BD3614; background: rgba(242, 84, 45, .14); }
 
 /* ---------- Dark mode ----------
-   The default on every page (data-theme="dark" on <html>). The big switch on the home page flips it,
+   The default on every page (data-theme="dark" on <html>). The switch in the side nav flips it,
    and the choice carries across pages (localStorage "color-mode", read by each page's first script). */
 html[data-theme="dark"] {
   --bg: #0e0f12; --surface: #17181c; --fg: #f5f5f7; --soft: #9aa0ae; --faint: #7d8392; --line: #2a2b31;
