@@ -6,7 +6,7 @@ main.dash-main {
   width: calc(100% - 2 * var(--u)); margin-inline: auto;
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.dash-main .work-grid { gap: 32px 8px; margin-inline: calc(8px - var(--u)); } /* 8px from the window */
+.dash-main .work-grid { gap: 32px 8px; margin-inline: calc(var(--edge) - var(--u)); } /* the site's margin (nav.css) */
 .dash-main .card-meta { padding-inline: 16px; } /* titles line up with the round corners, not the cover's edge */
 
 /* Case study without a cover yet */
