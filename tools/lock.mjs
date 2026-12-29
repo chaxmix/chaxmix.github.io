@@ -79,8 +79,10 @@ function lockPage(payload, title, crumb) {
   <link rel="stylesheet" href="../sketch.css?v=202612271900">
   <link rel="icon" href="../favicon.svg?v=20261227" type="image/svg+xml">
   <link rel="stylesheet" href="../chat.css?v=202612292015">
-  <link rel="stylesheet" href="../nav.css?v=202612292130">
-  <script src="../nav.js?v=202612292120"></script>
+  <link rel="stylesheet" href="../mode.css?v=202612291850">
+  <link rel="stylesheet" href="../toc.css?v=202612291910">
+  <link rel="stylesheet" href="../nav.css?v=202612300030">
+  <script src="../nav.js?v=202612300030"></script>
   <link rel="expect" href="#header-ready" blocking="render">
 </head>
 <body>
@@ -102,6 +104,7 @@ function lockPage(payload, title, crumb) {
     </form>
   </section>
 </main>
+<script src="../mode.js?v=202612291850"></script>
 <script src="../sketch.js?v=202612291600"></script>
 <script>
 const P = ${JSON.stringify(payload)};

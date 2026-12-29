@@ -1,9 +1,18 @@
-// Side nav for the main pages (html[data-nav="side"]). Styles in nav.css, desktop only.
+// Side nav and top bar (html[data-nav="side"]), and the move between Work and a case study. Styles in nav.css, desktop only.
 // Loaded in the <head> and called right after the header, so the page never shows
 // without its nav, and moving between pages looks like the nav never left.
 var LOGO_JS = document.currentScript.src.replace(/nav\.js.*/, 'logo.js?v=202612252000');
 // The logo's hover loads after everything else
 addEventListener('load', function () { document.head.appendChild(document.createElement('script')).src = LOGO_JS; });
+// Case studies and the design system page use the side nav where it fits, and a logo with a breadcrumb where it doesn't
+(function () {
+  var root = document.documentElement, wide = matchMedia('(min-width: 1100px), (min-width: 900px) and (orientation: landscape)');
+  if (root.dataset.nav !== 'crumb') return;
+  root.dataset.study = '';
+  function fit() { root.dataset.nav = wide.matches ? 'side' : 'crumb'; }
+  fit();
+  wide.addEventListener('change', fit);
+})();
 window.pageHeader = function () {
   var root = document.documentElement;
   var head = document.querySelector('.site-header');
@@ -13,7 +22,8 @@ window.pageHeader = function () {
   var ask = head.querySelector('.chat-btn');
   if (ask && !ask.firstChild) ask.innerHTML = '<span class="chat-orb">' + '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.5C15.15 8.85 15.15 8.85 22.5 12C15.15 15.15 15.15 15.15 12 22.5C8.85 15.15 8.85 15.15 1.5 12C8.85 8.85 8.85 8.85 12 1.5Z"/></svg>' + '</span><span class="chat-ready" aria-hidden="true"><i class="live"></i>Answer ready</span><span class="sn-ask" aria-hidden="true">Ask Tiffany</span>';
 
-  if (root.dataset.nav !== 'side') return;
+  var study = 'study' in root.dataset, base = head.querySelector('.logo').getAttribute('href').replace(/index\.html.*/, '');
+  if (root.dataset.nav !== 'side' && !study) return;
 
   // Name and role beside the logo. The link's label already says the name to screen readers
   var me = document.createElement('span');
@@ -32,15 +42,15 @@ window.pageHeader = function () {
   var nav = document.createElement('nav');
   nav.className = 'sn';
   nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = '<ul>' + PAGES.map(function (p) { return '<li><a href="' + p[1] + '">' + p[0] + '</a></li>'; }).join('') + '</ul>';
-  head.insertBefore(nav, ask);
+  nav.innerHTML = '<ul>' + PAGES.map(function (p) { return '<li><a href="' + base + p[1] + '">' + p[0] + '</a></li>'; }).join('') + '</ul>';
+  head.insertBefore(nav, head.querySelector('.chat-btn, .nav-widget'));
 
   // The top bar: the page's name, light or dark, and the Ask button. It meets the side nav at the logo and name
   var top = document.createElement('div');
   top.className = 'sn-top';
-  top.innerHTML = '<span class="sn-here" aria-hidden="true"></span>';
-  head.insertBefore(top, ask);
-  top.appendChild(ask);
+  top.innerHTML = study ? '<nav class="sn-here" aria-label="Breadcrumb"></nav>' : '<span class="sn-here" aria-hidden="true"></span>';
+  head.insertBefore(top, nav.nextSibling);
+  if (ask) top.appendChild(ask);
 
   // Light or dark (mode.js)
   var mode = document.createElement('button');
@@ -50,27 +60,76 @@ window.pageHeader = function () {
   mode.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="nav-sun" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="nav-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#nav-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#nav-sun)"/></g></svg>';
   top.insertBefore(mode, ask);
 
-  // Where you are
-  var file = location.pathname.split('/').pop() || 'index.html', links = [].slice.call(nav.querySelectorAll('a'));
+  // Where you are. A case study belongs to the page its breadcrumb starts with
+  var here = top.querySelector('.sn-here'), crumb = head.querySelector('.cs-crumb');
+  var up = study && crumb ? crumb.querySelector('a') : null, title = crumb ? crumb.querySelector('[aria-current]').textContent : '';
+  var file = (up ? up.getAttribute('href') : location.pathname).split('/').pop() || 'index.html', links = [].slice.call(nav.querySelectorAll('a'));
   var on = PAGES.findIndex(function (p) { return p[1].split('.')[0] === file.split('.')[0]; });
-  top.querySelector('.sn-here').textContent = on > -1 ? PAGES[on][0] : /^contact/.test(file) ? 'Contact' : '';
-  if (on > -1) { links[on].classList.add('is-on'); links[on].setAttribute('aria-current', 'page'); }
+  if (up) here.innerHTML = '<a href="' + up.getAttribute('href') + '">' + up.textContent + '</a><i aria-hidden="true">/</i><b aria-current="page">' + title + '</b>';
+  else here.textContent = on > -1 ? PAGES[on][0] : /^contact/.test(file) ? 'Contact' : '';
+  if (on > -1) { links[on].classList.add('is-on'); if (!study) links[on].setAttribute('aria-current', 'page'); }
 
-  // The diamond from the case studies' contents list (toc.css). It starts beside the page you came from and travels to this one
-  var from = -1;
-  try { from = +(sessionStorage.getItem('nav-from') || -1); sessionStorage.setItem('nav-from', on); } catch (e) {}
-  if (on < 0) return;
-  var mark = document.createElement('span'), ROW = 34;
+  // What the next page needs to know about this one: which row the diamond is on, and on a case study its contents and name
+  var toc = study && 'toc' in root.dataset, from = null;
+  try { from = JSON.parse(sessionStorage.getItem('nav-from')); } catch (e) {}
+  function remember() {
+    var list = toc ? [].slice.call(document.querySelectorAll('aside.ri-toc ol > li > a')) : [];
+    var row = list.findIndex(function (a) { return a.classList.contains('is-on'); });
+    try { sessionStorage.setItem('nav-from', JSON.stringify({ on: on, row: toc ? Math.max(0, row) : on, study: study ? title : '', list: list.map(function (a) { return a.textContent; }) })); } catch (e) {}
+  }
+  remember();
+  addEventListener('pagehide', remember);
+
+  // The diamond from the case studies' contents list (toc.css). It starts on the row it had on the last page and travels to this one's
+  var mark = document.createElement('span'), ROW = 34, to = toc ? 0 : on;
   mark.className = 'ri-toc-mark on';
   mark.setAttribute('aria-hidden', 'true');
   mark.innerHTML = '<b><i></i></b>';
-  nav.firstChild.appendChild(mark);
+  if (on > -1) nav.firstChild.appendChild(mark);
   function at(i) { mark.style.setProperty('--y', (i + .5) * ROW + 'px'); }
-  if (from < 0 || from === on) return at(on);
-  at(from);
-  requestAnimationFrame(function () { requestAnimationFrame(function () {
-    mark.classList.toggle('up', on < from);
-    mark.classList.add('go');
-    at(on);
-  }); });
+
+  function arrive() {
+    root.classList.remove('nav-open', 'nav-close', 'nav-run');
+    var old = nav.querySelector('.sn-ghost'), moves = from && !!from.study !== study && from.on === on && on > -1 && root.dataset.nav === 'side' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (old) old.remove();
+    if (!from || typeof from !== 'object' || from.row < 0 || (from.row === to && !moves)) return at(to);
+    at(from.row);
+    if (moves) {
+      root.classList.add(study ? 'nav-open' : 'nav-close');
+      // How far the list travels: from under the bio to where the bio starts
+      var lift = nav.getBoundingClientRect().top - top.getBoundingClientRect().bottom - 9;
+      root.style.setProperty('--lift', Math.round(lift) + 'px');
+      if (!study) {
+        if (from.list.length) {
+          var ghost = document.createElement('ul');
+          ghost.className = 'sn-ghost';
+          ghost.setAttribute('aria-hidden', 'true');
+          from.list.forEach(function (t, i) { var li = document.createElement('li'); li.textContent = t; if (i === from.row) li.className = 'is-on'; ghost.appendChild(li); });
+          nav.appendChild(ghost);
+        }
+        here.insertAdjacentHTML('beforeend', '<i>/</i><b></b>');
+        here.lastChild.textContent = from.study;
+      }
+      setTimeout(function () {
+        root.classList.remove('nav-open', 'nav-close', 'nav-run');
+        var g = nav.querySelector('.sn-ghost'); if (g) g.remove();
+        if (!study) here.textContent = PAGES[on][0];
+      }, 1100);
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (moves) root.classList.add('nav-run');
+      if (from.row === to) return;
+      mark.classList.toggle('up', to < from.row);
+      mark.classList.add('go');
+      at(to);
+    }); });
+  }
+  arrive();
+  // Back and forward can bring a page back as it was, so it has to look again
+  addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    try { from = JSON.parse(sessionStorage.getItem('nav-from')); } catch (x) {}
+    remember();
+    arrive();
+  });
 };
