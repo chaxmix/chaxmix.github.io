@@ -58,10 +58,10 @@ html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; }
   grid-template-areas:
     "i i i i i i d d d d m m"
     "i i i i i i d d d d s s"
-    "i i i i i i w w o o o o"
-    "i i i i i i w w o o o o"
-    "t t t t k k c c o o o o"
-    "t t t t k k c c o o o o";
+    "i i i i i i w w c c c c"
+    "i i i i i i w w c c c c"
+    "t t t t k k o o c c c c"
+    "t t t t k k o o c c c c";
 }
 .dash > * { min-width: 0; min-height: 0; }
 .tile {
@@ -178,8 +178,16 @@ html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
   .t-contact { flex-direction: row; align-items: flex-end; justify-content: center; gap: 8px; padding: 0 12px 18px; }
 }
 
-/* Work: blank for now, links to the Work page */
-.t-work { grid-area: c; }
+/* Work: the biggest tile, with the RealInsight cover playing in it. Links to the Work page */
+.t-work { grid-area: c; container-type: size; background: #070b10; }
+.t-work .cover { position: absolute; inset: 0; height: auto; border-radius: inherit; }
+.t-work > .label { z-index: 1; color: #fff; }
+/* The logo and its name are the widest moment of the cover, about 430px */
+@container (max-width: 480px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { scale: .84; } }
+@container (max-width: 400px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { scale: .72; } }
+@container (max-width: 330px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { scale: .6; } }
+@container (max-width: 290px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { scale: .52; } }
+@container (max-height: 150px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { display: none; } } /* phones: only the moving color fits */
 /* Playground: blank for now, links to the Playground page */
 .t-play { grid-area: o; }
 
