@@ -62,11 +62,20 @@ window.pageHeader = function () {
 
   // Where you are. A case study belongs to the page its breadcrumb starts with
   var here = top.querySelector('.sn-here'), crumb = head.querySelector('.cs-crumb');
-  var up = study && crumb ? crumb.querySelector('a') : null, title = crumb ? crumb.querySelector('[aria-current]').textContent : '';
+  var up = study && crumb ? crumb.querySelector('a') : null, now = crumb && crumb.querySelector('[aria-current]');
+  // The case study's full title. Phones and tablets keep the short name there, and the title on the page
+  var title = now ? now.dataset.title || now.textContent : '';
   var file = (up ? up.getAttribute('href') : location.pathname).split('/').pop() || 'index.html', links = [].slice.call(nav.querySelectorAll('a'));
   var on = PAGES.findIndex(function (p) { return p[1].split('.')[0] === file.split('.')[0]; });
   if (up) here.innerHTML = '<a href="' + up.getAttribute('href') + '">' + up.textContent + '</a><i aria-hidden="true">/</i><b aria-current="page">' + title + '</b>';
   else here.textContent = on > -1 ? PAGES[on][0] : /^contact/.test(file) ? 'Contact' : '';
+  // A long title gets smaller type when the window is too narrow for it. --em is the breadcrumb's width in ems, for nav.css
+  function measure() {
+    if (up && here.offsetWidth) root.style.setProperty('--em', (here.scrollWidth / parseFloat(getComputedStyle(here).fontSize) + .1).toFixed(2));
+  }
+  measure();
+  if (document.fonts) document.fonts.ready.then(measure);
+  function size() { return parseFloat(getComputedStyle(here).fontSize) || 0; }
   if (on > -1) { links[on].classList.add('is-on'); if (!study) links[on].setAttribute('aria-current', 'page'); }
 
   // What the next page needs to know about this one: which row the diamond is on, and on a case study its contents and name
@@ -75,7 +84,7 @@ window.pageHeader = function () {
   function remember() {
     var list = toc ? [].slice.call(document.querySelectorAll('aside.ri-toc ol > li > a')) : [];
     var row = list.findIndex(function (a) { return a.classList.contains('is-on'); });
-    try { sessionStorage.setItem('nav-from', JSON.stringify({ on: on, row: toc ? Math.max(0, row) : on, study: study ? title : '', list: list.map(function (a) { return a.textContent; }) })); } catch (e) {}
+    try { sessionStorage.setItem('nav-from', JSON.stringify({ on: on, row: toc ? Math.max(0, row) : on, study: study ? title : '', size: size(), list: list.map(function (a) { return a.textContent; }) })); } catch (e) {}
   }
   remember();
   addEventListener('pagehide', remember);
@@ -99,6 +108,7 @@ window.pageHeader = function () {
       // How far the list travels: from under the bio to where the bio starts
       var lift = nav.getBoundingClientRect().top - top.getBoundingClientRect().bottom - 9;
       root.style.setProperty('--lift', Math.round(lift) + 'px');
+      root.style.setProperty('--from', from.size && size() ? from.size / size() : 1); // the page name keeps the size it had, then eases to its new one
       if (!study) {
         if (from.list.length) {
           var ghost = document.createElement('ul');
