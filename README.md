@@ -9,7 +9,7 @@ Personal product design portfolio. Plain HTML and CSS, no build step, hosted on 
 - `mode.js`, `mode.css` — light and dark: the switch in the side nav, or below the case studies on smaller screens
 - `work/case-study-2.html` to `case-study-4.html` — empty case study pages
 - `about.html` — bio, experience, skills
-- `play.html` — "Playground" in the nav: drawings, side projects and other work outside of work
+- `play.html` — "Playground" in the nav: drawings, side projects and other work outside of work. Its first tile opens the design system page (`solids.js`)
 - `ruler.js`, `ruler.css` — the ticks down the right edge of the case study and design system pages; size and swell are at the top of the js file
 - `contact.html` — contact details and form (not connected yet), linked from About
 
