@@ -22,10 +22,10 @@ window.pageHeader = function () {
   me.innerHTML = 'Tiffany Chang<span>Product Designer</span>';
   head.querySelector('.logo').appendChild(me);
 
-  // A short bio under the name. It folds away with the nav (nav.css)
+  // A short bio under the name
   var bio = document.createElement('div');
   bio.className = 'sn-bio';
-  bio.innerHTML = '<div><p>I turn complex workflows into experiences that just make sense.</p><p>Currently <a class="link-hover" data-text="@RealInsight" href="https://www.realinsight.com/" target="_blank" rel="noopener">@RealInsight</a></p></div>';
+  bio.innerHTML = '<p>I turn complex workflows into experiences that just make sense.</p><p>Currently <a class="link-hover" data-text="@RealInsight" href="https://www.realinsight.com/" target="_blank" rel="noopener">@RealInsight</a></p>';
   head.querySelector('.logo').after(bio);
 
   // Two-tone icons: a pale base shape with one solid detail
@@ -51,7 +51,7 @@ window.pageHeader = function () {
   nav.setAttribute('aria-label', 'Main');
   nav.innerHTML = '<ul>' + PAGES.map(function (p) {
     var isWork = p[0] === 'work';
-    return '<li class="sn-' + p[0] + '"><div class="sn-row"><a href="' + p[2] + '" data-tip="' + p[1] + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I[p[0]] + '</svg><span class="sn-name">' + p[1] + '</span></a>' +
+    return '<li class="sn-' + p[0] + '"><div class="sn-row"><a href="' + p[2] + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I[p[0]] + '</svg><span class="sn-name">' + p[1] + '</span></a>' +
       (isWork ? '<button type="button" class="sn-chev" aria-controls="sn-sub" aria-label="Case studies">' + arrow(18, 'M6 9.5l6 6 6-6') + '</button>' : '') + '</div>' +
       (isWork ? '<div class="sn-sub" id="sn-sub"><ul>' + WORK.map(function (w) {
         return '<li><a href="' + w[1] + '"><span>' + w[0] + '</span>' + (w[2] ? LOCK : arrow(16, 'M9.5 6l6 6-6 6')) + '</a></li>';
@@ -63,47 +63,18 @@ window.pageHeader = function () {
   var mode = document.createElement('button');
   mode.type = 'button';
   mode.className = 'mode-btn sn-mode';
-  mode.dataset.tip = 'Dark mode';
   mode.setAttribute('aria-label', 'Dark mode');
   mode.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="nav-sun" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="nav-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#nav-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#nav-sun)"/></g></svg><span aria-hidden="true">Dark mode</span><i aria-hidden="true"></i>';
   head.insertBefore(mode, head.querySelector('.chat-btn'));
 
-  var toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'sn-toggle';
-  toggle.dataset.tip = 'Expand';
-  toggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M9.5 4.5v15"/></svg><span aria-hidden="true">Collapse</span>';
-  head.appendChild(toggle);
-
-  // Open or closed, and whether Work is unfolded, carry over from page to page.
-  // The page's first script already set .nav-open, so nothing moves on load.
+  // Whether Work is unfolded carries over from page to page
   var work = nav.querySelector('.sn-work'), chev = nav.querySelector('.sn-chev');
-  function open(v, keep) {
-    root.classList.toggle('nav-open', v);
-    toggle.setAttribute('aria-expanded', v);
-    toggle.setAttribute('aria-label', v ? 'Collapse navigation' : 'Expand navigation');
-    if (keep) store('side-open', v ? '1' : '0');
-  }
   function unfold(v, keep) {
     work.classList.toggle('open', v);
     chev.setAttribute('aria-expanded', v);
     if (keep) store('side-work', v ? '1' : '0');
   }
-  open(root.classList.contains('nav-open'));
   unfold(store('side-work') !== '0');
-  // Ask Tiffany moves the page over. Without much room, the nav folds to its icons
-  // until the panel closes, unless someone opens it again in between
-  var folded = false;
-  addEventListener('chat-open', function () {
-    if (innerWidth >= 1680 || !root.classList.contains('nav-open')) return;
-    folded = true; root.classList.add('nav-live'); open(false);
-  });
-  addEventListener('chat-close', function () { if (folded) { folded = false; open(true); } });
-  toggle.addEventListener('click', function () { folded = false; root.classList.add('nav-live'); open(!root.classList.contains('nav-open'), true); });
-  // Opened over the page (nav.css), it folds again with a click on the page
-  document.addEventListener('click', function (e) {
-    if (innerWidth < 1280 && root.classList.contains('chat-open') && root.classList.contains('nav-open') && e.target.closest('main')) { root.classList.add('nav-live'); e.preventDefault(); e.stopPropagation(); folded = true; open(false); }
-  }, true);
   chev.addEventListener('click', function () { root.classList.add('nav-live'); unfold(!work.classList.contains('open'), true); });
 
   // Where you are
