@@ -39,9 +39,9 @@
     }
     /* No line below the bar: the page fades out over the 16px gap as it scrolls under */
     .sn-top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
-    /* As tall as the logo's square: 37px capitals, centered in the row. Quiet, since it's this big */
+    /* As tall as the name and role beside the logo: from the top of the T to the baseline of the role. Quiet, since it's big */
     .sn-here {
-      display: block; margin: 0 auto 0 -.75px; font: 500 51.5px / 1 var(--font); letter-spacing: -.03em; white-space: nowrap;
+      display: block; margin: 2px auto 0 -.0145em; font: 500 39.15px / 1 var(--font); letter-spacing: -.03em; white-space: nowrap;
       text-box: trim-both cap alphabetic; color: color-mix(in srgb, var(--fg) 16%, var(--bg));
     }
     .site-header .logo { position: relative; margin: 0 0 0 4px; flex: none; }
