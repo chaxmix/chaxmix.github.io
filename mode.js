@@ -10,7 +10,7 @@
   sync();
   var fading = 0;
   // The fade: every color token goes from its old value to its new one over .4s, one step per frame
-  var TOKENS = 'bg surface fg fg-2 soft faint line accent-text accent-tint glass-1 glass-2 glass-border live-1 live-2 bubble logo-t tile2 track row tree'.split(' '), fadeFrame = 0;
+  var TOKENS = 'bg surface fg fg-2 soft faint line accent-text accent-tint glass-1 glass-2 glass-border live-1 live-2 bubble logo-t tile2 track row'.split(' '), fadeFrame = 0;
   function colors() { var s = getComputedStyle(root); return TOKENS.map(function (t) { return s.getPropertyValue('--' + t).trim(); }); }
   function clear() { cancelAnimationFrame(fadeFrame); TOKENS.forEach(function (t) { root.style.removeProperty('--' + t); }); }
   function rgbs(v) { return (v.match(/rgba?\([^)]*\)/g) || []).map(function (x) { x = x.match(/[\d.]+/g).map(Number); return x.length < 4 ? x.concat(1) : x; }); }

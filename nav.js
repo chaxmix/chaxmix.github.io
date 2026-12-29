@@ -33,29 +33,11 @@ window.pageHeader = function () {
     about:'<circle opacity=".4" cx="12" cy="12" r="9.5"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2" d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><path stroke-width="2.6" d="M9 9.5h.01M15 9.5h.01"/></g>',
     side:'<path opacity=".4" d="M6 4h12.3c1.3 0 2 1.5 1.2 2.5L17.3 9.3l2.2 2.8c.8 1 .1 2.5-1.2 2.5H6z"/><path d="M4 4a1.2 1.2 0 0 1 2.4 0v16.8a1.2 1.2 0 0 1-2.4 0z"/>'};
   var PAGES = [['work', 'Work', 'index.html'], ['about', 'About', 'about.html'], ['side', 'Playground', 'play.html']];
-  // Short names, in the order of the cards on the home page. Add true as a third value for password protected work
-  var WORK = [
-    ['RealInsight system', 'work/realinsight-design-system.html'],
-    ['Case study 2', 'work/case-study-2.html'],
-    ['Case study 3', 'work/case-study-3.html'],
-    ['Case study 4', 'work/case-study-4.html']
-  ];
-  var LOCK = '<svg class="lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" role="img" aria-label="Password protected"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-  function arrow(size, d) {
-    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
-  }
-  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-
   var nav = document.createElement('nav');
   nav.className = 'sn';
   nav.setAttribute('aria-label', 'Main');
   nav.innerHTML = '<ul>' + PAGES.map(function (p) {
-    var isWork = p[0] === 'work';
-    return '<li class="sn-' + p[0] + '"><div class="sn-row"><a href="' + p[2] + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I[p[0]] + '</svg><span class="sn-name">' + p[1] + '</span></a>' +
-      (isWork ? '<button type="button" class="sn-chev" aria-controls="sn-sub" aria-label="Case studies">' + arrow(18, 'M6 9.5l6 6 6-6') + '</button>' : '') + '</div>' +
-      (isWork ? '<div class="sn-sub" id="sn-sub"><ul>' + WORK.map(function (w) {
-        return '<li><a href="' + w[1] + '"><span>' + w[0] + '</span>' + (w[2] ? LOCK : arrow(16, 'M9.5 6l6 6-6 6')) + '</a></li>';
-      }).join('') + '</ul></div>' : '') + '</li>';
+    return '<li class="sn-' + p[0] + '"><div class="sn-row"><a href="' + p[2] + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I[p[0]] + '</svg><span class="sn-name">' + p[1] + '</span></a></div></li>';
   }).join('') + '</ul>';
   head.insertBefore(nav, ask);
 
@@ -74,16 +56,6 @@ window.pageHeader = function () {
   mode.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="nav-sun" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="nav-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#nav-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#nav-sun)"/></g></svg>';
   top.insertBefore(mode, ask);
 
-  // Whether Work is unfolded carries over from page to page
-  var work = nav.querySelector('.sn-work'), chev = nav.querySelector('.sn-chev');
-  function unfold(v, keep) {
-    work.classList.toggle('open', v);
-    chev.setAttribute('aria-expanded', v);
-    if (keep) store('side-work', v ? '1' : '0');
-  }
-  unfold(store('side-work') !== '0');
-  chev.addEventListener('click', function () { root.classList.add('nav-live'); unfold(!work.classList.contains('open'), true); });
-
   // Where you are
   function mark(name) {
     PAGES.forEach(function (p) {
@@ -98,7 +70,4 @@ window.pageHeader = function () {
   else if (!file || /^index/.test(file)) mark('work');
   var here = nav.querySelector('.sn-row.on .sn-name');
   top.querySelector('.sn-here').textContent = here ? here.textContent : /^contact/.test(file) ? 'Contact' : '';
-
-  // Going to Work unfolds the case studies there
-  nav.querySelector('.sn-work .sn-row a').addEventListener('click', function () { store('side-work', '1'); });
 };

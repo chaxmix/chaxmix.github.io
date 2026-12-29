@@ -21,7 +21,6 @@
 @property --tile2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --track { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --row { syntax: "<color>"; inherits: true; initial-value: transparent; }
-@property --tree { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --gap { syntax: '<length>'; inherits: true; initial-value: 0px; }
 :root { --tile2: #f6f6f9; --track: #f4f4f6; }
 html[data-theme="dark"] { --tile2: #1f2025; --track: #17181c; }
