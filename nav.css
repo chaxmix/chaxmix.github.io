@@ -69,15 +69,14 @@
     .sn a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
     .sn-mode { display: block; margin-right: 8px; } /* the toggle itself is in mode.css */
 
+    /* Ask Tiffany: only the star, on the toggle's fill. The star is as big as the sun and moon (26px; it fills 21 of its 24 units) */
     .site-header .chat-btn {
-      width: auto; height: 40px; padding: 0 16px 0 6px; flex-direction: row; gap: 2px; color: var(--soft);
-      background: none; border-color: var(--line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: color .2s, background-color .2s;
-      .chat-orb { width: 32px; height: 32px; background: none !important; svg { width: 22px; height: 22px; } }
-      .sn-ask { display: block; }
+      width: 40px; height: 40px; padding: 0; flex-direction: row; justify-content: center; gap: 0;
+      background: var(--track); border-color: var(--line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none;
+      .chat-orb { width: 38px; height: 38px; background: none !important; svg { width: calc(26px * 24 / 21); height: calc(26px * 24 / 21); } }
       .chat-ready { display: none; }
-      &:hover { transform: none; color: var(--fg); }
-      &[aria-expanded="true"] { color: var(--fg); background: var(--row); } /* lit like the page you're on while the panel is open */
-      &.is-ready { width: auto; .chat-ready { display: flex; padding-left: 0; } .sn-ask { display: none; } }
+      &:hover { transform: none; }
+      &.is-ready { width: auto; padding-right: 16px; .chat-ready { display: flex; padding-left: 0; } } /* an answer came in while the panel was closed */
     }
   }
 }
