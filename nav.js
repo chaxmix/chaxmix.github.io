@@ -57,7 +57,14 @@ window.pageHeader = function () {
         return '<li><a href="' + w[1] + '"><span>' + w[0] + '</span>' + (w[2] ? LOCK : arrow(16, 'M9.5 6l6 6-6 6')) + '</a></li>';
       }).join('') + '</ul></div>' : '') + '</li>';
   }).join('') + '</ul>';
-  head.insertBefore(nav, head.querySelector('.chat-btn'));
+  head.insertBefore(nav, ask);
+
+  // The top bar: the page's name, light or dark, and the Ask button. It meets the side nav at the logo and name
+  var top = document.createElement('div');
+  top.className = 'sn-top';
+  top.innerHTML = '<span class="sn-here" aria-hidden="true"></span>';
+  head.insertBefore(top, ask);
+  top.appendChild(ask);
 
   // Light or dark (mode.js)
   var mode = document.createElement('button');
@@ -65,7 +72,7 @@ window.pageHeader = function () {
   mode.className = 'mode-btn sn-mode';
   mode.setAttribute('aria-label', 'Dark mode');
   mode.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="nav-sun" cx=".28" cy=".76" r=".84"><stop class="s1" offset=".2"/><stop class="s2" offset=".68"/><stop class="s3" offset="1"/></radialGradient><mask id="nav-bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle class="bite" cx="0" cy="0" r="46" fill="#000"/></mask></defs><g mask="url(#nav-bite)"><circle class="moon" cx="50" cy="50" r="50"/><circle class="sun" cx="50" cy="50" r="50" fill="url(#nav-sun)"/></g></svg>';
-  head.insertBefore(mode, head.querySelector('.chat-btn'));
+  top.insertBefore(mode, ask);
 
   // Whether Work is unfolded carries over from page to page
   var work = nav.querySelector('.sn-work'), chev = nav.querySelector('.sn-chev');
@@ -89,6 +96,8 @@ window.pageHeader = function () {
   if (/^about/.test(file)) mark('about');
   else if (/^play/.test(file)) mark('side');
   else if (!file || /^index/.test(file)) mark('work');
+  var here = nav.querySelector('.sn-row.on .sn-name');
+  top.querySelector('.sn-here').textContent = here ? here.textContent : /^contact/.test(file) ? 'Contact' : '';
 
   // Going to Work unfolds the case studies there
   nav.querySelector('.sn-work .sn-row a').addEventListener('click', function () { store('side-work', '1'); });
