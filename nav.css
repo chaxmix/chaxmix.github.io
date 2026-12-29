@@ -39,7 +39,11 @@
     }
     /* No line below the bar: the page fades out over the 16px gap as it scrolls under */
     .sn-top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
-    .sn-here { display: block; margin-right: auto; font: var(--text-body-medium); color: var(--fg); }
+    /* As tall as the row: capitals run from the top of the logo to its bottom (40px; they are .7 of the font size), and quiet since it's this big */
+    .sn-here {
+      display: block; margin-right: auto; font: 500 calc(40px / .7) / 1 var(--font); letter-spacing: -.03em; white-space: nowrap;
+      text-box: trim-both cap alphabetic; color: color-mix(in srgb, var(--fg) 16%, var(--bg));
+    }
     .site-header .logo { position: relative; margin: 0 0 0 4px; flex: none; }
     /* Name and role beside the logo, part of the same link.
        Centered from the top of the capitals to the baseline of the last line, whatever font loads,
