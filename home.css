@@ -56,12 +56,12 @@ html[data-theme="dark"] { --tile2: #1f2025; --track: #141417; }
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: repeat(6, minmax(0, 1fr));
   grid-template-areas:
-    "i i i i i i d d d d m m"
-    "i i i i i i d d d d s s"
-    "i i i i i i w w c c c c"
-    "i i i i i i w w c c c c"
-    "t t t t k k o o c c c c"
-    "t t t t k k o o c c c c";
+    "i i i i i i c c c c m m"
+    "i i i i i i c c c c s s"
+    "i i i i i i d d o o o o"
+    "i i i i i i d d o o o o"
+    "t t t t k k w w o o o o"
+    "t t t t k k w w o o o o";
 }
 .dash > * { min-width: 0; min-height: 0; }
 .tile {
@@ -153,7 +153,10 @@ html[data-theme="dark"] .t-mode .bite { transform: none; }
 .solids { --ink: #e9eaf0; --mid: #a1a4b0; position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); mask-image: radial-gradient(150px 44px at 80px 26px, transparent 62%, #000); }
 html.turning .sk-tag { opacity: 0; } /* the cursor's label steps aside while dragging */
 html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
-.t-ds > .label { z-index: 1; }
+.t-ds > .label { z-index: 1; white-space: nowrap; }
+@container (max-width: 150px) { .t-ds > .label { left: 14px; } }
+@container (max-width: 140px) { .t-ds > .label { left: 12px; font-size: 12px; } }
+@container (max-width: 116px) { .t-ds > .label { right: 4px; line-height: 16px; white-space: normal; text-wrap: balance; } } /* Ask Tiffany open in a small window: two lines */
 @container (max-height: 180px) { .solids { -webkit-mask-image: radial-gradient(120px 26px at 66px 20px, transparent 70%, #000); mask-image: radial-gradient(120px 26px at 66px 20px, transparent 70%, #000); } }
 
 /* Ask tile: one input, hands off to the side panel */
@@ -178,16 +181,8 @@ html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
   .t-contact { flex-direction: row; align-items: flex-end; justify-content: center; gap: 8px; padding: 0 12px 18px; }
 }
 
-/* Work: the biggest tile, with the RealInsight cover playing in it. Links to the Work page */
-.t-work { grid-area: c; container-type: size; background: #070b10; }
-.t-work .cover { position: absolute; inset: 0; height: auto; border-radius: inherit; }
-.t-work > .label { z-index: 1; color: #fff; }
-/* The logo and its name are the widest moment of the cover, about 430px */
-@container (max-width: 480px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { scale: .84; } }
-@container (max-width: 400px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { scale: .72; } }
-@container (max-width: 330px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { scale: .6; } }
-@container (max-width: 290px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { scale: .52; } }
-@container (max-height: 150px) { .t-work .cover.dsm > .cam:not(.blob):not(.badge) { display: none; } } /* phones: only the moving color fits */
+/* Work: blank for now, links to the Work page */
+.t-work { grid-area: c; }
 /* Playground: blank for now, links to the Playground page */
 .t-play { grid-area: o; }
 
@@ -246,9 +241,9 @@ html:not([data-theme="dark"]) .solids { --ink: #23262e; --mid: #7d8190; }
     grid-template-areas:
       "i i i i"
       "i i i i"
-      "d d m m"
+      "c c m m"
       "d d k k"
-      "c c k k"
+      "d d k k"
       "o o w w"
       "t t t t";
   }
