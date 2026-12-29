@@ -28,17 +28,11 @@ window.pageHeader = function () {
   bio.innerHTML = '<p>I’m a systems thinker with an illustrator’s eye.</p><p>I believe delightful experiences are created through a high bar for quality and sweating the fine details.</p><p>Currently, I’m building agentic design systems <a class="link-hover" data-text="@RealInsight" href="https://www.realinsight.com/" target="_blank" rel="noopener">@RealInsight</a></p>';
   head.querySelector('.logo').after(bio);
 
-  // Two-tone icons: a pale base shape with one solid detail
-  var I={work:'<path opacity=".4" d="M8.2 7V6.2A3.2 3.2 0 0 1 11.4 3h1.2a3.2 3.2 0 0 1 3.2 3.2V7h1.7A3.5 3.5 0 0 1 21 10.5V13H3v-2.5A3.5 3.5 0 0 1 6.5 7zm1.9 0h3.8v-.8a1.3 1.3 0 0 0-1.3-1.3h-1.2a1.3 1.3 0 0 0-1.3 1.3z"/><path d="M3 14.5h6.8v.4a2.2 2.2 0 0 0 4.4 0v-.4H21v2.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"/>',
-    about:'<circle opacity=".4" cx="12" cy="12" r="9.5"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2" d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><path stroke-width="2.6" d="M9 9.5h.01M15 9.5h.01"/></g>',
-    side:'<path opacity=".4" d="M6 4h12.3c1.3 0 2 1.5 1.2 2.5L17.3 9.3l2.2 2.8c.8 1 .1 2.5-1.2 2.5H6z"/><path d="M4 4a1.2 1.2 0 0 1 2.4 0v16.8a1.2 1.2 0 0 1-2.4 0z"/>'};
-  var PAGES = [['work', 'Work', 'index.html'], ['about', 'About', 'about.html'], ['side', 'Playground', 'play.html']];
+  var PAGES = [['Work', 'index.html'], ['About', 'about.html'], ['Playground', 'play.html']];
   var nav = document.createElement('nav');
   nav.className = 'sn';
   nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = '<ul>' + PAGES.map(function (p) {
-    return '<li class="sn-' + p[0] + '"><div class="sn-row"><a href="' + p[2] + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I[p[0]] + '</svg><span class="sn-name">' + p[1] + '</span></a></div></li>';
-  }).join('') + '</ul>';
+  nav.innerHTML = '<ul>' + PAGES.map(function (p) { return '<li><a href="' + p[1] + '">' + p[0] + '</a></li>'; }).join('') + '</ul>';
   head.insertBefore(nav, ask);
 
   // The top bar: the page's name, light or dark, and the Ask button. It meets the side nav at the logo and name
@@ -57,17 +51,26 @@ window.pageHeader = function () {
   top.insertBefore(mode, ask);
 
   // Where you are
-  function mark(name) {
-    PAGES.forEach(function (p) {
-      var row = nav.querySelector('.sn-' + p[0] + ' .sn-row'), a = row.querySelector('a');
-      row.classList.toggle('on', p[0] === name);
-      if (p[0] === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-  }
-  var file = location.pathname.split('/').pop();
-  if (/^about/.test(file)) mark('about');
-  else if (/^play/.test(file)) mark('side');
-  else if (!file || /^index/.test(file)) mark('work');
-  var here = nav.querySelector('.sn-row.on .sn-name');
-  top.querySelector('.sn-here').textContent = here ? here.textContent : /^contact/.test(file) ? 'Contact' : '';
+  var file = location.pathname.split('/').pop() || 'index.html', links = [].slice.call(nav.querySelectorAll('a'));
+  var on = PAGES.findIndex(function (p) { return p[1].split('.')[0] === file.split('.')[0]; });
+  top.querySelector('.sn-here').textContent = on > -1 ? PAGES[on][0] : /^contact/.test(file) ? 'Contact' : '';
+  if (on > -1) { links[on].classList.add('is-on'); links[on].setAttribute('aria-current', 'page'); }
+
+  // The diamond from the case studies' contents list (toc.css). It starts beside the page you came from and travels to this one
+  var from = -1;
+  try { from = +(sessionStorage.getItem('nav-from') || -1); sessionStorage.setItem('nav-from', on); } catch (e) {}
+  if (on < 0) return;
+  var mark = document.createElement('span'), ROW = 34;
+  mark.className = 'ri-toc-mark on';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.innerHTML = '<b><i></i></b>';
+  nav.firstChild.appendChild(mark);
+  function at(i) { mark.style.setProperty('--y', (i + .5) * ROW + 'px'); }
+  if (from < 0 || from === on) return at(on);
+  at(from);
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    mark.classList.toggle('up', on < from);
+    mark.classList.add('go');
+    at(on);
+  }); });
 };
