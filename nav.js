@@ -22,6 +22,12 @@ window.pageHeader = function () {
   me.innerHTML = 'Tiffany Chang<span>Product Designer</span>';
   head.querySelector('.logo').appendChild(me);
 
+  // A short bio under the name. It folds away with the nav (nav.css)
+  var bio = document.createElement('div');
+  bio.className = 'sn-bio';
+  bio.innerHTML = '<div><p>I turn complex workflows into experiences that just make sense.</p><p>Currently <a class="link-hover" data-text="@RealInsight" href="https://www.realinsight.com/" target="_blank" rel="noopener">@RealInsight</a></p></div>';
+  head.querySelector('.logo').after(bio);
+
   // Two-tone icons: a pale base shape with one solid detail
   var I={work:'<path opacity=".4" d="M8.2 7V6.2A3.2 3.2 0 0 1 11.4 3h1.2a3.2 3.2 0 0 1 3.2 3.2V7h1.7A3.5 3.5 0 0 1 21 10.5V13H3v-2.5A3.5 3.5 0 0 1 6.5 7zm1.9 0h3.8v-.8a1.3 1.3 0 0 0-1.3-1.3h-1.2a1.3 1.3 0 0 0-1.3 1.3z"/><path d="M3 14.5h6.8v.4a2.2 2.2 0 0 0 4.4 0v-.4H21v2.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17z"/>',
     about:'<circle opacity=".4" cx="12" cy="12" r="9.5"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2" d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><path stroke-width="2.6" d="M9 9.5h.01M15 9.5h.01"/></g>',
