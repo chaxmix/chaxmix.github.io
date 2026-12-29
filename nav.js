@@ -25,7 +25,7 @@ window.pageHeader = function () {
   // A short bio under the name
   var bio = document.createElement('div');
   bio.className = 'sn-bio';
-  bio.innerHTML = '<p>I turn complex workflows into experiences that just make sense.</p><p>Currently <a class="link-hover" data-text="@RealInsight" href="https://www.realinsight.com/" target="_blank" rel="noopener">@RealInsight</a></p>';
+  bio.innerHTML = '<p>I make complicated finance software easier to use. I design the system behind the screens and work closely with engineers to ship it. Off the clock, I draw.</p><p>Currently <a class="link-hover" data-text="@RealInsight" href="https://www.realinsight.com/" target="_blank" rel="noopener">@RealInsight</a></p>';
   head.querySelector('.logo').after(bio);
 
   // Two-tone icons: a pale base shape with one solid detail
