@@ -11,6 +11,7 @@
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   html[data-nav="side"] {
     --header: 72px; /* the top bar. It meets the side nav in the corner, where the logo and name are */
+    scrollbar-gutter: auto; /* no reserved strip, so the top bar and its line reach the right edge */
     --side: 288px; --ease: cubic-bezier(.22, 1, .36, 1); --row: rgba(20, 24, 40, .055); --tree: #c9ccd6;
     /* The case studies under Work only fold and unfold when someone clicks, never on load */
     &:not(.nav-live) .site-header :is(.sn-chev svg, .sn-sub) { transition: none !important; }
