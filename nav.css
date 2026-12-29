@@ -11,7 +11,7 @@
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   html[data-nav="side"] {
     --header: 72px; /* the top bar. It meets the side nav in the corner, where the logo and name are */
-    scrollbar-gutter: auto; /* no reserved strip, so the top bar and its line reach the right edge */
+    scrollbar-gutter: auto; /* no reserved strip, so the top bar reaches the right edge */
     --side: 288px; --ease: cubic-bezier(.22, 1, .36, 1); --row: rgba(20, 24, 40, .055); --tree: #c9ccd6;
     /* The case studies under Work only fold and unfold when someone clicks, never on load */
     &:not(.nav-live) .site-header :is(.sn-chev svg, .sn-sub) { transition: none !important; }
@@ -34,15 +34,13 @@
       position: fixed; inset: 0 auto 0 0; width: var(--side); height: auto; margin: 0; padding: 16px 12px 12px;
       box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 0; z-index: 10;
     }
-    /* Two hairlines draw the bars: one below the top bar, across the whole window, and one beside the side nav */
-    .site-header::before, .site-header::after { content: ""; position: fixed; background: var(--line); pointer-events: none; }
-    .site-header::before { z-index: 1; left: 0; right: 0; top: calc(var(--header) - 1px); height: 1px; }
-    .site-header::after { top: 0; bottom: 0; left: calc(var(--side) - 1px); width: 1px; }
     /* The top bar: the page's name on the left, light or dark and Ask Tiffany on the right */
     .sn-top {
       position: fixed; top: 0; left: var(--side); right: 0; height: var(--header); box-sizing: border-box; padding: 0 16px 0 32px;
       display: flex; align-items: center; gap: 4px; background: var(--bg);
     }
+    /* No line below the bar: the page fades out over the 16px gap as it scrolls under */
+    .sn-top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
     .sn-here { display: block; margin-right: auto; font: var(--text-body-medium); color: var(--fg); }
     @supports (corner-shape: squircle) { .sn-row, .sn-sub a { border-radius: 20px; corner-shape: squircle; } }
     .site-header .logo { position: relative; margin: 0 0 0 4px; flex: none; }
@@ -51,7 +49,7 @@
        then 1px lower: the name is bolder and brighter than the role, so true center looks too high */
     .sn-me { position: absolute; left: 52px; top: calc(50% + 1px); display: block; translate: 0 -50%; white-space: nowrap; font: var(--text-small-medium); line-height: 18px; text-box: trim-both cap alphabetic; color: var(--fg); }
     .sn-me::before { content: ""; position: absolute; left: -14px; width: calc(var(--side) - 54px); top: -28px; bottom: -28px; }
-    /* The link fills the corner, from the top of the window to the line below */
+    /* The link fills the corner, from the top of the window to the bio */
     .site-header .logo.has-face::before { inset: -16px; }
     .sn-me span { position: relative; display: block; font: var(--text-small); line-height: 18px; color: var(--soft); }
 
