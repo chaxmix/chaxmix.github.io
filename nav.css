@@ -2,7 +2,7 @@
    html[data-nav="side"]   The side nav and top bar on desktop, built by nav.js. On Work (the home page), About, Playground and
                            Contact. Phones and portrait tablets keep the glass pill at the top.
    html[data-study]        Case studies and the design system page. On desktop they use the same side nav: the bio is gone and the
-                           contents list (.ri-toc, when html has data-toc) sits in its place, and the page has its own title.
+                           contents list (.ri-toc, when html has data-toc) takes over, and the page has its own title.
                            nav.js switches data-nav to "side" there. Below that it's html[data-nav="crumb"]: the logo with a
                            breadcrumb beside it. */
 
@@ -103,31 +103,40 @@
   html[data-study][data-nav="side"] {
     .cs-crumb { display: none; } /* the page's own title says where you are. Phones and tablets keep it */
 
-    /* The contents list, where the bio was: its words start at the same left edge, and level with the page */
     .sn-bio { display: none; }
     .sn { margin-top: 25px; }
     &[data-toc]:not(.nav-open) .sn { display: none; }
+
+    /* The contents list sits in the middle of the window's height and never shifts: it's centered on the height halfway between
+       all folded and its longest section open. In short windows it starts higher, so that section still fits.
+       --toc-n is how many sections the page has, --toc-sub the most subsections in one of them (set on <html>) */
+    --toc-row: 34px;
+    @media (max-height: 610px) { --toc-row: 28px; }
+    --toc-fold: calc(var(--toc-n, 8) * var(--toc-row)); --toc-more: calc(var(--toc-sub, 0) * 31px);
+    --toc-top: max(calc(var(--header) + 9px), min(50vh - var(--toc-fold) / 2 - var(--toc-more) / 4, 100vh - var(--edge) - var(--toc-fold) - var(--toc-more)));
     aside.ri-toc {
-      position: fixed; z-index: 10; left: calc(var(--edge) - 18px); top: calc(var(--header) + 9px); width: calc(var(--side) - var(--edge) - 4px); margin: 0; padding: 0;
+      position: fixed; z-index: 10; left: calc(var(--edge) - 18px); top: var(--toc-top); width: 196px; margin: 0; padding: 0;
       display: block; overflow: clip visible; max-height: none;
       ol > li > a { font: var(--text-small-medium); line-height: 20px; }
       @media (max-height: 610px) { ol > li > a { padding-block: 4px; } }
       @media (max-height: 520px) { overflow: hidden auto; max-height: calc(100dvh - var(--header) - 9px); }
     }
 
-    /* The page is centered between the side nav and the window's edge. The ruler keeps the right margin */
-    .ri-layout { display: grid; width: auto; margin: 0 var(--edge) 0 clamp(16px, 100vw - var(--side) - 904px, var(--edge)); padding: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 768px) minmax(104px, 1fr); gap: 0; }
+    /* The page is centered in the window, or in what Ask Tiffany leaves of it. The list and the ruler keep the margins */
+    &[data-toc] body { padding-left: 0; }
+    &[data-toc] .sn-top { left: 200px; padding-left: calc(var(--side) - 184px); } /* the page scrolls under the bar from here */
+    .ri-layout { display: grid; width: auto; margin: 0; padding: 0; grid-template-columns: minmax(216px, 1fr) minmax(0, 768px) minmax(216px, 1fr); gap: 0; }
     .ri-layout > main { grid-column: 2; width: 100%; max-width: 768px; margin: 0; padding-top: 16px; }
     .ri-layout > main > #intro { padding-top: 0 !important; }
     .rul:not(.demo) { right: var(--edge); }
     &.chat-moving .rul:not(.demo) { transition: right var(--slide); }
     main > section, main h3[id] { scroll-margin-top: calc(var(--header) + var(--u)); }
-    @media (max-width: 1100px) { .ri-layout { grid-template-columns: minmax(0, 1fr); } .ri-layout > main { grid-column: 1; } }
-    @media (min-width: 1440px) { &.chat-open .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + var(--edge)); } &.chat-moving .ri-layout { transition: margin-left var(--slide); } &.chat-open .ri-layout { margin-left: 16px; } }
+    @media (max-width: 1100px) { .ri-layout { grid-template-columns: 200px minmax(0, 1fr) var(--edge); } } /* no ruler, and no room to center: the page takes what the list leaves */
+    @media (min-width: 1440px) { &.chat-open .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + var(--edge)); } }
   }
 }
 
-/* Opening a case study from Work: the nav slides up over the bio and its words turn into the contents list, and the page name
+/* Opening a case study from Work: the nav slides over the bio to the contents list's place and its words turn into the contents list, and the page name
    fades out. Going back does the reverse. nav.js adds .nav-open or .nav-close to <html> while it moves,
    and starts it with .nav-run. --lift is how far the list travels */
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {

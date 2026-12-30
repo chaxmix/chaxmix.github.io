@@ -72,10 +72,19 @@ window.pageHeader = function () {
   // What the next page needs to know about this one: which row the diamond is on, and on a case study its contents and name
   var toc = study && 'toc' in root.dataset, from = null;
   try { from = JSON.parse(sessionStorage.getItem('nav-from')); } catch (e) {}
+  // Where the contents list sits (--toc-top in nav.css). The list itself isn't on the page yet when this runs
+  function tocTop() {
+    var probe = document.createElement('i');
+    probe.style.cssText = 'position:fixed;top:var(--toc-top)';
+    document.body.appendChild(probe);
+    var y = probe.getBoundingClientRect().top;
+    probe.remove();
+    return y;
+  }
   function remember() {
     var list = toc ? [].slice.call(document.querySelectorAll('aside.ri-toc ol > li > a')) : [];
     var row = list.findIndex(function (a) { return a.classList.contains('is-on'); });
-    try { sessionStorage.setItem('nav-from', JSON.stringify({ on: on, row: toc ? Math.max(0, row) : on, study: study, list: list.map(function (a) { return a.textContent; }) })); } catch (e) {}
+    try { sessionStorage.setItem('nav-from', JSON.stringify({ on: on, row: toc ? Math.max(0, row) : on, study: study, top: toc && root.dataset.nav === 'side' ? tocTop() : 0, list: list.map(function (a) { return a.textContent; }) })); } catch (e) {}
   }
   remember();
   addEventListener('pagehide', remember);
@@ -96,8 +105,9 @@ window.pageHeader = function () {
     at(from.row);
     if (moves) {
       root.classList.add(study ? 'nav-open' : 'nav-close');
-      // How far the list travels: from under the bio to where the bio starts
-      var lift = nav.getBoundingClientRect().top - top.getBoundingClientRect().bottom - 9;
+      // How far the list travels: from under the bio to where the contents list sits. Without one, to where the bio starts
+      var goal = study ? toc && tocTop() : from.top;
+      var lift = nav.getBoundingClientRect().top - (goal || top.getBoundingClientRect().bottom + 9);
       root.style.setProperty('--lift', Math.round(lift) + 'px');
       if (!study) {
         if (from.list.length) {
