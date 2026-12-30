@@ -81,8 +81,8 @@ function lockPage(payload, title, crumb) {
   <link rel="stylesheet" href="../chat.css?v=202612292015">
   <link rel="stylesheet" href="../mode.css?v=202612291850">
   <link rel="stylesheet" href="../toc.css?v=202612291910">
-  <link rel="stylesheet" href="../nav.css?v=202612301520">
-  <script src="../nav.js?v=202612301520"></script>
+  <link rel="stylesheet" href="../nav.css?v=202612301530">
+  <script src="../nav.js?v=202612301530"></script>
   <link rel="expect" href="#header-ready" blocking="render">
 </head>
 <body>
