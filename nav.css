@@ -2,7 +2,7 @@
    html[data-nav="side"]   The side nav and top bar on desktop, built by nav.js. On Work (the home page), About, Playground and
                            Contact. Phones and portrait tablets keep the glass pill at the top.
    html[data-study]        Case studies and the design system page. On desktop they use the same side nav: the bio is gone and the
-                           contents list (.ri-toc, when html has data-toc) sits in its place, and the page name is a breadcrumb.
+                           contents list (.ri-toc, when html has data-toc) sits in its place, and the page has its own title.
                            nav.js switches data-nav to "side" there. Below that it's html[data-nav="crumb"]: the logo with a
                            breadcrumb beside it. */
 
@@ -101,13 +101,7 @@
 /* ---------- Case studies in the side nav ---------- */
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   html[data-study][data-nav="side"] {
-    .cs-crumb { display: none; } /* the top bar has it */
-    .sn-here a { color: inherit; text-decoration: none; transition: color .2s; }
-    .sn-here a:hover { color: var(--accent-text); }
-    .sn-here a:focus-visible { outline-offset: 6px; border-radius: 4px; }
-    .sn-here i { font-style: normal; }
-    .sn-here { flex: none; font-size: min(39.15px, calc((100vw - var(--side) - var(--edge) - 164px) / var(--em, 23))); } /* one line at any width, clear of the buttons */
-    .sn-here b { font-weight: inherit; color: var(--fg); } /* it's the page's title now */
+    .cs-crumb { display: none; } /* the page's own title says where you are. Phones and tablets keep it */
 
     /* The contents list, where the bio was: its words start at the same left edge, and level with the page */
     .sn-bio { display: none; }
@@ -121,23 +115,20 @@
       @media (max-height: 520px) { overflow: hidden auto; max-height: calc(100dvh - var(--header) - 9px); }
     }
 
-    /* The page starts at the breadcrumb's left edge. The ruler keeps the right margin */
-    .ri-layout { display: grid; width: auto; margin: 0 var(--edge) 0 16px; padding: 0; grid-template-columns: minmax(0, 1fr) 72px; gap: 32px; }
-    .ri-layout > main { grid-column: 1; width: 100%; max-width: 768px; margin: 0; padding-top: 16px; justify-self: start; }
+    /* The page is centered between the side nav and the window's edge. The ruler keeps the right margin */
+    .ri-layout { display: grid; width: auto; margin: 0 var(--edge) 0 clamp(16px, 100vw - var(--side) - 904px, var(--edge)); padding: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 768px) minmax(104px, 1fr); gap: 0; }
+    .ri-layout > main { grid-column: 2; width: 100%; max-width: 768px; margin: 0; padding-top: 16px; }
     .ri-layout > main > #intro { padding-top: 0 !important; }
-    /* The breadcrumb shows the title. The page keeps it for screen readers and search */
-    .ri-layout h1.title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    #intro h1.title + div { margin-top: 0 !important; }
     .rul:not(.demo) { right: var(--edge); }
     &.chat-moving .rul:not(.demo) { transition: right var(--slide); }
     main > section, main h3[id] { scroll-margin-top: calc(var(--header) + var(--u)); }
-    @media (max-width: 1100px) { .ri-layout { grid-template-columns: minmax(0, 1fr); } }
-    @media (min-width: 1440px) { &.chat-open .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + var(--edge)); } }
+    @media (max-width: 1100px) { .ri-layout { grid-template-columns: minmax(0, 1fr); } .ri-layout > main { grid-column: 1; } }
+    @media (min-width: 1440px) { &.chat-open .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + var(--edge)); } &.chat-moving .ri-layout { transition: margin-left var(--slide); } &.chat-open .ri-layout { margin-left: 16px; } }
   }
 }
 
 /* Opening a case study from Work: the nav slides up over the bio and its words turn into the contents list, and the page name
-   grows into a breadcrumb. Going back does the reverse. nav.js adds .nav-open or .nav-close to <html> while it moves,
+   fades out. Going back does the reverse. nav.js adds .nav-open or .nav-close to <html> while it moves,
    and starts it with .nav-run. --lift is how far the list travels */
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   html[data-nav="side"]:is(.nav-open, .nav-close) {
@@ -148,8 +139,7 @@
     .sn-ghost { position: absolute; left: 0; top: 0; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
     .sn-ghost li { height: 34px; padding-left: 18px; font: var(--text-small-medium); line-height: 34px; color: var(--soft); }
     .sn-ghost li.is-on { color: var(--accent-text); font-weight: 600; }
-    .sn-here { transform-origin: 0 50%; animation: nav-size var(--nav); }
-    .sn-here :is(i, b) { animation: nav-crumb .5s cubic-bezier(.3, .9, .25, 1) .12s both paused; }
+    .sn-here { animation: nav-word .3s ease both paused; }
     aside.ri-toc { animation: nav-rise var(--nav); view-transition-name: nav-toc; }
     aside.ri-toc .ri-toc-mark { visibility: hidden; } /* the nav's own diamond makes the trip */
     aside.ri-toc li { animation: nav-word .3s ease calc(.04s + var(--i, 0) * .03s) reverse both paused; }
@@ -157,17 +147,13 @@
     @media (max-height: 510px) { .sn-bio { display: none; } }
   }
   html[data-nav="side"][data-study]:not([data-toc]):is(.nav-open, .nav-close) .sn a { animation: none; }
-  html[data-nav="side"].nav-close { .sn-bio, .sn, .sn a, .sn-here :is(i, b) { animation-direction: reverse; } .sn-here :is(i, b) { animation-duration: .25s; animation-delay: 0s; } .sn a { animation-duration: .35s; animation-delay: .2s; } }
-  html[data-nav="side"].nav-close .sn-here :is(i, b) { animation-direction: normal; animation-name: nav-crumb-out; }
-  html[data-nav="side"].nav-run :is(.sn-bio, .sn, .sn a, .sn-ghost li, .sn-here, .sn-here :is(i, b), aside.ri-toc, aside.ri-toc li) { animation-play-state: running; }
+  html[data-nav="side"].nav-close { .sn-bio, .sn, .sn a, .sn-here { animation-direction: reverse; } .sn-here { animation-delay: .15s; } .sn a { animation-duration: .35s; animation-delay: .2s; } }
+  html[data-nav="side"].nav-run :is(.sn-bio, .sn, .sn a, .sn-ghost li, .sn-here, aside.ri-toc, aside.ri-toc li) { animation-play-state: running; }
 }
 @keyframes nav-lift { to { transform: translateY(calc(-1 * var(--lift, 0px))); } }
 @keyframes nav-rise { from { transform: translateY(var(--lift, 0px)); } }
 @keyframes nav-wipe { from { clip-path: inset(0); opacity: 1; } 60% { opacity: 0; } to { clip-path: inset(0 0 100%); opacity: 0; } }
-@keyframes nav-size { from { transform: scale(var(--from, 1)); } }
 @keyframes nav-word { to { opacity: 0; } }
-@keyframes nav-crumb { from { opacity: 0; transform: translateX(-16px); } }
-@keyframes nav-crumb-out { to { opacity: 0; transform: translateX(-16px); } }
 ::view-transition-group(nav-toc), ::view-transition-new(nav-toc) { animation: none; }
 ::view-transition-old(nav-toc) { display: none; }
 
