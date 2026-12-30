@@ -45,11 +45,19 @@ window.pageHeader = function () {
   nav.innerHTML = '<ul>' + PAGES.map(function (p) { return '<li><a href="' + base + p[1] + '">' + p[0] + '</a></li>'; }).join('') + '</ul>';
   head.insertBefore(nav, head.querySelector('.chat-btn, .nav-widget'));
 
+  // Ways to reach Tiffany, at the bottom. PLACEHOLDERS: swap in the real address ('mailto:…'), résumé file and profile
+  var LINKS = [['Email', base + 'contact.html'], ['Résumé', '#'], ['LinkedIn', 'https://www.linkedin.com/']];
+  var reach = document.createElement('nav');
+  reach.className = 'sn-links';
+  reach.setAttribute('aria-label', 'Contact');
+  reach.innerHTML = LINKS.map(function (l) { return '<a href="' + l[1] + '"' + (/^http|\.pdf$/.test(l[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + l[0] + '</a>'; }).join('');
+  nav.after(reach);
+
   // The top bar: the page's name, light or dark, and the Ask button. It meets the side nav at the logo and name
   var top = document.createElement('div');
   top.className = 'sn-top';
   top.innerHTML = '<span class="sn-here" aria-hidden="true"></span>';
-  head.insertBefore(top, nav.nextSibling);
+  head.insertBefore(top, reach.nextSibling);
   if (ask) top.appendChild(ask);
 
   // Light or dark (mode.js)
