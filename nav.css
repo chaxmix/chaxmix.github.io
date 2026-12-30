@@ -68,7 +68,7 @@
     .sn-bio p:first-child { margin-top: 32px; }
     .sn-bio p + p { margin-top: 8px; }
 
-    @media (max-height: 510px) { .sn-bio { display: none; } } /* short windows: the pages come first */
+    @media (max-height: 560px) { .sn-bio { display: none; } } /* short windows: the pages come first */
     /* The same list as the case studies' contents: small text, vermilion on the current page, and one diamond that travels to it */
     .sn { display: block; margin: 28px 0 auto -14px; min-height: 0; } /* the words line up with the bio and the logo; the diamond hangs in the margin */
     .sn ul { position: relative; list-style: none; margin: 0; padding: 0; }
@@ -76,12 +76,12 @@
     .sn a:hover { color: var(--fg); }
     .sn a.is-on { color: var(--accent-text); font-weight: 600; }
     .sn a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
-    /* Email, résumé and LinkedIn at the bottom, on the same left edge. The last line sits on the page's bottom margin */
-    .sn-links { position: fixed; left: var(--edge); bottom: var(--edge); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; font: var(--text-small); line-height: 20px; }
-    .sn-links a { position: relative; text-box: trim-both cap alphabetic; color: var(--soft); text-decoration: none; transition: color .2s; }
-    .sn-links a::before { content: ""; position: absolute; inset: -9px -12px; } /* easier to hit */
+    /* Email, résumé and LinkedIn at the bottom: the same rows as the list above. The last line sits on the page's bottom margin */
+    .sn-links { display: block; position: fixed; left: calc(var(--edge) - 18px); bottom: var(--edge); }
+    .sn-links a { display: block; height: var(--toc-row, 34px); box-sizing: border-box; padding-left: 18px; font: var(--text-small-medium); line-height: var(--toc-row, 34px); color: var(--soft); text-decoration: none; transition: color .2s; }
+    .sn-links a:last-child { height: auto; text-box: trim-end cap alphabetic; }
     .sn-links a:hover { color: var(--fg); }
-    .sn-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .sn-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
     @media (max-height: 420px) { .sn-links { display: none; } }
     .sn-mode { display: block; margin-right: 8px; } /* the toggle itself is in mode.css */
 
@@ -120,9 +120,9 @@
     --toc-row: 34px;
     @media (max-height: 720px) { --toc-row: 28px; }
     --toc-fold: calc(var(--toc-n, 8) * var(--toc-row)); --toc-more: calc(var(--toc-sub, 0) * 31px);
-    --toc-top: max(calc(var(--header) + 9px), min(50vh - var(--toc-fold) / 2 - var(--toc-more) / 4, 100vh - var(--edge) - 90px - var(--toc-fold) - var(--toc-more))); /* 90px: the links at the bottom */
+    --toc-top: max(calc(var(--header) + 9px), min(50vh - var(--toc-fold) / 2 - var(--toc-more) / 4, 100vh - var(--edge) - 3 * var(--toc-row) - var(--toc-fold) - var(--toc-more))); /* 3 rows: the links at the bottom */
     /* Short windows: the links go in one row, then make way for the list */
-    @media (max-height: 650px) { &[data-toc] .sn-links { flex-direction: row; gap: 14px; } }
+    @media (max-height: 650px) { &[data-toc] .sn-links { display: flex; a { height: auto; text-box: trim-end cap alphabetic; } a + a { padding-left: 14px; } } }
     @media (max-height: 590px) { &[data-toc] .sn-links { display: none; } }
     aside.ri-toc {
       position: fixed; z-index: 10; left: calc(var(--edge) - 18px); top: var(--toc-top); width: 196px; margin: 0; padding: 0;
@@ -163,7 +163,7 @@
     aside.ri-toc .ri-toc-mark { visibility: hidden; } /* the nav's own diamond makes the trip */
     aside.ri-toc li { animation: nav-word .3s ease calc(.04s + var(--i, 0) * .03s) reverse both paused; }
     aside.ri-toc li:nth-child(2) { --i: 1; } aside.ri-toc li:nth-child(3) { --i: 2; } aside.ri-toc li:nth-child(4) { --i: 3; } aside.ri-toc li:nth-child(5) { --i: 4; } aside.ri-toc li:nth-child(6) { --i: 5; } aside.ri-toc li:nth-child(7) { --i: 6; } aside.ri-toc li:nth-child(8) { --i: 7; } aside.ri-toc li:nth-child(9) { --i: 8; } aside.ri-toc li:nth-child(10) { --i: 9; } aside.ri-toc li:nth-child(11) { --i: 10; } aside.ri-toc li:nth-child(12) { --i: 11; }
-    @media (max-height: 510px) { .sn-bio { display: none; } }
+    @media (max-height: 560px) { .sn-bio { display: none; } }
   }
   html[data-nav="side"][data-study]:not([data-toc]):is(.nav-open, .nav-close) .sn a { animation: none; }
   html[data-nav="side"].nav-close { .sn-bio, .sn, .sn a, .sn-here { animation-direction: reverse; } .sn-here { animation-delay: .15s; } .sn a { animation-duration: .35s; animation-delay: .2s; } }
