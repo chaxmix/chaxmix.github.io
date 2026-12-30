@@ -1,0 +1,42 @@
+/* Light and dark on the main pages (mode.js). Flipping the mode fades the color tokens themselves, so everything
+   that uses them changes at the same moment. mode.js steps the tokens on <html> frame by frame instead of using a
+   CSS transition, which can leave visited links behind. A new token goes in this list and in the one in mode.js.
+   .mode-fade is on <html> meanwhile: parts with their own hover fades hold still. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --fg-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --faint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --accent-text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --accent-tint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glass-1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glass-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glass-border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --live-1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --live-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --bubble { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --logo-t { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --tile2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --track { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --row { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --gap { syntax: '<length>'; inherits: true; initial-value: 0px; }
+:root { --tile2: #f6f6f9; --track: #f4f4f6; }
+html[data-theme="dark"] { --tile2: #1f2025; --track: #17181c; }
+html.mode-fade :is(.site-header :is(a, button, .sn-row, .nav-pill, .nav-bubble), .chat-orb, .chat-btn) { transition: none !important; }
+
+/* The sun and the moon: a vermilion sun in light mode. In dark mode a round shadow slides in from the
+   top left and bites it into a gray crescent. */
+/* A pill toggle, as tall as the Ask button. The sun or moon is its thumb, and slides across */
+.mode-btn { position: relative; flex: none; width: 72px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--track); }
+.mode-btn svg { position: absolute; left: 6px; top: 6px; width: 26px; height: 26px; overflow: visible; transition: transform .7s cubic-bezier(.22, 1, .36, 1); } /* soft-close: fast start, long gentle settle */
+html[data-theme="dark"] .mode-btn svg { transform: translateX(32px); }
+.mode-btn .s1 { stop-color: var(--accent); } .mode-btn .s2 { stop-color: var(--accent-mid); } .mode-btn .s3 { stop-color: var(--butter); }
+.mode-btn .sun { transition: opacity .4s; }
+.mode-btn .moon { fill: #c4c4c9; opacity: 0; transition: opacity 0s .4s; } /* gone once the sun covers it, so no gray shows at the edge */
+.mode-btn .bite { transform: translate(-48px, -48px); transition: transform .7s cubic-bezier(.22, 1, .36, 1) .05s; }
+html[data-theme="dark"] .mode-btn .sun { opacity: 0; }
+html[data-theme="dark"] .mode-btn .moon { opacity: 1; transition-delay: 0s; }
+html[data-theme="dark"] .mode-btn .bite { transform: none; }
+@media (prefers-reduced-motion: reduce) { .mode-btn :is(svg, .sun, .moon, .bite) { transition: none !important; } }

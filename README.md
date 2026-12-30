@@ -4,13 +4,15 @@ Personal product design portfolio. Plain HTML and CSS, no build step, hosted on 
 
 ## Pages
 
-- `index.html` — home: the dashboard of tiles
-- `work.html` — the case study cards
+- `index.html` — home: the case study cards (Work in the nav). `work.html` only sends old links here
+- The earlier dashboard home page is saved on the branch `dashboard-side-nav`
+- `nav.js`, `nav.css` — the side nav and top bar. They meet at the logo and name
+- `mode.js`, `mode.css` — light and dark: the sun and moon toggle in the top bar, or below the case studies on smaller screens
 - `work/case-study-2.html` to `case-study-4.html` — empty case study pages
 - `about.html` — bio, experience, skills
-- `play.html` — "Playground" in the nav: drawings, side projects and other work outside of work
+- `play.html` — "Playground" in the nav: drawings, side projects and other work outside of work. Its first tile opens the design system page (`solids.js`)
 - `ruler.js`, `ruler.css` — the ticks down the right edge of the case study and design system pages; size and swell are at the top of the js file
-- `contact.html` — contact details and form (not connected yet), linked from the home tiles and About
+- `contact.html` — contact details and form (not connected yet), linked from About
 
 ## Editing
 

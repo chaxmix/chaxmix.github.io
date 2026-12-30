@@ -1,133 +1,186 @@
 /* Site navigation. Loaded on every page after styles.css.
-   html[data-nav="side"]   Home, About, Playground, Contact: the side nav on desktop (built by nav.js).
-                           Phones and portrait tablets keep the glass pill at the top.
-   html[data-nav="crumb"]  Case studies and the design system page: the logo with a breadcrumb beside it.
-                           Add data-toc when the page has a contents list (.ri-layout > .ri-toc). */
+   html[data-nav="side"]   The side nav and top bar on desktop, built by nav.js. On Work (the home page), About, Playground and
+                           Contact. Phones and portrait tablets keep the glass pill at the top.
+   html[data-study]        Case studies and the design system page. On desktop they use the same side nav: the bio is gone and the
+                           contents list (.ri-toc, when html has data-toc) takes over, and the page has its own title.
+                           nav.js switches data-nav to "side" there. Below that it's html[data-nav="crumb"]: the logo with a
+                           breadcrumb beside it. */
+
+/* The margin around the whole site, on every page: logo, case studies, top bar buttons and Ask Tiffany all start here */
+:root { --edge: 16px; }
+@media (min-width: 720px) { :root { --edge: 32px; } }
+@media (min-width: 900px) and (max-width: 1099px) and (orientation: landscape) { :root { --edge: 24px; } } /* less room beside the side nav */
 
 /* ---------- Side nav ---------- */
 @property --side { syntax: "<length>"; inherits: true; initial-value: 0px; } /* how wide the nav is */
-@property --room { syntax: "<length>"; inherits: true; initial-value: 0px; } /* how much of that the page leaves free */
-.sn, .sn-me, .sn-ask, .sn-toggle { display: none; }
+.sn, .sn-me, .sn-bio, .sn-ask, .sn-mode, .sn-here, .sn-links { display: none; }
+.sn-top { display: contents; } /* phones and tablets: the Ask button sits straight in their own top bar */
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   html[data-nav="side"] {
-    --header: 8px; /* no top bar: the dashboard starts 8px from the top edge */
-    --side: 72px; --room: 72px; --ease: cubic-bezier(.22, 1, .36, 1); --row: rgba(20, 24, 40, .055); --tree: #c9ccd6;
-    &.nav-live { transition: --side .5s var(--ease), --room .5s var(--ease); }
-    &.nav-live.chat-moving { transition: --side var(--slide), --room var(--slide); } /* folds in step with Ask Tiffany */
-    /* Nothing in the nav moves until someone opens or closes it on this page */
-    &:not(.nav-live) .site-header :is(.sn-me, .sn-name, .sn-chev, .sn-chev svg, .sn-sub, .sn-ask, .sn-toggle span) { transition: none !important; }
-    &.nav-open { --side: 240px; --room: 240px; }
-    &[data-theme="dark"] { --row: rgba(255, 255, 255, .07); --tree: #4a4c55; }
+    --header: calc(var(--edge) + 56px); /* the top bar: the margin, the 40px logo and 16px below it. It meets the side nav in the corner, where the logo and name are */
+    scrollbar-gutter: auto; /* no reserved strip, so the top bar reaches the right edge */
+    --side: calc(272px + var(--edge)); --ease: cubic-bezier(.22, 1, .36, 1); --row: rgba(20, 24, 40, .055);
+    @media (max-width: 1099px) { --side: calc(224px + var(--edge)); }
+    &[data-theme="dark"] { --row: rgba(255, 255, 255, .07); }
 
     .nav-fill, .site-header .nav-pill { display: none; }
-    body { padding-left: var(--room); }
-    /* Ask Tiffany lines up with the tiles: 8px from the window, 8px from the page */
-    --chat-w: clamp(320px, 30vw, 384px); --chat-gap: 8px;
-    &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); } /* the page moves over to make room */
-    main.dash-main { padding-top: 8px; }
+    body { padding-left: var(--side); padding-top: var(--header); }
+    /* Ask Tiffany opens below the top bar, 16px from it and the page, inside the margin */
+    --chat-w: clamp(320px, 30vw, 384px); --chat-gap: 16px;
+    &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); } /* the page moves over to make room, from 1440px */
+    .chat-panel { top: calc(var(--header) + var(--gap)); right: var(--edge); height: calc(100dvh - var(--header) - var(--gap) - var(--edge)); }
+    .chat-panel:not(.is-open) { transform: translateX(calc(100% + var(--edge))); }
+    .chat-inner { height: calc(100dvh - var(--header) - var(--gap) - var(--edge) - 2px); }
+    main.dash-main { padding-top: 16px; }
 
-    /* No container: the nav sits straight on the page background */
-    .dash, .dash-main .work-grid { margin-left: calc(-1 * var(--u)); }
+    .dash-main .work-grid { margin-inline: calc(16px - var(--u)) calc(var(--edge) - var(--u)); }
+    .wrap { width: min(var(--max), round(down, 100% - 2 * var(--edge), calc(2 * var(--u)))); }
+    :is(.page-head, .split) .label { display: none; } /* the top bar names the page */
+    .split .stack { align-content: start; }
     .site-header {
-      position: fixed; inset: 0 auto 0 0; width: var(--side); height: auto; margin: 0; padding: 20px 12px 12px;
+      position: fixed; inset: 0 auto 0 0; width: var(--side); height: auto; margin: 0; padding: var(--edge) 12px 12px calc(var(--edge) - 4px);
       box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 0; z-index: 10;
     }
-    @supports (corner-shape: squircle) { .sn-row, .sn-sub a { border-radius: 20px; corner-shape: squircle; } }
+    /* The top bar: the page's name on the left, light or dark and Ask Tiffany on the right */
+    .sn-top {
+      position: fixed; top: 0; left: var(--side); right: 0; height: var(--header); box-sizing: border-box; padding: calc(var(--edge) - 16px) var(--edge) 0 16px; /* the page name starts at the edge of the case study cards */
+      display: flex; align-items: center; gap: 4px; background: var(--bg);
+    }
+    /* No line below the bar: the page fades out over the 16px gap as it scrolls under */
+    .sn-top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+    /* As tall as the name and role beside the logo: from the top of the T to the baseline of the role. Quiet, since it's big */
+    .sn-here {
+      display: flex; gap: .24em; margin: 2px auto 0 -.0145em; font: 500 39.15px / 1 var(--font); letter-spacing: -.03em; white-space: nowrap;
+      text-box: trim-both cap alphabetic; color: color-mix(in srgb, var(--fg) 16%, var(--bg));
+    }
     .site-header .logo { position: relative; margin: 0 0 0 4px; flex: none; }
-    /* Name and role beside the logo, part of the same link. They fade with the names below.
+    /* Name and role beside the logo, part of the same link.
        Centered from the top of the capitals to the baseline of the last line, whatever font loads,
        then 1px lower: the name is bolder and brighter than the role, so true center looks too high */
-    .sn-me { position: absolute; left: 52px; top: calc(50% + 1px); display: block; opacity: 0; visibility: hidden; translate: -6px -50%; white-space: nowrap; font: var(--text-small-medium); line-height: 18px; text-box: trim-both cap alphabetic; color: var(--fg); transition: opacity .12s, translate .3s var(--ease), visibility .12s; }
-    .sn-me::before { content: ""; position: absolute; left: -14px; width: 186px; top: calc(50% - 41px); bottom: calc(50% - 31px); }
-    /* The link spans the nav, from the top of the window to 16px above Home */
-    .site-header .logo.has-face::before { inset: -20px -16px -12px -16px; }
+    .sn-me { position: absolute; left: 52px; top: calc(50% + 1px); display: block; translate: 0 -50%; white-space: nowrap; font: var(--text-small-medium); line-height: 18px; text-box: trim-both cap alphabetic; color: var(--fg); }
+    .sn-me::before { content: ""; position: absolute; left: -14px; width: calc(var(--side) - var(--edge) - 38px); top: -28px; bottom: -28px; }
+    /* The link fills the corner, from the top of the window to the bio */
+    .site-header .logo.has-face::before { inset: calc(-1 * var(--edge)) -16px -16px calc(-1 * var(--edge)); }
     .sn-me span { position: relative; display: block; font: var(--text-small); line-height: 18px; color: var(--soft); }
-    &.nav-open .sn-me { opacity: 1; visibility: visible; translate: 0 -50%; transition: opacity .25s .12s, translate .4s .08s var(--ease); }
 
-    .sn { display: block; margin: 28px 0 auto; min-height: 0; }
-    .sn ul { list-style: none; margin: 0; padding: 0; }
-    .sn > ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .sn-row { position: relative; display: flex; border-radius: 14px; transition: background-color .2s; }
-    .sn-row > a { position: relative; flex: 1; min-width: 0; height: 48px; color: var(--soft); text-decoration: none; transition: color .2s; }
-    .sn-row > a svg { position: absolute; left: 13px; top: 13px; width: 22px; height: 22px; }
-    .sn-row > a:hover, .sn-row.on > a { color: var(--fg); }
-    .sn-row.on { background: var(--row); }
-    .sn-row.on > a svg { color: var(--accent); }
-    .sn a:focus-visible, .sn button:focus-visible, .sn-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 14px; }
+    .sn-bio { display: block; flex: none; padding-left: 4px; width: calc(var(--side) - var(--edge) - 28px); font: var(--text-small); line-height: 20px; color: var(--soft); }
+    .sn-bio p { margin: 0; text-wrap: pretty; }
+    .sn-bio p:first-child { margin-top: 32px; }
+    .sn-bio p + p { margin-top: 8px; }
 
-    /* Names fade in beside icons that never move */
-    .sn-name, .sn-toggle span, .sn-ask {
-      display: block; position: absolute; left: 48px; top: 50%; translate: -6px -50%; opacity: 0; white-space: nowrap; font: var(--text-body-medium);
-      transition: opacity .12s, translate .3s var(--ease);
-    }
-    &.nav-open :is(.sn-name, .sn-toggle span, .sn-ask) { opacity: 1; translate: 0 -50%; transition: opacity .25s .12s, translate .4s .08s var(--ease); }
+    @media (max-height: 560px) { .sn-bio { display: none; } } /* short windows: the pages come first */
+    /* The same list as the case studies' contents: small text, vermilion on the current page, and one diamond that travels to it */
+    .sn { display: block; margin: 28px 0 auto -14px; min-height: 0; } /* the words line up with the bio and the logo; the diamond hangs in the margin */
+    .sn ul { position: relative; list-style: none; margin: 0; padding: 0; }
+    .sn a { display: block; height: 34px; box-sizing: border-box; padding-left: 18px; font: var(--text-small-medium); line-height: 34px; color: var(--soft); text-decoration: none; transition: color .2s; }
+    .sn a:hover { color: var(--fg); }
+    .sn a.is-on { color: var(--accent-text); font-weight: 600; }
+    .sn a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
+    /* Email, résumé and LinkedIn at the bottom: the same rows as the list above. The last line sits on the page's bottom margin */
+    .sn-links { display: block; position: fixed; left: calc(var(--edge) - 18px); bottom: var(--edge); }
+    .sn-links a { display: block; height: var(--toc-row, 34px); box-sizing: border-box; padding-left: 18px; font: var(--text-small-medium); line-height: var(--toc-row, 34px); color: var(--soft); text-decoration: none; transition: color .2s; }
+    .sn-links a:last-child { height: auto; text-box: trim-end cap alphabetic; }
+    .sn-links a:hover { color: var(--fg); }
+    .sn-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
+    @media (max-height: 420px) { .sn-links { display: none; } }
+    .sn-mode { display: block; margin-right: 8px; } /* the toggle itself is in mode.css */
 
-    /* Work opens and closes */
-    .sn-chev { flex: none; width: 44px; height: 48px; padding: 0; border: 0; background: none; color: var(--soft); display: grid; place-items: center; opacity: 0; visibility: hidden; position: absolute; right: 0; transition: opacity .15s, color .2s; }
-    &.nav-open .sn-chev { opacity: 1; visibility: visible; transition: opacity .25s .15s, color .2s; }
-    .sn-chev:hover { color: var(--fg); }
-    .sn-chev svg { transition: rotate .35s var(--ease); }
-    .sn-chev[aria-expanded="true"] svg { rotate: 180deg; }
-    .sn-sub { display: grid; grid-template: 0fr / minmax(0, 1fr); visibility: hidden; opacity: 0; transition: grid-template-rows .4s var(--ease), opacity .2s, visibility .4s; }
-    &.nav-open .sn-work.open .sn-sub { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
-    .sn-sub > ul { overflow: clip; min-height: 0; }
-    .sn-sub li { position: relative; padding: 4px 0 0 42px; }
-    /* The branch: a line down from the Work icon that curves into each case study */
-    .sn-sub li::before { content: ""; position: absolute; left: 23px; top: 0; width: 12px; height: 23px; box-sizing: border-box; border: solid var(--tree); border-width: 0 0 1px 1px; border-bottom-left-radius: 10px; }
-    .sn-sub li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 0; bottom: 0; width: 1px; background: var(--tree); }
-    .sn-sub a {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 38px; padding: 0 10px 0 12px; border-radius: 12px; box-sizing: border-box; width: 174px;
-      color: var(--soft); text-decoration: none; font: var(--text-small-medium); white-space: nowrap; transition: color .2s, background-color .2s;
-    }
-    .sn-sub a:hover, .sn-sub a.on { color: var(--fg); }
-    .sn-sub a.on { background: var(--row); }
-    .sn-sub a svg { flex: none; opacity: 0; transition: opacity .2s; }
-    .sn-sub a.on svg, .sn-sub a:hover svg, .sn-sub a svg.lock { opacity: 1; }
-
-    /* Ask and collapse, flat, at the bottom */
+    /* Ask Tiffany: only the star, on the toggle's fill. The star is as big as the sun and moon (26px; it fills 21 of its 24 units) */
     .site-header .chat-btn {
-      flex: none; justify-self: auto; width: 100%; height: 48px; flex-direction: row; background: none !important; border-color: transparent; box-shadow: none;
-      -webkit-backdrop-filter: none !important; backdrop-filter: none !important; color: var(--soft); border-radius: 14px; transition: color .2s, background-color .2s;
+      width: 40px; height: 40px; padding: 0; flex-direction: row; justify-content: center; gap: 0;
+      background: var(--track); border-color: var(--line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: none;
+      .chat-orb { width: 38px; height: 38px; background: none !important; svg { width: calc(26px * 24 / 21); height: calc(26px * 24 / 21); } }
+      .chat-ready { display: none; }
+      &:hover { transform: none; }
+      &.is-ready { width: auto; padding-right: 16px; .chat-ready { display: flex; padding-left: 0; } } /* an answer came in while the panel was closed */
     }
-    .site-header .chat-btn:hover { transform: none; }
-    /* Lit like the page you're on while the panel is open */
-    .site-header .chat-btn:is(:hover, [aria-expanded="true"]) { color: var(--fg); }
-    .site-header .chat-btn[aria-expanded="true"] { background: var(--row) !important; }
-    .site-header .chat-btn .chat-orb { background: none !important; }
-    @supports (corner-shape: squircle) { .site-header .chat-btn { border-radius: 20px; corner-shape: squircle; } }
-    .sn-ask { left: 47px; }
-    .chat-ready { padding-left: 0; }
-    .site-header .chat-btn.is-ready { width: 196px; }
-    &:not(.nav-open) .site-header .chat-btn.is-ready { background: var(--surface) !important; border-color: var(--line); }
-    .site-header .chat-btn.is-ready .sn-ask { display: none; }
-    .sn-toggle { display: block; position: relative; flex: none; width: 100%; height: 44px; padding: 0; border: 0; background: none; color: var(--soft); text-align: left; }
-    .sn-toggle:hover { color: var(--fg); }
-    .sn-toggle svg { position: absolute; left: 14px; top: 12px; }
-
-    /* Closed: names show as a tooltip on hover */
-    &:not(.nav-open) [data-tip]::after {
-      content: attr(data-tip); position: absolute; left: calc(100% + 10px); top: 50%; translate: -6px -50%; opacity: 0; pointer-events: none; white-space: nowrap;
-      padding: 6px 12px; border-radius: 999px; background: var(--fg); color: var(--bg); font: var(--text-small-medium); transition: opacity .15s, translate .2s var(--ease);
-    }
-    &:not(.nav-open) [data-tip]:is(:hover, :focus-visible)::after { opacity: 1; translate: 0 -50%; }
   }
 }
-@media (min-width: 900px) and (max-height: 620px) { html[data-nav="side"] .sn { overflow-y: auto; overflow-x: clip; } }
+@media (min-width: 900px) and (max-height: 300px) { html[data-nav="side"] .sn { overflow-y: auto; overflow-x: clip; } }
 @media (prefers-reduced-motion: reduce) { html[data-nav="side"], html[data-nav="side"] .site-header *, html[data-nav="side"] .site-header *::after { transition: none !important; } }
 
-/* Beside the page, Ask Tiffany looks like one more tile. The nav folds to its icons first
-   when the window is under 1680px (nav.js) */
+/* Beside the page, Ask Tiffany looks like one more tile */
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   html[data-nav="side"] .chat-panel { box-shadow: none; background: var(--tile2, var(--surface)); }
   @supports (corner-shape: squircle) { html[data-nav="side"] .chat-panel { corner-shape: squircle; border-radius: 44px; } }
 }
 
-/* No room for the open nav, the page and Ask Tiffany side by side: the nav opens over the page instead of squeezing it */
-@media (min-width: 1100px) and (max-width: 1279px), (min-width: 900px) and (max-width: 1279px) and (orientation: landscape) {
+/* ---------- Case studies in the side nav ---------- */
+@media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
+  html[data-study][data-nav="side"] {
+    .cs-crumb { display: none; } /* the page's own title says where you are. Phones and tablets keep it */
+
+    .sn-bio { display: none; }
+    .sn { margin-top: 25px; }
+    &[data-toc]:not(.nav-open) .sn { display: none; }
+
+    /* The contents list sits in the middle of the window's height and never shifts: it's centered on the height halfway between
+       all folded and its longest section open. In short windows it starts higher, so that section still fits.
+       --toc-n is how many sections the page has, --toc-sub the most subsections in one of them (set on <html>) */
+    --toc-row: 34px;
+    @media (max-height: 720px) { --toc-row: 28px; }
+    --toc-fold: calc(var(--toc-n, 8) * var(--toc-row)); --toc-more: calc(var(--toc-sub, 0) * 31px);
+    --toc-top: max(calc(var(--header) + 9px), min(50vh - var(--toc-fold) / 2 - var(--toc-more) / 4, 100vh - var(--edge) - 3 * var(--toc-row) - var(--toc-fold) - var(--toc-more))); /* 3 rows: the links at the bottom */
+    /* Short windows: the links go in one row, then make way for the list */
+    @media (max-height: 650px) { &[data-toc] .sn-links { display: flex; a { height: auto; text-box: trim-end cap alphabetic; } a + a { padding-left: 14px; } } }
+    @media (max-height: 590px) { &[data-toc] .sn-links { display: none; } }
+    aside.ri-toc {
+      position: fixed; z-index: 10; left: calc(var(--edge) - 18px); top: var(--toc-top); width: 196px; margin: 0; padding: 0;
+      display: block; overflow: clip visible; max-height: none;
+      ol > li > a { font: var(--text-small-medium); line-height: 20px; }
+      @media (max-height: 720px) { ol > li > a { padding-block: 4px; } }
+      @media (max-height: 520px) { overflow: hidden auto; max-height: calc(100dvh - var(--header) - var(--edge) - 9px); }
+    }
+
+    /* The page is centered in the window, or in what Ask Tiffany leaves of it. The list and the ruler keep the margins */
+    &[data-toc] body { padding-left: 0; }
+    &[data-toc] .sn-top { left: 200px; padding-left: calc(var(--side) - 184px); } /* the page scrolls under the bar from here */
+    .ri-layout { display: grid; width: auto; margin: 0; padding: 0; grid-template-columns: minmax(216px, 1fr) minmax(0, 768px) minmax(216px, 1fr); gap: 0; }
+    .ri-layout > main { grid-column: 2; width: 100%; max-width: 768px; margin: 0; padding-top: 16px; }
+    .ri-layout > main > #intro { padding-top: 0 !important; }
+    .rul:not(.demo) { right: var(--edge); }
+    &.chat-moving .rul:not(.demo) { transition: right var(--slide); }
+    main > section, main h3[id] { scroll-margin-top: calc(var(--header) + var(--u)); }
+    @media (max-width: 1100px) { .ri-layout { grid-template-columns: 200px minmax(0, 1fr) var(--edge); } } /* no ruler, and no room to center: the page takes what the list leaves */
+    @media (min-width: 1440px) { &.chat-open .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + var(--edge)); } }
+  }
+}
+
+/* Opening a case study from Work: the nav slides over the bio to the contents list's place and its words turn into the contents list, and the page name
+   fades out. Going back does the reverse. nav.js adds .nav-open or .nav-close to <html> while it moves,
+   and starts it with .nav-run. --lift is how far the list travels */
+@media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
+  html[data-nav="side"]:is(.nav-open, .nav-close) {
+    --nav: .7s cubic-bezier(.3, .9, .25, 1) both paused;
+    .sn-bio { display: block; animation: nav-wipe var(--nav); }
+    .sn { display: block; margin-top: 28px; pointer-events: none; animation: nav-lift var(--nav); }
+    .sn a, .sn-ghost li { animation: nav-word .3s ease .06s both paused; }
+    .sn-ghost { position: absolute; left: 0; top: 0; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
+    .sn-ghost li { height: 34px; padding-left: 18px; font: var(--text-small-medium); line-height: 34px; color: var(--soft); }
+    .sn-ghost li.is-on { color: var(--accent-text); font-weight: 600; }
+    .sn-here { animation: nav-word .3s ease both paused; }
+    aside.ri-toc { animation: nav-rise var(--nav); view-transition-name: nav-toc; }
+    aside.ri-toc .ri-toc-mark { visibility: hidden; } /* the nav's own diamond makes the trip */
+    aside.ri-toc li { animation: nav-word .3s ease calc(.04s + var(--i, 0) * .03s) reverse both paused; }
+    aside.ri-toc li:nth-child(2) { --i: 1; } aside.ri-toc li:nth-child(3) { --i: 2; } aside.ri-toc li:nth-child(4) { --i: 3; } aside.ri-toc li:nth-child(5) { --i: 4; } aside.ri-toc li:nth-child(6) { --i: 5; } aside.ri-toc li:nth-child(7) { --i: 6; } aside.ri-toc li:nth-child(8) { --i: 7; } aside.ri-toc li:nth-child(9) { --i: 8; } aside.ri-toc li:nth-child(10) { --i: 9; } aside.ri-toc li:nth-child(11) { --i: 10; } aside.ri-toc li:nth-child(12) { --i: 11; }
+    @media (max-height: 560px) { .sn-bio { display: none; } }
+  }
+  html[data-nav="side"][data-study]:not([data-toc]):is(.nav-open, .nav-close) .sn a { animation: none; }
+  html[data-nav="side"].nav-close { .sn-bio, .sn, .sn a, .sn-here { animation-direction: reverse; } .sn-here { animation-delay: .15s; } .sn a { animation-duration: .35s; animation-delay: .2s; } }
+  html[data-nav="side"].nav-run :is(.sn-bio, .sn, .sn a, .sn-ghost li, .sn-here, aside.ri-toc, aside.ri-toc li) { animation-play-state: running; }
+}
+@keyframes nav-lift { to { transform: translateY(calc(-1 * var(--lift, 0px))); } }
+@keyframes nav-rise { from { transform: translateY(var(--lift, 0px)); } }
+@keyframes nav-wipe { from { clip-path: inset(0); opacity: 1; } 60% { opacity: 0; } to { clip-path: inset(0 0 100%); opacity: 0; } }
+@keyframes nav-word { to { opacity: 0; } }
+::view-transition-group(nav-toc), ::view-transition-new(nav-toc) { animation: none; }
+::view-transition-old(nav-toc) { display: none; }
+
+/* Not enough room for the nav, the page and Ask Tiffany side by side: the panel opens over the page instead of squeezing it */
+@media (min-width: 1100px) and (max-width: 1439px), (min-width: 900px) and (max-width: 1439px) and (orientation: landscape) {
   html[data-nav="side"].chat-open {
-    --room: 72px;
-    .site-header { background: linear-gradient(var(--bg), var(--bg)) no-repeat; transition: box-shadow .3s; }
-    &.nav-open .site-header { box-shadow: 1px 0 0 var(--line), 24px 0 48px rgba(0, 0, 0, .18); }
+    body { padding-right: 0; }
+    .chat-panel { box-shadow: 0 0 0 1px var(--line), 0 24px 64px rgba(0, 0, 0, .28); }
   }
 }
 
@@ -135,9 +188,10 @@
    and Ask Tiffany opens below it, beside the page */
 @media (min-width: 720px) and (max-width: 899px), (min-width: 720px) and (max-width: 1099px) and (orientation: portrait) {
   html[data-nav="side"] {
-    --chat-w: clamp(312px, 38vw, 384px); --chat-gap: 8px;
-    --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
-    .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; } /* measured from the window, so it stays put */
+    --chat-w: clamp(312px, 38vw, 384px); --chat-gap: 16px;
+    --bar: calc(100vw - 2 * var(--edge));
+    .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; }
+    .site-header .logo { margin-left: 0; } /* measured from the window, so it stays put */
     &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
     .chat-panel { top: var(--header); height: calc(100dvh - var(--header) - var(--gap)); box-shadow: none; background: var(--tile2, var(--surface)); }
     .chat-inner { height: calc(100dvh - var(--header) - var(--gap)); }
@@ -160,76 +214,29 @@ html[data-nav="crumb"] .site-header .cs-crumb {
   background: var(--surface); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(20, 24, 40, .10);
 }
 
-/* With a contents list, from 1101px: logo and breadcrumb straight on the page, the list centered below
-   them, All of it sits in the left margin; the page itself stays centered. */
-@media (min-width: 1101px) {
-  html[data-nav="crumb"][data-toc] {
-    /* The list sits in the middle of the window and never shifts: it is centered on the height halfway between all folded
-       and its longest section open. In shorter windows it starts higher, so that section always fits above Ask Tiffany.
-       --toc-n is how many sections the page has, --toc-sub the most subsections in one of them (set on <html>). */
-    --toc-row: 34px;
-    --toc-fold: calc(var(--toc-n, 8) * var(--toc-row));
-    --toc-more: calc(var(--toc-sub, 0) * 31px);
-    --toc-top: max(80px, min(50vh - var(--toc-fold) / 2 - var(--toc-more) / 4, 100vh - 84px - var(--toc-fold) - var(--toc-more)));
-    @media (max-height: 680px) { --toc-row: 28px; }
-
-    .site-header {
-      position: fixed; inset: 0 auto 0 0; width: 240px; height: auto; margin: 0; padding: 20px 12px 12px; box-sizing: border-box;
-      display: flex; flex-direction: column; align-items: stretch; gap: 0; pointer-events: none;
-    }
-    .site-header > * { pointer-events: auto; }
-    .site-header .logo { flex: none; margin: 0 auto auto 4px; }
-    .site-header .cs-crumb { position: absolute; left: 68px; top: 20px; height: 40px; padding: 0; display: flex; align-items: center; background: none; border: 0; box-shadow: none; }
-
-    .ri-layout { padding-top: 24px; }
-    main > section, main h3[id] { scroll-margin-top: calc(var(--header) + var(--u)); } /* below the blur */
-    .ri-layout > .ri-toc { position: fixed; left: 24px; top: var(--toc-top); width: 184px; margin: 0; padding: 0; display: block; max-height: calc(100vh - var(--toc-top) - 76px); }
-    /* Short windows: tighter rows, so the longest open section still fits */
-    @media (max-height: 680px) { .ri-toc ol > li > a { padding-block: 4px; } }
-  }
-}
-
 /* ---------- Ask Tiffany beside a case study ---------- */
 /* The page moves over from 720px, as it does on the main pages. Phones: the panel covers the page */
 @media (min-width: 720px) {
   html[data-nav="crumb"] {
-    --chat-w: clamp(312px, 30vw, 384px); --chat-gap: 8px;
+    --chat-w: clamp(312px, 30vw, 384px); --chat-gap: 16px;
     &.chat-open body { padding-right: calc(var(--chat-w) + var(--chat-gap)); }
   }
 }
 /* The bar with the logo and breadcrumb keeps its place while the page moves over */
 @media (min-width: 720px) and (max-width: 1100px) {
   html[data-nav="crumb"] {
-    --bar: round(down, 100vw - 2 * var(--u), calc(2 * var(--u)));
+    --bar: calc(100vw - 2 * var(--edge));
     .site-header { width: var(--bar); margin-inline: calc((100vw - var(--bar)) / 2) -100vw; }
-    .ri-layout { width: min(var(--max), calc(100% - 2 * var(--u))); margin-inline: auto; }
+    .site-header .logo { margin-left: 0; }
+    .ri-layout { width: min(var(--max), calc(100% - 2 * var(--edge))); margin-inline: auto; }
     .ri-layout > main { width: 100%; } /* no rounding to the 24px steps, so the text moves smoothly */
   }
 }
-/* With the contents list: the list stays, and the empty column on the right closes up to give the text its width back */
-@media (min-width: 1101px) {
-  html[data-nav="crumb"][data-toc] {
-    .ri-layout { width: calc(100% - 2 * var(--u)); } /* no rounding to the 24px steps, so the text moves smoothly */
-    &.chat-moving .ri-layout { transition: grid-template-columns var(--slide), column-gap var(--slide); }
-    &.chat-moving .rul:not(.demo) { transition: right var(--slide), opacity .2s, visibility .2s; }
-  }
-  html[data-nav="crumb"][data-toc].chat-open {
-    .ri-layout { grid-template-columns: 168px minmax(0, 1fr) 48px; column-gap: 24px; }
-    .rul:not(.demo) { right: calc(var(--chat-w) + var(--chat-gap) + 16px); }
-  }
-}
-@media (min-width: 1101px) and (max-width: 1279px) {
-  html[data-nav="crumb"][data-toc].chat-open {
-    .ri-layout { grid-template-columns: 168px minmax(0, 1fr) 0px; }
-    .rul:not(.demo) { opacity: 0; visibility: hidden; }
-  }
-}
-
 /* ---------- The Ask Tiffany button on case studies: bottom right corner, at every size.
    The open panel takes its place, and closes with its own X ---------- */
 html[data-nav="crumb"] {
   .site-header .chat-btn {
-    position: fixed; right: 16px; bottom: 16px; z-index: 11;
+    position: fixed; right: var(--edge); bottom: var(--edge); z-index: 11;
     background: var(--surface); border-color: var(--line); box-shadow: 0 6px 20px rgba(20, 24, 40, .10); /* solid like the breadcrumb, since text scrolls under it */
     -webkit-backdrop-filter: none; backdrop-filter: none;
     transition: color .2s;
@@ -241,7 +248,7 @@ html[data-nav="crumb"] {
      (--bw comes from chat.js), and all of it stays anchored to the bottom right corner */
   .chat-panel {
     --pw: var(--chat-w, calc(var(--vw, 100vw) - 2 * var(--gap))); --ph: calc(100dvh - 2 * var(--gap));
-    top: auto; left: auto; right: 16px; bottom: 16px; width: var(--bw, 48px); height: 48px; border-radius: 24px; transform: none;
+    top: auto; left: auto; right: var(--edge); bottom: var(--edge); width: var(--bw, 48px); height: 48px; border-radius: 24px; transform: none;
     box-shadow: 0 6px 20px rgba(20, 24, 40, .10);
     transition: right var(--slide), bottom var(--slide), width var(--slide), height var(--slide), border-radius var(--slide), corner-shape var(--slide), box-shadow .3s;
   }
@@ -256,22 +263,10 @@ html[data-nav="crumb"] {
 }
 @media (max-width: 719px) { html[data-nav="crumb"] .chat-panel { --ph: calc(100dvh - var(--header) - var(--gap)); } }
 @media (prefers-reduced-motion: reduce) { html[data-nav="crumb"] :is(.chat-panel, .chat-inner, .chat-seed, .ri-layout, .rul) { transition: none !important; } }
-/* Room for the name beside the star */
-@media (min-width: 1101px) {
-  html[data-nav="crumb"] .site-header .chat-btn {
-    width: auto; flex-direction: row; gap: 4px; padding-right: 18px; color: var(--soft);
-    &:hover { color: var(--fg); }
-    .sn-ask { display: block; font: var(--text-small-medium); }
-    .chat-ready { display: none; }
-    &.is-ready { width: auto; .chat-ready { display: flex; padding-left: 0; } .sn-ask { display: none; } }
-  }
-}
-
-@media (min-width: 1101px) { html[data-nav="crumb"] .chat-seed b { display: block; } }
-
-/* ---------- Phones: only Home and Work. About and Playground open from their tiles on Home ---------- */
+/* ---------- Phones: all three pages, in words ---------- */
 @media (max-width: 640px) {
-  .site-header .nav-pill a:is([href$="about.html"], [href$="play.html"]) { display: none; }
+  html .site-header .nav-pill a { width: auto; padding: 0 10px; }
+  @media (max-width: 389px) { html .site-header { gap: 8px; } html .site-header .nav-pill { gap: 0; a { padding: 0 7px; font-size: 12.5px; } } }
 }
 @media (max-width: 480px) {
   html[data-nav="crumb"] .site-header { gap: 8px; }

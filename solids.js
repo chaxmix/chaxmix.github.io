@@ -1,4 +1,4 @@
-// Design system tile on Home: a cube inside an octahedron inside a cube. The corners of each solid sit on the centers of
+// Design system tile on Playground: a cube inside an octahedron inside a cube. The corners of each solid sit on the centers of
 // the next one's faces, so the smallest one sets the size of the rest. Drag to rotate it; a click still opens the page.
 // Plain 2D canvas with its own small 3D projection. Lines get fainter the further back they are.
 (function () {
